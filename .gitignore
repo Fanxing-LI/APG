@@ -6,6 +6,12 @@ __pycache__/
 # C extensions
 *.so
 
+# editor
+.vscode/
+.idea/
+
+saved/
+
 # Distribution / packaging
 .Python
 build/
