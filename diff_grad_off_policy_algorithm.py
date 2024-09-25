@@ -704,7 +704,8 @@ class TemporalDiffer(SAC):
         for inner_step in range(self.H):
             # dream a horizon of experience
             # iteration
-            actions = self.policy.actor.get_action(obs, 1) - 0
+            # actions = self.policy.actor.get_action(obs, 1) - 0
+            actions, log_prob, _ = self.policy.actor.action_log_prob(obs)
             clipped_actions = th.clip(
                 actions, th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
             )
@@ -715,11 +716,11 @@ class TemporalDiffer(SAC):
             reward, done = reward.to(self.device), done.to(self.device)
 
             # compute the temporal difference
-            with th.no_grad():
-                next_actions = self.policy.actor_target(obs).clip(
-                    th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
-                )
-                next_values, _ = th.cat(self.policy.critic_target(obs.detach(), next_actions.detach()), dim=1).min(dim=1)
+            # with th.no_grad():
+            #     next_actions = self.policy.actor_target(obs).clip(
+            #         th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
+            #     )
+            #     next_values, _ = th.cat(self.policy.critic_target(obs.detach(), next_actions.detach()), dim=1).min(dim=1)
 
             # compute the loss
             discount_factor = self.lamda ** inner_step
@@ -740,7 +741,7 @@ class TemporalDiffer(SAC):
 
         # the last next_value of the last step
         if is_BP_value:
-            actions = self.policy.actor(obs, 1) - 0
+            actions, log_prob, _ = self.policy.actor.action_log_prob(obs)
             clipped_actions = th.clip(
                 actions, th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
             )
@@ -1157,24 +1158,24 @@ class TemporalDiffer(SAC):
     #         action = buffer_action
     #     return action, buffer_action
     #
-    # def predict(
-    #         self,
-    #         observation: Union[np.ndarray, Dict[str, np.ndarray]],
-    #         state: Optional[Tuple[np.ndarray, ...]] = None,
-    #         episode_start: Optional[np.ndarray] = None,
-    #         deterministic: bool = False,
-    # ) -> Tuple[np.ndarray, Optional[Tuple[np.ndarray, ...]], th.Tensor]:
-    #     """
-    #     Get the policy action from an observation (and optional hidden state).
-    #     Includes sugar-coating to handle different observations (e.g. normalizing images).
-    #
-    #     :param observation: the input observation
-    #     :param state: The last hidden states (can be None, used in recurrent policies)
-    #     :param episode_start: The last masks (can be None, used in recurrent policies)
-    #         this correspond to beginning of episodes,
-    #         where the hidden states of the RNN must be reset.
-    #     :param deterministic: Whether or not to return deterministic actions.
-    #     :return: the model's action and the next hidden state
-    #         (used in recurrent policies)
-    #     """
-    #     return self.policy.predict(observation, state, episode_start, deterministic)
+    def predict(
+            self,
+            observation: Union[np.ndarray, Dict[str, np.ndarray]],
+            state: Optional[Tuple[np.ndarray, ...]] = None,
+            episode_start: Optional[np.ndarray] = None,
+            deterministic: bool = True,
+    ) -> Tuple[np.ndarray, Optional[Tuple[np.ndarray, ...]], th.Tensor]:
+        """
+        Get the policy action from an observation (and optional hidden state).
+        Includes sugar-coating to handle different observations (e.g. normalizing images).
+
+        :param observation: the input observation
+        :param state: The last hidden states (can be None, used in recurrent policies)
+        :param episode_start: The last masks (can be None, used in recurrent policies)
+            this correspond to beginning of episodes,
+            where the hidden states of the RNN must be reset.
+        :param deterministic: Whether or not to return deterministic actions.
+        :return: the model's action and the next hidden state
+            (used in recurrent policies)
+        """
+        return self.policy.predict(observation, state, episode_start, deterministic)

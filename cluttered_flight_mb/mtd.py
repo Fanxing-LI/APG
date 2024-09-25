@@ -113,7 +113,7 @@ def main():
             tau=0.1,
             gamma=0.99,
             lamda=0.99,
-            device="cuda",
+            device="cpu",
             seed=training_params["seed"],
             commit=args.comment,
             gradient_steps=5,
