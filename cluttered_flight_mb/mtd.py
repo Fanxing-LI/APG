@@ -10,7 +10,7 @@ from VisFly.utils.policies import extractors
 from diff_grad_off_policy_algorithm import TemporalDiffer
 from VisFly.utils import savers
 import torch as th
-from VisFly.envs.NavigationEnv2 import NavigationEnv2
+from VisFly.envs.NavigationEnv import NavigationEnv2
 from VisFly.utils.launcher import rl_parser, training_params
 from VisFly.utils.type import Uniform
 import stable_baselines3 as sb3
@@ -116,6 +116,7 @@ def main():
             device="cuda",
             seed=training_params["seed"],
             commit=args.comment,
+            gradient_steps=5,
             # policy_noise=1,
 
         )
