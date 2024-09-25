@@ -2,25 +2,23 @@
 
 import sys
 import os
-import torch as th
-import random
-import numpy as np
 import torch
-from utils.common import set_seed
+import time
 
-from utils.policies import extractors
-from utils.algorithms.differ_grad_algorithm import TemporalDiffer
-from utils import savers
-from envs.NavigationEnv2 import NavigationEnv2
-from utils.launcher import rl_parser, training_params
+sys.path.append(os.getcwd())
+from VisFly.utils.policies import extractors
+from diff_grad_off_policy_algorithm import TemporalDiffer
+from VisFly.utils import savers
+import torch as th
+from VisFly.envs.NavigationEnv2 import NavigationEnv2
+from VisFly.utils.launcher import rl_parser, training_params
+from VisFly.utils.type import Uniform
 import stable_baselines3 as sb3
-
-set_seed(42)
 
 args = rl_parser().parse_args()
 """ SAVED HYPERPARAMETERS """
 training_params["num_env"] = 100
-training_params["learning_step"] = 5e6
+training_params["learning_step"] = 1e7
 training_params["comment"] = args.comment
 training_params["max_episode_steps"] = 256
 training_params["n_steps"] = training_params["max_episode_steps"]
@@ -38,27 +36,20 @@ elif "long" in scene_path:
 else:
     target = th.as_tensor([9, 0, 1.])
 
-
+random_kwargs = {
+    "state_generator_kwargs": [{
+        "position": Uniform(mean=th.tensor([1., 0., 1.5]), half=th.tensor([0.0, 2., 1.]))
+    }]
+}
 random_kwargs = {
     "state_generator":
         {
             "class": "Uniform",
             "kwargs":[
-                {"position": {"mean": [1., 0., 1.5], "half": [0.0, 2., 1.]}},
+                {"position": {"mean": [1., 0., 1.5], "half": [0.0, 2.0, 1.0]}},
             ]
         }
 }
-# random_kwargs = {
-#     "state_generator":
-#         {
-#             "class": "Uniform",
-#             "kwargs":[
-#                 {"position": {"mean": [1., 0., 1.5], "half": [0.0, 0.0, .0]}},
-#             ]
-#         }
-# }
-
-
 dynamics_kwargs = {
     "dt": 0.02,
     "ctrl_dt": 0.02,
@@ -74,48 +65,40 @@ def main():
     if args.train:
         env = NavigationEnv2(num_agent_per_scene=training_params["num_env"],
                              random_kwargs=random_kwargs,
-                             visual=True,
+                             visual=False,
                              max_episode_steps=training_params["max_episode_steps"],
                              scene_kwargs={
                                  "path": scene_path,
                              },
                              dynamics_kwargs=dynamics_kwargs,
-                             requires_grad=True,
+                             requires_grad=False,
                              target=target
                              )
         model = TemporalDiffer(
             policy="MultiInputPolicy",
             policy_kwargs=dict(
-                features_extractor_class=extractors.StateImageExtractor,
+                features_extractor_class=extractors.StateExtractor,
                 features_extractor_kwargs={
                     "net_arch": {
                         "depth": {
-                            "mlp_layer": [64,16,4],
+                            "mlp_layer": [32],
                             "channels": [],
-                            # "bn": False,
-                            "ln":False,
                             # "channels": [3, 6],
                             # "kernel_size":[3,3],
                         },
                         "state": {
                             # "mlp_layer": [128, 64],
                             "mlp_layer": [32],
-                            "bn":False,
                         },
                         # "target": {
                         #     "mlp_layer": [128, 64],
-                        # }ff
+                        # }
                     }
                 },
-                pi_features_extractor_class=None,
-                pi_features_extractor_kwargs={},
-                vf_features_extractor_class=None,
-                vf_features_extractor_kwargs={},
                 net_arch=dict(
                     pi=[32,32],
                     qf=[32,16]),
                 activation_fn=torch.nn.ReLU,
-                optimizer_class=th.optim.AdamW,
                 optimizer_kwargs=dict(weight_decay=1e-5),
                 share_features_extractor=False,
                 deterministic=False,
@@ -123,27 +106,26 @@ def main():
             ),
             env=env,
             learning_rate=training_params["learning_rate"],
-            logger_kwargs=None,
+            # logger_kwargs=None,
             save_path=save_folder,
-            dump_step=5e4,
-            horizon=48,
+            # dump_step=1e4,
+            horizon=96,
             tau=0.1,
             gamma=0.99,
-            lamda=.99,
+            lamda=0.99,
             device="cuda",
             seed=training_params["seed"],
             commit=args.comment,
-            policy_noise=1,
-            n_steps=10,
-            buffer_size=1e6,
-            batch_size=2e5,
-            clip_range_vf=0.1,
+            # policy_noise=1,
+
         )
         if args.weight is not None:
             model.load(path=save_folder + args.weight)
 
+        start_time = time.time()
         model.learn(training_params["learning_step"])
         model.save()
+        training_params["time"] = time.time() - start_time
 
         savers.save_as_csv(save_folder + "training_params.csv", training_params)
 
