@@ -16,14 +16,7 @@ from VisFly.utils.type import Uniform
 import stable_baselines3 as sb3
 
 args = rl_parser().parse_args()
-""" SAVED HYPERPARAMETERS """
-training_params["num_env"] = 100
-training_params["learning_step"] = 0.5e7
-training_params["comment"] = args.comment
-training_params["max_episode_steps"] = 256
-training_params["n_steps"] = training_params["max_episode_steps"]
-training_params["batch_size"] = training_params["num_env"] * training_params["n_steps"]
-training_params["learning_rate"] = 3e-4
+
 save_folder = os.path.dirname(os.path.abspath(sys.argv[0])) + "/saved/"
 
 scene_path = "datasets/spy_datasets/configs/garage_simple_l_medium"
@@ -37,15 +30,10 @@ else:
     target = th.as_tensor([9, 0, 1.])
 
 random_kwargs = {
-    "state_generator_kwargs": [{
-        "position": Uniform(mean=th.tensor([1., 0., 1.5]), half=th.tensor([0.0, 2., 1.]))
-    }]
-}
-random_kwargs = {
     "state_generator":
         {
             "class": "Uniform",
-            "kwargs":[
+            "kwargs": [
                 {"position": {"mean": [1., 0., 1.5], "half": [0.0, 2.0, 1.0]}},
             ]
         }
@@ -56,23 +44,21 @@ dynamics_kwargs = {
     "action_type": "thrust",
 }
 
-# torch.autograd.set_detect_anomaly(True)
-
 
 def main():
     # if train mode, train the model
     if args.train:
-        env = HoverEnv2(num_agent_per_scene=training_params["num_env"],
-                             random_kwargs=random_kwargs,
-                             visual=False,
-                             max_episode_steps=training_params["max_episode_steps"],
-                             scene_kwargs={
-                                 "path": scene_path,
-                             },
-                             dynamics_kwargs=dynamics_kwargs,
-                             requires_grad=False,
-                             target=target
-                             )
+        env = HoverEnv2(num_agent_per_scene=training_params["num_envs"],
+                        random_kwargs=random_kwargs,
+                        visual=False,
+                        max_episode_steps=training_params["max_episode_steps"],
+                        scene_kwargs={
+                            "path": scene_path,
+                        },
+                        dynamics_kwargs=dynamics_kwargs,
+                        requires_grad=False,
+                        target=target
+                        )
         model = TemporalDiffer(
             policy="MultiInputPolicy",
             policy_kwargs=dict(
@@ -95,8 +81,8 @@ def main():
                     }
                 },
                 net_arch=dict(
-                    pi=[192,96],
-                    qf=[192,96]),
+                    pi=[192, 96],
+                    qf=[192, 96]),
                 activation_fn=torch.nn.ReLU,
                 optimizer_kwargs=dict(weight_decay=1e-5),
                 share_features_extractor=False,
@@ -110,15 +96,15 @@ def main():
             # dump_step=1e4,
             horizon=96,
             tau=0.01,
-            gamma=0.99,
+            gamma=training_params["gamma"],
             lamda=0.99,
             device="cuda",
             seed=training_params["seed"],
             commit=args.comment,
-            gradient_steps=100,
-            batch_size=256*16,
-            train_freq=(100, "step"),
-            actor_gradient_steps=5,
+            gradient_steps=training_params["n_epochs"] * 20,
+            batch_size=training_params["batch_size"],
+            train_freq=training_params["train_freq"],
+            actor_gradient_steps=training_params["n_epochs"],
             ent_coef=0.1
             # policy_noise=1,
 
