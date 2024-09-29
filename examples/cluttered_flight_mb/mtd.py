@@ -10,7 +10,7 @@ from VisFly.utils.policies import extractors
 from diff_grad_off_policy_algorithm import TemporalDiffer
 from VisFly.utils import savers
 import torch as th
-from VisFly.envs.NavigationEnv import NavigationEnv2
+from VisFly.envs.HoverEnv import HoverEnv2
 from VisFly.utils.launcher import rl_parser, training_params
 from VisFly.utils.type import Uniform
 import stable_baselines3 as sb3
@@ -18,12 +18,12 @@ import stable_baselines3 as sb3
 args = rl_parser().parse_args()
 """ SAVED HYPERPARAMETERS """
 training_params["num_env"] = 100
-training_params["learning_step"] = 1e7
+training_params["learning_step"] = 0.5e7
 training_params["comment"] = args.comment
 training_params["max_episode_steps"] = 256
 training_params["n_steps"] = training_params["max_episode_steps"]
 training_params["batch_size"] = training_params["num_env"] * training_params["n_steps"]
-training_params["learning_rate"] = 1e-3
+training_params["learning_rate"] = 3e-4
 save_folder = os.path.dirname(os.path.abspath(sys.argv[0])) + "/saved/"
 
 scene_path = "datasets/spy_datasets/configs/garage_simple_l_medium"
@@ -56,14 +56,13 @@ dynamics_kwargs = {
     "action_type": "thrust",
 }
 
-
 # torch.autograd.set_detect_anomaly(True)
 
 
 def main():
     # if train mode, train the model
     if args.train:
-        env = NavigationEnv2(num_agent_per_scene=training_params["num_env"],
+        env = HoverEnv2(num_agent_per_scene=training_params["num_env"],
                              random_kwargs=random_kwargs,
                              visual=False,
                              max_episode_steps=training_params["max_episode_steps"],
@@ -88,7 +87,7 @@ def main():
                         },
                         "state": {
                             # "mlp_layer": [128, 64],
-                            "mlp_layer": [32],
+                            "mlp_layer": [192],
                         },
                         # "target": {
                         #     "mlp_layer": [128, 64],
@@ -96,8 +95,8 @@ def main():
                     }
                 },
                 net_arch=dict(
-                    pi=[32,32],
-                    qf=[32,16]),
+                    pi=[192,96],
+                    qf=[192,96]),
                 activation_fn=torch.nn.ReLU,
                 optimizer_kwargs=dict(weight_decay=1e-5),
                 share_features_extractor=False,
@@ -110,13 +109,17 @@ def main():
             save_path=save_folder,
             # dump_step=1e4,
             horizon=96,
-            tau=0.1,
+            tau=0.01,
             gamma=0.99,
             lamda=0.99,
-            device="cpu",
+            device="cuda",
             seed=training_params["seed"],
             commit=args.comment,
-            gradient_steps=5,
+            gradient_steps=100,
+            batch_size=256*16,
+            train_freq=(100, "step"),
+            actor_gradient_steps=5,
+            ent_coef=0.1
             # policy_noise=1,
 
         )

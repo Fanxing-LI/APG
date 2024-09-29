@@ -6,13 +6,13 @@ import torch
 import time
 
 sys.path.append(os.getcwd())
-from utils.policies import extractors
-from utils.algorithms.differ_grad_algorithm import TemporalDifferBase
-from utils import savers
+from VisFly.utils.policies import extractors
+from diff_grad_off_policy_algorithm import TemporalDiffer
+from VisFly.utils import savers
 import torch as th
-from envs.NavigationEnv2 import NavigationEnv2
-from utils.launcher import rl_parser, training_params
-from utils.type import Uniform
+from VisFly.envs.NavigationEnv import NavigationEnv2
+from VisFly.utils.launcher import rl_parser, training_params
+from VisFly.utils.type import Uniform
 import stable_baselines3 as sb3
 from stable_baselines3.sac import SAC
 
@@ -35,6 +35,15 @@ random_kwargs = {
         "position": Uniform(mean=th.tensor([1., 0., 1.5]), half=th.tensor([0.0, 2., 1.]))
     }]
 }
+random_kwargs = {
+    "state_generator":
+        {
+            "class": "Uniform",
+            "kwargs":[
+                {"position": {"mean": [1., 0., 1.5], "half": [0.0, 2.0, 1.0]}},
+            ]
+        }
+}
 # random_kwargs = {}
 
 #
@@ -47,8 +56,8 @@ def main():
     # if train mode, train the model
     if args.train:
         env = NavigationEnv2(num_agent_per_scene=training_params["num_env"],
-                             state_random_kwargs=random_kwargs,
-                             visual=True,
+                             random_kwargs=random_kwargs,
+                             visual=False,
                              max_episode_steps=training_params["max_episode_steps"],
                              scene_kwargs={
                                  "path": scene_path,
@@ -63,7 +72,7 @@ def main():
         model = SAC(
             policy="MultiInputPolicy",
             policy_kwargs=dict(
-                features_extractor_class=extractors.StateTargetExtractor,
+                features_extractor_class=extractors.StateExtractor,
                 features_extractor_kwargs={
                     "net_arch": {
                         # "depth": {

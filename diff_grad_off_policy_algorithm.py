@@ -29,558 +29,7 @@ from common import FullDictReplayBuffer, DictReplayBuffer
 
 is_BP_value = False
 is_r_value = True
-
-
-class TemporalDifferBase(SAC):
-    policy_aliases: ClassVar[Dict[str, Type[BasePolicy]]] = {
-        # "MultiInputPolicy": MultiInputSACPolicy,
-
-    }
-    observation_space: spaces.Space
-    action_space: spaces.Space
-    num_envs: int
-    lr_schedule: Schedule
-
-    def __init__(
-            self,
-            env,
-            policy: Union[Type, str],
-            policy_kwargs: Optional[Dict] = None,
-            learning_rate: Union[float, Schedule] = 1e-3,
-            logger_kwargs: Optional[Dict[str, Any]] = None,
-            commit: Optional[str] = None,
-            save_path: Optional[str] = None,
-            dump_step: int = 1e4,
-            horizon: float = 32,
-            tau: float = 0.005,
-            gamma: float = 0.99,
-            lamda: float = 0.99,
-            gradient_steps: int = 5,
-            buffer_size: int = int(1e6),
-            batch_size: int = int(2e5),
-            clip_range_vf: float = 0.1,
-            pre_stop: float = 0.1,
-            policy_noise: float = 0.,
-            device: Optional[str] = "cpu",
-            seed: int = 42,
-            # **kwargs
-            ent_coef: Union[str, float] = "auto",
-            target_update_interval: int = 1,
-            target_entropy: Union[str, float] = "auto",
-            use_sde: bool = False,
-            sde_sample_freq: int = -1,
-            use_sde_at_warmup: bool = False,
-            stats_window_size: int = 100,
-            tensorboard_log: Optional[str] = None,
-            verbose: int = 0,
-    ):
-        super().__init__(
-            policy=policy,
-            env=env,
-            learning_rate=learning_rate,
-            policy_kwargs=policy_kwargs,
-            stats_window_size=stats_window_size,
-            tensorboard_log=tensorboard_log,
-            verbose=verbose,
-            device=device,
-            seed=seed,
-            # use_sde=use_sde,
-            sde_sample_freq=sde_sample_freq,
-        )
-        root = os.path.dirname(os.path.abspath(sys.argv[0]))
-        self.save_path = f"{root}/saved" if save_path is None else save_path
-        self.device = th.device(device)
-
-        self.env = env
-        self.env.to(self.device)
-        self.num_envs = env.num_envs
-        self.observation_space: spaces.Dict = env.observation_space
-        self.action_space: spaces.Box = env.action_space
-
-        self._dump_step = dump_step
-        self.learning_rate = learning_rate
-        self.commit = commit
-        self.name = "TDBase"
-
-        self.ent_coef = ent_coef
-        self.target_update_interval = target_update_interval
-        self.target_entropy = target_entropy
-        self.use_sde = use_sde
-        self.sde_sample_freq = sde_sample_freq
-        self.use_sde_at_warmup = use_sde_at_warmup
-        self.stats_window_size = stats_window_size
-        self.tensorboard_log = tensorboard_log
-        self.verbose = verbose
-
-        self._setup_lr_schedule()
-        self.logger_kwargs = {} if logger_kwargs is None else logger_kwargs
-        self.policy = self._create_policy(policy, policy_kwargs).to(self.device)
-
-        self.H = horizon
-        self.tau = tau
-        self.gamma = gamma
-        self.lamda = lamda
-
-        self.clip_range_vf = clip_range_vf
-        self.pre_stop = pre_stop
-        self.gradient_steps = gradient_steps
-        self.init_policy_noise = policy_noise
-        self.policy_noise = policy_noise
-
-        self._build()
-        self.replay_buffer = DataBuffer2(
-            length=buffer_size,
-            batch_size=batch_size,
-            observation_space=self.observation_space,
-            action_space=self.action_space,
-            device=device
-
-        )
-
-        self._seed = seed
-        self._set_seed()
-
-        self._n_updates = 0
-        self.rollout_buffer = eq_rollout_buffer()
-
-    def _set_seed(self):
-        set_seed(self._seed)
-
-    def _build(self):
-        self._create_save_path()
-
-        # build a separate evaluation env so that it will not disturb the normal process of training
-        self.eval_env = deepcopy(self.env)
-
-        self.actor = self.policy.actor
-        self.critic = self.policy.critic
-        self.critic_target = self.policy.critic_target
-        self.actor_target = self.policy.actor_target
-
-        self.actor_batch_norm_stats = get_parameters_by_name(self.policy.actor, ["running_"])
-        self.critic_batch_norm_stats = get_parameters_by_name(self.policy.critic, ["running_"])
-        self.actor_batch_norm_stats_target = get_parameters_by_name(self.policy.actor_target, ["running_"])
-        self.critic_batch_norm_stats_target = get_parameters_by_name(self.policy.critic_target, ["running_"])
-
-        if self.target_entropy == "auto":
-            # automatically set target entropy if needed
-            self.target_entropy = float(-np.prod(self.env.action_space.shape).astype(np.float32))  # type: ignore
-        else:
-            # Force conversion
-            # this will also throw an error for unexpected string
-            self.target_entropy = float(self.target_entropy)
-
-        # The entropy coefficient or entropy can be learned automatically
-        # see Automating Entropy Adjustment for Maximum Entropy RL section
-        # of https://arxiv.org/abs/1812.05905
-        if isinstance(self.ent_coef, str) and self.ent_coef.startswith("auto"):
-            # Default initial value of ent_coef when learned
-            init_value = 1.0
-            if "_" in self.ent_coef:
-                init_value = float(self.ent_coef.split("_")[1])
-                assert init_value > 0.0, "The initial value of ent_coef must be greater than 0"
-
-            # Note: we optimize the log of the entropy coeff which is slightly different from the paper
-            # as discussed in https://github.com/rail-berkeley/softlearning/issues/37
-            self.log_ent_coef = th.log(th.ones(1, device=self.device) * init_value).requires_grad_(True)
-            self.ent_coef_optimizer = th.optim.Adam([self.log_ent_coef], lr=self.lr_schedule(1))
-        else:
-            # Force conversion to float
-            # this will throw an error if a malformed string (different from 'auto')
-            # is passed
-            self.ent_coef_tensor = th.tensor(float(self.ent_coef), device=self.device)
-
-        # del self.policy.actor_target
-        self.env.reset()
-        self.eval_env.reset()
-
-    def _create_save_path(self):
-        index = 1
-        path = f"{self.save_path}/{self.name}_{self.commit}_{index}" if self.commit is not None \
-            else f"{self.save_path}/{self.name}_{index}"
-        while os.path.exists(path):
-            index += 1
-            path = f"{self.save_path}/{self.name}_{self.commit}_{index}" if self.commit is not None \
-                else f"{self.save_path}/{self.name}_{index}"
-        self.policy_save_path = path
-
-    def _create_logger(self,
-                       format_strings=None,
-                       ) -> logger.Logger:
-        if format_strings is None:
-            format_strings = ["stdout", "tensorboard"]
-        l = logger.configure(self.policy_save_path, format_strings)
-        return l
-
-    def _create_policy(
-            self,
-            policy: Type[BasePolicy],
-            policy_kwargs: Optional[Dict],
-    ):
-        policy_kwargs = {} if policy_kwargs is None else policy_kwargs
-
-        if isinstance(policy, str):
-            policy_class = self.policy_aliases[policy]
-        else:
-            policy_class = policy
-
-        policy = policy_class(
-            self.observation_space,
-            self.action_space,
-            self.lr_schedule,
-            **policy_kwargs
-        )
-
-        # policy.critic_bp = deepcopy(policy.critic)
-        policy.critic_bp = policy.critic
-        return policy
-
-    def _setup_lr_schedule(self) -> None:
-        """Transform to callable if needed."""
-        self.lr_schedule = get_schedule_fn(self.learning_rate)
-
-    def log(self, timestep: int):
-        raise NotImplementedError
-
-    def train_actor(self):
-        if not hasattr(self, "r_buffer"):
-            self.r_buffer = deque(maxlen=100)
-            self.l_buffer = deque(maxlen=100)
-        actor_loss = 0.  # th.tensor(0, device=self.device), th.tensor(0, device=self.device)
-        obs = self.env.get_observation()
-
-        active_steps = th.zeros((self.num_envs,), device=self.device)
-        accumulative_discount = th.zeros((self.num_envs,), device=self.device)
-        pre_active = th.ones((self.num_envs,), device=self.device, dtype=th.bool)  # is this step effective or not
-
-        with th.no_grad():
-            for step in range(self.H):
-                # dream a horizon of experience
-                pre_obs = obs.clone().detach()
-                # iteration
-                # actions, log_prob = self.actor.action_log_prob(obs)
-                actions, _ = self.predict(pre_obs)
-                actions = th.as_tensor(actions)
-                if self.ent_coef_optimizer is not None and self.log_ent_coef is not None:
-                    ent_coef = th.exp(self.log_ent_coef.detach())
-                else:
-                    ent_coef = self.ent_coef_tensor
-                clipped_actions = th.clip(
-                    actions, th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
-                )
-                values_bp, _ = th.cat(self.policy.critic_bp(obs, clipped_actions), dim=1).min(dim=1)  # retain the gradient # debug
-
-                # step
-                obs, reward, done, info = self.env.step(clipped_actions)
-                reward, done = reward.to(self.device), done.to(self.device)
-
-                # compute the loss
-                # discount_factor = self.lamda ** step
-                # actor_loss += -1 * reward * discount_factor * pre_active  # * (1 - process_factor / 2)
-                # if step >= 1 and is_BP_value:
-                #     # the next value of previous step thus divide lambda
-                #     actor_loss += -1 * (ent_coef * log_prob + values_bp) * discount_factor / self.lamda * pre_active * self.gamma
-                active_steps += pre_active
-                # accumulative_discount += discount_factor * pre_active
-                self.replay_buffer.add({
-                    "observations": pre_obs,
-                    "actions": actions,
-                    "rewards": reward.unsqueeze(1),
-                    "dones": done.unsqueeze(1),
-                    "next_observations": obs,
-                    "pre_active": pre_active.unsqueeze(1)
-                }
-                )
-                pre_active = (~done.to(self.device))
-
-                # if step == 0:
-                #     self.env.stack()
-
-                # or pre_active.sum() <= self.env.num_envs / 2
-                if (not pre_active.any()) or (pre_active.sum() <= self.env.num_envs * self.pre_stop):
-                    break
-
-                # debug: get finished info
-                if done.any():
-                    done_index = th.where(done)[0].cpu()
-                    for i in done_index:
-                        self.r_buffer.append(self.env.info[i]["episode"]["r"])
-                        self.l_buffer.append(self.env.info[i]["episode"]["l"])
-
-            # the last next_value of the last step
-            if is_BP_value:
-                actions, log_prob = self.actor.action_log_prob(obs)
-                clipped_actions = th.clip(
-                    actions, th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
-                )
-                values_bp, _ = th.cat(self.policy.critic_bp(obs, clipped_actions), dim=1).min(dim=1)
-                # actor_loss += -1 * (ent_coef * log_prob + values_bp) * discount_factor / self.lamda * pre_active * self.gamma
-
-            fail_in_dream = th.where(done)[0].cpu()
-            # update
-            # actor_loss = (actor_loss / active_steps).mean()
-            # self.policy.actor.optimizer.zero_grad()
-            # actor_loss.backward()
-            # # record grad
-            # # get_network_statistics(self.actor, self._logger, is_record=pbar.n - previous_step >= self._dump_step)
-            # th.nn.utils.clip_grad_value_(self.policy.actor.parameters(), clip_value=10)
-            # self.policy.actor.optimizer.step()
-
-            self.replay_buffer.release()
-            # reset terminated agents
-            # self.env.recover() # debug
-            self.env.examine()
-            # reset the negative agents that fail in dream
-            # if len(fail_in_dream):
-            #     self.env.reset_by_id(fail_in_dream)
-        # self._logger.record("train/actor_loss", actor_loss.item())
-        if len(self.r_buffer) != 0:
-            self._logger.record("rollout/running_reward", sum(self.r_buffer) / len(self.r_buffer))
-            self._logger.record("rollout/running_length", sum(self.l_buffer) / len(self.l_buffer))
-
-        return (step + 1) * self.num_envs
-
-    def train_critic(self):
-        critic_loss = 0
-        critic_losses, ent_coef_losses, ent_coefs = [], [], []
-        for i in range(self.gradient_steps):
-            replay_data = self.replay_buffer.sample()  # debug
-
-            if self.use_sde:
-                self.actor.reset_noise()
-
-            actions_pi, log_prob = self.actor.action_log_prob(replay_data.obs)
-            log_prob = log_prob.reshape(-1, 1)
-
-            ent_coef_loss = None
-            if self.ent_coef_optimizer is not None and self.log_ent_coef is not None:
-                # Important: detach the variable from the graph
-                # so we don't change it with other losses
-                # see https://github.com/rail-berkeley/softlearning/issues/60
-                ent_coef = th.exp(self.log_ent_coef.detach())
-                ent_coef_loss = -(self.log_ent_coef * (log_prob + self.target_entropy).detach()).mean()
-                ent_coef_losses.append(ent_coef_loss.item())
-            else:
-                ent_coef = self.ent_coef_tensor
-            ent_coefs.append(ent_coef.item())
-
-            # Optimize entropy coefficient, also called
-            # entropy temperature or alpha in the paper
-            if ent_coef_loss is not None and self.ent_coef_optimizer is not None:
-                self.ent_coef_optimizer.zero_grad()
-                ent_coef_loss.backward()
-                self.ent_coef_optimizer.step()
-
-            with th.no_grad():
-                # target = returns - self.gamma * (~done) * ent_coef * next_log_prob
-                next_actions, next_log_prob = self.actor.action_log_prob(replay_data.next_obs)
-                # Compute the next Q values: min over all critics targets
-                next_q_values = th.cat(self.critic_target(replay_data.next_obs, next_actions), dim=1)
-                next_q_values, _ = th.min(next_q_values, dim=1)
-                # add entropy term
-                next_q_values = next_q_values - ent_coef * next_log_prob
-                # td error + entropy term
-                target_q_values = replay_data.reward + (~replay_data.done) * self.gamma * next_q_values
-
-            current_q_values = self.policy.critic(replay_data.obs, replay_data.action)
-
-            # if self.clip_range_vf is None:
-            #     # No clipping
-            #     target_q_values = target_q_values
-            # else:
-            #     # Clip the difference between old and new value
-            #     # NOTE: this depends on the reward scaling
-            #     target = target_q_values + th.clamp(
-            #         values - target_q_values, -self.clip_range_vf, self.clip_range_vf
-            #     )
-
-            critic_loss = 0.5 * sum(F.mse_loss(current_q.squeeze(), target_q_values) for current_q in current_q_values)
-            critic_losses.append(critic_loss.item())  # type: ignore[union-attr]
-
-            self.policy.critic.optimizer.zero_grad()
-            critic_loss.backward()
-            # th.nn.utils.clip_grad_value_(self.policy.critic.parameters(), clip_value=10)
-            self.policy.critic.optimizer.step()
-
-            q_values_pi = th.cat(self.critic(replay_data.obs, actions_pi), dim=1)
-            min_qf_pi, _ = th.min(q_values_pi, dim=1, keepdim=True)
-            actor_loss = (ent_coef * log_prob - min_qf_pi).mean()
-
-            # Optimize the actor
-            self.actor.optimizer.zero_grad()
-            actor_loss.backward()
-            self.actor.optimizer.step()
-
-            self._n_updates += self.gradient_steps
-
-            polyak_update(params=self.policy.critic.parameters(), target_params=self.policy.critic_target.parameters(), tau=self.tau)
-            polyak_update(params=self.critic_batch_norm_stats, target_params=self.critic_batch_norm_stats_target, tau=1.)
-
-            polyak_update(params=self.policy.actor.parameters(), target_params=self.policy.actor_target.parameters(), tau=1)
-            polyak_update(params=self.actor_batch_norm_stats, target_params=self.actor_batch_norm_stats_target, tau=1.)
-
-        self.logger.record("train/n_updates", self._n_updates)
-        self.logger.record("train/critic_loss", critic_loss.item() if isinstance(critic_loss, th.Tensor) else critic_loss)
-        if len(ent_coef_losses) > 0:
-            self.logger.record("train/ent_coef", np.mean(ent_coefs))
-            self.logger.record("train/ent_coef_loss", np.mean(ent_coef_losses))
-
-    def evaluate(self, rollout_buffer):
-        self.policy.eval()
-        with th.no_grad():
-            eval_info_id_list = [i for i in range(self.num_envs)]
-            self.eval_env.reset_by_id()
-            obs = self.eval_env.get_observation()
-            while True:
-                actions = self.policy.actor_target.predict(obs)
-                clipped_actions = th.clip(
-                    actions, th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
-                )
-                obs, reward, done, info = self.eval_env.step(clipped_actions, is_test=True)
-                for index in reversed(eval_info_id_list):
-                    if done[index]:
-                        eval_info_id_list.remove(index)
-                        rollout_buffer.reward_buffer.append(info[index]["episode"]["r"])
-                        rollout_buffer.max_step_buffer.append(info[index]["episode"]["l"])
-                        rollout_buffer.success_buffer.append(info[index]["is_success"])
-                if done.all():
-                    break
-        self.policy.train()
-        self._logger.record("rollout/ep_rew_mean", rollout_buffer.reward)
-        self._logger.record("rollout/ep_len_mean", rollout_buffer.max_step)
-        self._logger.record("rollout/success_rate", rollout_buffer.success_rate)
-
-    # def learn(
-    #     self,
-    #     total_timesteps: int,
-    #     callback = None,
-    #     log_interval: int = 4,
-    #     tb_log_name: str = "run",
-    #     reset_num_timesteps: bool = True,
-    #     progress_bar: bool = False,
-    # ) :
-    #     total_timesteps, callback = self._setup_learn(
-    #         total_timesteps,
-    #         callback,
-    #         reset_num_timesteps,
-    #         tb_log_name,
-    #         progress_bar,
-    #     )
-    #
-    #     callback.on_training_start(locals(), globals())
-    #
-    #     assert self.env is not None, "You must set the environment before calling learn()"
-    #     # assert isinstance(self.train_freq, TrainFreq)  # check done in _setup_learn()
-    #
-    #     while self.num_timesteps < total_timesteps:
-    #         rollout = self.collect_rollouts(
-    #             self.env,
-    #             train_freq=self.train_freq,
-    #             action_noise=self.action_noise,
-    #             callback=callback,
-    #             learning_starts=self.learning_starts,
-    #             replay_buffer=self.replay_buffer,
-    #             log_interval=log_interval,
-    #         )
-    #
-    #         if not rollout.continue_training:
-    #             break
-    #         # self.train_actor()
-    #         # self.num_timesteps += self.num_envs * self.train_freq.frequency
-    #         # if log_interval is not None and self.num_timesteps % 10000 == 0:
-    #         #     self._dump_logs()
-    #
-    #         if self.num_timesteps > 0 and self.num_timesteps > self.learning_starts:
-    #             # If no `gradient_steps` is specified,
-    #             # do as many gradients steps as steps performed during the rollout
-    #             gradient_steps = self.gradient_steps
-    #             # Special case when the user passes `gradient_steps=0`
-    #             if gradient_steps > 0:
-    #                 self.train(batch_size=self.batch_size, gradient_steps=gradient_steps)
-    #
-    #     callback.on_training_end()
-    #
-    #     return self
-    # def train(self, gradient_steps: int, batch_size: int):
-    #     self.train_critic()
-
-    def learn(
-            self,
-            total_timesteps: int,
-            callback=None,
-            log_interval: int = 4,
-            tb_log_name: str = "run",
-            reset_num_timesteps: bool = True,
-            progress_bar: bool = False,
-    ):
-        total_timesteps, callback = self._setup_learn(
-            total_timesteps,
-            callback,
-            reset_num_timesteps,
-            tb_log_name,
-            progress_bar,
-        )
-
-        callback.on_training_start(locals(), globals())
-
-        assert self.env is not None, "You must set the environment before calling learn()"
-        # assert isinstance(self.train_freq, TrainFreq)  # check done in _setup_learn()
-
-        while self.num_timesteps < total_timesteps:
-            # rollout = self.collect_rollouts(
-            #     self.env,
-            #     train_freq=self.train_freq,
-            #     action_noise=self.action_noise,
-            #     callback=callback,
-            #     learning_starts=self.learning_starts,
-            #     replay_buffer=self.replay_buffer,
-            #     log_interval=log_interval,
-            # )
-            self.train_actor()
-            self.num_timesteps += self.num_envs * self.train_freq.frequency
-            if log_interval is not None and self.num_timesteps % 10000 == 0:
-                self._dump_logs()
-            # if not rollout.continue_training:
-            #     break
-
-            if self.num_timesteps > 0 and self.num_timesteps > self.learning_starts:
-                # If no `gradient_steps` is specified,
-                # do as many gradients steps as steps performed during the rollout
-                gradient_steps = self.gradient_steps
-                # Special case when the user passes `gradient_steps=0`
-                if gradient_steps > 0:
-                    self.train(batch_size=self.batch_size, gradient_steps=gradient_steps)
-
-        callback.on_training_end()
-
-        return self
-
-    def save(self, path: Optional[str] = None):
-        if path is None:
-            path = self.policy_save_path
-        th.save(self.policy, path + ".pth")
-        print(f"Model saved at {path}")
-
-    # def predict(self, obs):
-    #     self.policy.eval()
-    #     obs = {key: th.as_tensor(value) for key, value in obs.items()}
-    #     action = self.policy.predict(obs)
-    #     clipped_actions = th.clip(
-    #         action, th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
-    #     )
-    #     with th.no_grad():
-    #         return clipped_actions
-
-    # @staticmethod
-    def load(self, path: Optional[str]):
-        path += ".pth" if not path.endswith(".pth") else path
-        self.policy = th.load(path).to(self.policy.device)
-        return self
-
-    @property
-    def logger(self):
-        return self._logger
-
+is_SAC_train_actor = False
 
 class TemporalDiffer(SAC):
     policy_aliases: ClassVar[Dict[str, Type[BasePolicy]]] = {
@@ -624,7 +73,8 @@ class TemporalDiffer(SAC):
             verbose: int = 1,
             replay_buffer_class: Optional[Type[DictReplayBuffer]] = None,
             replay_buffer_kwargs: Optional[Dict[str, Any]] = None,
-            actor_batch_size: int= 1000
+            actor_batch_size: int = 1000,
+            actor_gradient_steps: Optional[int] = None
 
     ):
         root = os.path.dirname(os.path.abspath(sys.argv[0]))
@@ -649,17 +99,20 @@ class TemporalDiffer(SAC):
         self._seed = seed
         self._set_seed()
 
+        self.actor_gradient_steps = actor_gradient_steps
+        self._actor_n_updates = 0
+
         super().__init__(
             policy=policy,
             env=env,
             learning_rate=learning_rate,
             policy_kwargs=policy_kwargs,
             stats_window_size=stats_window_size,
-            tensorboard_log=tensorboard_log,
+            tensorboard_log=tensorboard_log if tensorboard_log is not None else self.save_path,
             verbose=verbose,
             device=device,
             seed=seed,
-            # use_sde=use_sde,
+            use_sde=use_sde,
             sde_sample_freq=sde_sample_freq,
             batch_size=batch_size,
             buffer_size=buffer_size,
@@ -691,81 +144,92 @@ class TemporalDiffer(SAC):
 
         self.policy.critic_bp = self.policy.critic
 
-    def train_actor(self,replay_data):
+    def train_actor(self, replay_data=None, ent_coef=None):
+        if is_SAC_train_actor:
+            actions_pi, log_prob, h = self.actor.action_log_prob(replay_data.observations)
+            q_values_pi = th.cat(self.critic(replay_data.observations, actions_pi), dim=1)
+            min_qf_pi, _ = th.min(q_values_pi, dim=1, keepdim=True)
+            actor_loss = (ent_coef * log_prob - min_qf_pi).mean()
 
-        assert self.H >= 1, "horizon must be greater than 1"
+            # Optimize the actor
+            self.actor.optimizer.zero_grad()
+            actor_loss.backward()
+            self.actor.optimizer.step()
 
-        actor_loss, critic_loss = 0., 0.  # th.tensor(0, device=self.device), th.tensor(0, device=self.device)
-        obs = self.dream_env.get_observation()
+        else:
+            assert self.H >= 1, "horizon must be greater than 1"
 
-        active_steps = th.zeros((self.num_envs,), device=self.device)
-        pre_active = th.ones((self.num_envs,), device=self.device, dtype=th.bool)  # is this step effective or not
+            actor_loss = 0.   # th.tensor(0, device=self.device), th.tensor(0, device=self.device)
+            obs = self.dream_env.get_observation()
 
-        for inner_step in range(self.H):
-            # dream a horizon of experience
-            # iteration
-            # actions = self.policy.actor.get_action(obs, 1) - 0
-            actions, log_prob, _ = self.policy.actor.action_log_prob(obs)
-            clipped_actions = th.clip(
-                actions, th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
-            )
-            values_bp, _ = th.cat(self.policy.critic(obs, actions), dim=1).min(dim=1)  # retain the gradient
+            active_steps = th.zeros((self.num_envs,), device=self.device)
+            pre_active = th.ones((self.num_envs,), device=self.device, dtype=th.bool)  # is this step effective or not
 
-            # step
-            obs, reward, done, info = self.dream_env.step(clipped_actions)
-            reward, done = reward.to(self.device), done.to(self.device)
+            for inner_step in range(self.H):
+                # dream a horizon of experience
+                # iteration
+                # actions = self.policy.actor.get_action(obs, 1) - 0
+                actions, log_prob, _ = self.policy.actor.action_log_prob(obs)
+                clipped_actions = th.clip(
+                    actions, th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
+                )
+                values_bp, _ = th.cat(self.policy.critic(obs, actions), dim=1).min(dim=1)  # retain the gradient
 
-            # compute the temporal difference
-            # with th.no_grad():
-            #     next_actions = self.policy.actor_target(obs).clip(
-            #         th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
-            #     )
-            #     next_values, _ = th.cat(self.policy.critic_target(obs.detach(), next_actions.detach()), dim=1).min(dim=1)
+                # step
+                obs, reward, done, info = self.dream_env.step(clipped_actions)
+                reward, done = reward.to(self.device), done.to(self.device)
 
-            # compute the loss
-            discount_factor = self.lamda ** inner_step
-            actor_loss += -1 * reward * discount_factor * pre_active
-            if inner_step >= 1 and is_BP_value:
-                # the next value of previous step thus divide lambda
-                actor_loss += -1 * values_bp * discount_factor / self.lamda * pre_active * self.gamma
-            active_steps += pre_active
+                # compute the temporal difference
+                # with th.no_grad():
+                #     next_actions = self.policy.actor_target(obs).clip(
+                #         th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
+                #     )
+                #     next_values, _ = th.cat(self.policy.critic_target(obs.detach(), next_actions.detach()), dim=1).min(dim=1)
 
-            pre_active = (~done.to(self.device))
+                # compute the loss
+                discount_factor = self.lamda ** inner_step
+                if is_r_value:
+                    actor_loss += -1 * reward * discount_factor * pre_active
+                if inner_step >= 1 and is_BP_value:
+                    # the next value of previous step thus divide lambda
+                    actor_loss += -1 * (values_bp - ent_coef*log_prob) * discount_factor / self.lamda * pre_active * self.gamma
+                active_steps += pre_active
 
-            if inner_step == 0:
-                self.dream_env.stack()
+                pre_active = (~done.to(self.device))
 
-            # or pre_active.sum() <= self.dream_env.num_envs / 2
-            if (not pre_active.any()) or (pre_active.sum() <= self.dream_env.num_envs * self.pre_stop):
-                break
+                if inner_step == 0:
+                    self.dream_env.stack()
 
-        # the last next_value of the last step
-        if is_BP_value:
-            actions, log_prob, _ = self.policy.actor.action_log_prob(obs)
-            clipped_actions = th.clip(
-                actions, th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
-            )
-            values_bp, _ = th.cat(self.policy.critic(obs, clipped_actions), dim=1).min(dim=1)
-            actor_loss += -1 * values_bp * discount_factor / self.lamda * pre_active  * self.gamma
+                if (not pre_active.any()) or (pre_active.sum() <= self.dream_env.num_envs * self.pre_stop):
+                    break
 
-        fail_in_dream = th.where(done)[0].cpu()
-        # update
-        actor_loss = (actor_loss / active_steps).mean()
-        self.policy.actor.optimizer.zero_grad()
-        actor_loss.backward()
-        # record grad
-        # get_network_statistics(self.actor, self._logger, is_record=pbar.n - previous_step >= self._dump_step)
-        self.policy.actor.optimizer.step()
+            # the last next_value of the last step
+            if is_BP_value:
+                actions, log_prob, _ = self.policy.actor.action_log_prob(obs)
+                clipped_actions = th.clip(
+                    actions, th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
+                )
+                values_bp, _ = th.cat(self.policy.critic(obs, clipped_actions), dim=1).min(dim=1)
+                actor_loss += -1 * (values_bp - ent_coef*log_prob) * discount_factor / self.lamda * pre_active * self.gamma
 
-        # self.replay_buffer.release()
-        # reset terminated agents
-        self.dream_env.recover()
-        self.dream_env.examine()
-        # reset the negative agents that fail in dream
-        if len(fail_in_dream):
-            self.dream_env.reset_by_id(fail_in_dream)
-        self.dream_env.detach()
+            fail_in_dream = th.where(done)[0].cpu()
+            # update
+            actor_loss = (actor_loss / active_steps).mean()
+            self.policy.actor.optimizer.zero_grad()
+            actor_loss.backward()
+            th.nn.utils.clip_grad_value_(self.policy.actor.parameters(), clip_value=0.5)
+            self.policy.actor.optimizer.step()
 
+            # self.replay_buffer.release()
+            # reset terminated agents
+            self.dream_env.recover()
+            self.dream_env.examine()
+            # reset the negative agents that fail in dream
+            if len(fail_in_dream):
+                self.dream_env.reset_by_id(fail_in_dream)
+            self.dream_env.detach()
+            #
+            # polyak_update(params=self.policy.actor.parameters(), target_params=self.actor_copy.parameters(), tau=1)
         # evaluate
         # self._dump_step = 5e4
         # with th.no_grad():
@@ -846,7 +310,11 @@ class TemporalDiffer(SAC):
                     gradient_steps = self.gradient_steps if self.gradient_steps >= 0 else rollout.episode_timesteps
                     # Special case when the user passes `gradient_steps=0`
                     if gradient_steps > 0:
-                        self.train(batch_size=self.batch_size, gradient_steps=self.gradient_steps)
+                        self.train(batch_size=self.batch_size,
+                                   gradient_steps=self.gradient_steps,
+                                   actor_gradient_steps=self.actor_gradient_steps)
+                        # if self.num_timesteps >= 3e6:
+                        #     self.train_actor()
 
                 # Update the progress bar
                 pbar.update(self.num_timesteps - pbar.n)
@@ -855,80 +323,89 @@ class TemporalDiffer(SAC):
 
         return self
 
-    def train(self, gradient_steps: int, batch_size: int = 64) -> None:
+    def train(self, gradient_steps: int, batch_size: int = 64, actor_gradient_steps=None) -> None:
+        actor_gradient_steps = gradient_steps if actor_gradient_steps is None else actor_gradient_steps
         self.policy.set_training_mode(True)
 
-        # optimizers = [self.actor.optimizer, self.critic.optimizer]
-        # if self.ent_coef_optimizer is not None:
-        #     optimizers += [self.ent_coef_optimizer]
-        #
-        # # Update learning rate according to lr schedule
-        # self._update_learning_rate(optimizers)
-        #
-        # critic_losses, actor_losses, ent_coef_losses, ent_coefs = [], [], [], []
-        for i in range(self.gradient_steps):
-        # #
-        #     replay_data = self.replay_buffer.sample(batch_size=batch_size)  # debug
-        #
-        #     if self.use_sde:
-        #         self.actor.reset_noise()
-        #
-        #     actions_pi, log_prob, h = self.actor.action_log_prob(replay_data.observations)
-        #     log_prob = log_prob.reshape(-1, 1)
-        #
-        #     ent_coef_loss = None
-        #     if self.ent_coef_optimizer is not None and self.log_ent_coef is not None:
-        #         # Important: detach the variable from the graph
-        #         # so we don't change it with other losses
-        #         # see https://github.com/rail-berkeley/softlearning/issues/60
-        #         ent_coef = th.exp(self.log_ent_coef.detach())
-        #         ent_coef_loss = -(self.log_ent_coef * (log_prob + self.target_entropy).detach()).mean()
-        #         ent_coef_losses.append(ent_coef_loss.item())
-        #     else:
-        #         ent_coef = self.ent_coef_tensor
-        #     ent_coefs.append(ent_coef.item())
-        #
-        #     # Optimize entropy coefficient, also called
-        #     # entropy temperature or alpha in the paper
-        #     if ent_coef_loss is not None and self.ent_coef_optimizer is not None:
-        #         self.ent_coef_optimizer.zero_grad()
-        #         ent_coef_loss.backward()
-        #         self.ent_coef_optimizer.step()
-        #
-        #     with th.no_grad():
-        #         # target = returns - self.gamma * (~done) * ent_coef * next_log_prob
-        #         next_actions, next_log_prob, h = self.actor.action_log_prob(replay_data.next_observations)
-        #         # Compute the next Q values: min over all critics targets
-        #         next_q_values = th.cat(self.critic_target(replay_data.next_observations, next_actions), dim=1)
-        #         next_q_values, _ = th.min(next_q_values, dim=1, keepdim=True)
-        #         # add entropy term
-        #         next_q_values = next_q_values - ent_coef * next_log_prob.unsqueeze(1)
-        #         # td error + entropy term
-        #         target_q_values = replay_data.rewards + (1 - replay_data.dones) * self.gamma * next_q_values
-        #
-        #     current_q_values = self.policy.critic(replay_data.observations, replay_data.actions)
-        #
-        #     critic_loss = 0.5 * sum(F.mse_loss(current_q, target_q_values) for current_q in current_q_values)
-        #     critic_losses.append(critic_loss.item())  # type: ignore[union-attr]
-        #
-        #     self.policy.critic.optimizer.zero_grad()
-        #     critic_loss.backward()
-        #     # th.nn.utils.clip_grad_value_(self.policy.critic.parameters(), clip_value=10)
-        #     self.policy.critic.optimizer.step()
-        #
-        #     polyak_update(params=self.policy.critic.parameters(), target_params=self.policy.critic_target.parameters(), tau=self.tau)
-        #     polyak_update(params=self.batch_norm_stats, target_params=self.batch_norm_stats_target, tau=1.)
-        #
-            replay_data = self.replay_buffer.sample(batch_size=self.num_envs)
-            self._n_updates += self.gradient_steps
+        optimizers = [self.actor.optimizer, self.critic.optimizer]
+        if self.ent_coef_optimizer is not None:
+            optimizers += [self.ent_coef_optimizer]
 
-            self.train_actor(replay_data=replay_data)
-            # self.isolate_train_actor(ent_coef=0)
-        # self.logger.record("train/n_updates", self._n_updates)
-        # self.logger.record("train/ent_coef", safe_mean(ent_coefs))
-        # self.logger.record("train/critic_loss", safe_mean(critic_losses))
-        # if len(ent_coef_losses) > 0:
-        #     self.logger.record("train/ent_coef_loss", safe_mean(ent_coef_losses))
+        # Update learning rate according to lr schedule
+        self._update_learning_rate(optimizers)
+
+        critic_losses, actor_losses, ent_coef_losses, ent_coefs = [], [], [], []
+        for i in range(gradient_steps):
+            replay_data = self.replay_buffer.sample(batch_size=batch_size)  # debug
+
+            if self.use_sde:
+                self.actor.reset_noise()
+
+            actions_pi, log_prob, h = self.actor.action_log_prob(replay_data.observations)
+            log_prob = log_prob.reshape(-1, 1)
+
+            ent_coef_loss = None
+            if self.ent_coef_optimizer is not None and self.log_ent_coef is not None:
+                # Important: detach the variable from the graph
+                # so we don't change it with other losses
+                # see https://github.com/rail-berkeley/softlearning/issues/60
+                ent_coef = th.exp(self.log_ent_coef.detach())
+                ent_coef_loss = -(self.log_ent_coef * (log_prob + self.target_entropy).detach()).mean()
+                ent_coef_losses.append(ent_coef_loss.item())
+            else:
+                ent_coef = self.ent_coef_tensor
+
+            ent_coefs.append(ent_coef.item())
+
+            # Optimize entropy coefficient, also called
+            # entropy temperature or alpha in the paper
+            if ent_coef_loss is not None and self.ent_coef_optimizer is not None:
+                self.ent_coef_optimizer.zero_grad()
+                ent_coef_loss.backward()
+                self.ent_coef_optimizer.step()
+
+            with th.no_grad():
+                # target = returns - self.gamma * (~done) * ent_coef * next_log_prob
+                next_actions, next_log_prob, h = self.actor.action_log_prob(replay_data.next_observations)
+                # Compute the next Q values: min over all critics targets
+                next_q_values = th.cat(self.critic_target(replay_data.next_observations, next_actions), dim=1)
+                next_q_values, _ = th.min(next_q_values, dim=1, keepdim=True)
+                # add entropy term
+                next_q_values = next_q_values - ent_coef * next_log_prob.reshape(-1, 1)
+                # td error + entropy term
+                target_q_values = replay_data.rewards + (1 - replay_data.dones) * self.gamma * next_q_values
+
+            # Get current Q-values estimates for each critic network
+            # using action from the replay buffer
+            current_q_values = self.critic(replay_data.observations, replay_data.actions)
+
+            # Compute critic loss
+            critic_loss = 0.5 * sum(F.mse_loss(current_q, target_q_values) for current_q in current_q_values)
+            assert isinstance(critic_loss, th.Tensor)  # for type checker
+            critic_losses.append(critic_loss.item())  # type: ignore[union-attr]
+
+            # Optimize the critic
+            self.critic.optimizer.zero_grad()
+            critic_loss.backward()
+            # th.nn.utils.clip_grad_value_(self.policy.critic.parameters(), clip_value=10)
+            self.critic.optimizer.step()
+
+            polyak_update(params=self.policy.critic.parameters(), target_params=self.policy.critic_target.parameters(), tau=self.tau)
+            polyak_update(params=self.batch_norm_stats, target_params=self.batch_norm_stats_target, tau=1.)
+
+        for j in range(actor_gradient_steps):
+            replay_data = self.replay_buffer.sample(batch_size=self.num_envs)
+            self.train_actor(replay_data=replay_data, ent_coef=ent_coef)
+
+        self._actor_n_updates += actor_gradient_steps
+        self._n_updates += gradient_steps
+
+        self.logger.record("train/actor_n_updates", self._actor_n_updates)
+        self.logger.record("train/n_updates", self._n_updates)
+        self.logger.record("train/ent_coef", safe_mean(ent_coefs))
+        self.logger.record("train/critic_loss", safe_mean(critic_losses))
+        if len(ent_coef_losses) > 0:
+            self.logger.record("train/ent_coef_loss", safe_mean(ent_coef_losses))
 
     # def _store_transition(
     #         self,
@@ -1179,3 +656,15 @@ class TemporalDiffer(SAC):
             (used in recurrent policies)
         """
         return self.policy.predict(observation, state, episode_start, deterministic)
+
+    def save(
+            self,
+            path: Union[str, pathlib.Path, io.BufferedIOBase] = None,
+            exclude: Optional[Iterable[str]] = None,
+            include: Optional[Iterable[str]] = None,
+    ) -> None:
+        super().save(
+            path if path is not None else self.save_path,
+            exclude=exclude,
+            include=include,
+        )
