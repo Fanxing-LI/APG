@@ -8,13 +8,14 @@ import os, sys
 from gymnasium import spaces
 import numpy as np
 import torch as th
+from stable_baselines3.common.base_class import SelfBaseAlgorithm
 from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.noise import ActionNoise
 from stable_baselines3.common.vec_env import VecEnv
 
 from VisFly.utils.policies.td_policies import BasePolicy, MultiInputPolicy
 # from stable_baselines3.sac.policies import MultiInputPolicy as SAC_MultiInputPolicy
-from stable_baselines3.common.type_aliases import Schedule, MaybeCallback, TrainFreq, TrainFrequencyUnit, RolloutReturn
+from stable_baselines3.common.type_aliases import Schedule, MaybeCallback, TrainFreq, TrainFrequencyUnit, RolloutReturn, GymEnv
 from stable_baselines3.common.utils import get_schedule_fn, should_collect_more_steps
 from tqdm import tqdm
 from stable_baselines3.common.utils import polyak_update, get_parameters_by_name, safe_mean
@@ -22,16 +23,17 @@ from torch.nn import functional as F
 
 from VisFly.utils.test.debug import get_network_statistics
 from copy import deepcopy
-from VisFly.utils.common import set_seed, DataBuffer3, eq_rollout_buffer, DataBuffer2
+from VisFly.utils.common import set_seed
+
 from stable_baselines3.common.off_policy_algorithm import OffPolicyAlgorithm
 from stable_baselines3.sac.sac import SAC, SelfSAC
-from common import FullDictReplayBuffer, DictReplayBuffer
+from algorithm.common import FullDictReplayBuffer, DictReplayBuffer, compute_td_returns, DataBuffer3, SimpleRolloutBuffer
 
-is_BP_value = False
+is_BP_value = True
 is_r_value = True
-is_SAC_train_actor = False
 
-class TemporalDiffer(SAC):
+
+class MTD(SAC):
     policy_aliases: ClassVar[Dict[str, Type[BasePolicy]]] = {
         "MultiInputPolicy": MultiInputPolicy,
 
@@ -49,12 +51,11 @@ class TemporalDiffer(SAC):
             env_kwargs: Optional[Dict[str, Any]] = None,
             policy_kwargs: Optional[Dict] = None,
             learning_rate: Union[float, Schedule] = 1e-3,
-            commit: Optional[str] = None,
+            comment: Optional[str] = None,
             save_path: Optional[str] = None,
             horizon: float = 1,
             tau: float = 0.005,
             gamma: float = 0.99,
-            lamda: float = 0.99,
             gradient_steps: int = 1,
             train_freq: Tuple[int, str] = (100, "step"),
             buffer_size: int = 1_000_000,
@@ -71,20 +72,19 @@ class TemporalDiffer(SAC):
             stats_window_size: int = 100,
             tensorboard_log: Optional[str] = None,
             verbose: int = 1,
-            replay_buffer_class: Optional[Type[DictReplayBuffer]] = None,
+            replay_buffer_class: Optional[Type[DictReplayBuffer]] = FullDictReplayBuffer,
             replay_buffer_kwargs: Optional[Dict[str, Any]] = None,
             actor_batch_size: int = 1000,
-            actor_gradient_steps: Optional[int] = None
-
+            actor_gradient_steps: Optional[int] = None,
+            _init_setup_model: bool = True,
     ):
         root = os.path.dirname(os.path.abspath(sys.argv[0]))
         self.save_path = f"{root}/saved" if save_path is None else save_path
         self.H = horizon
         self.tau = tau
         self.gamma = gamma
-        self.lamda = lamda
         self.name = "MTD"
-        self.commit = commit
+        self.comment = comment
 
         self.env = env
         self.env_class = env_class
@@ -101,6 +101,9 @@ class TemporalDiffer(SAC):
 
         self.actor_gradient_steps = actor_gradient_steps
         self._actor_n_updates = 0
+        self.actor_batch_size = actor_batch_size
+
+        self.env_kwargs = env_kwargs
 
         super().__init__(
             policy=policy,
@@ -126,110 +129,150 @@ class TemporalDiffer(SAC):
             ent_coef=ent_coef,
             replay_buffer_class=replay_buffer_class,
             replay_buffer_kwargs=replay_buffer_kwargs,
+            _init_setup_model=_init_setup_model,
         )
 
     def _set_seed(self):
         set_seed(self._seed)
 
+    def _setup_pred_env(self):
+        # self.dream_env = deepcopy(self.env)
+        # self.dream_env.requires_grad = True
+        self.env_kwargs["num_scene"] = 1
+        self.env_kwargs["num_agent_per_scene"] = self.actor_batch_size
+        self.env_kwargs["requires_grad"] = True
+        self.env_kwargs["visual"] = False
+        self.dream_env = self.env.__class__(**self.env_kwargs)
+
     def _setup_model(self):
         super()._setup_model()
         # build a separate evaluation env so that it will not disturb the normal process of training
         self.env.to(self.device)
-
-        self.dream_env = deepcopy(self.env)
-        self.dream_env.requires_grad = True
+        self._setup_pred_env()
 
         self.env.reset()
         self.dream_env.reset()
 
         self.policy.critic_bp = self.policy.critic
 
+        self._create_save_path()
+
+        self.rollout_buffer = SimpleRolloutBuffer(gamma=self.gamma)
+
+        self.actor_batch_norm_stats = get_parameters_by_name(self.policy.actor, ["running_"])
+        self.critic_batch_norm_stats = get_parameters_by_name(self.policy.critic, ["running_"])
+        self.critic_batch_norm_stats_target = get_parameters_by_name(self.policy.critic_target, ["running_"])
+
+    def _create_save_path(self):
+        index = 1
+        path = f"{self.save_path}/{self.name}_{self.comment}_{index}" if self.comment is not None \
+            else f"{self.save_path}/{self.name}_{index}"
+        while os.path.exists(path):
+            index += 1
+            path = f"{self.save_path}/{self.name}_{self.comment}_{index}" if self.comment is not None \
+                else f"{self.save_path}/{self.name}_{index}"
+        self.policy_save_path = path
+
     def train_actor(self, replay_data=None, ent_coef=None):
-        if is_SAC_train_actor:
-            actions_pi, log_prob, h = self.actor.action_log_prob(replay_data.observations)
-            q_values_pi = th.cat(self.critic(replay_data.observations, actions_pi), dim=1)
-            min_qf_pi, _ = th.min(q_values_pi, dim=1, keepdim=True)
-            actor_loss = (ent_coef * log_prob - min_qf_pi).mean()
 
-            # Optimize the actor
-            self.actor.optimizer.zero_grad()
-            actor_loss.backward()
-            self.actor.optimizer.step()
+        assert self.H >= 1, "horizon must be greater than 1"
+        self.dream_env.reset_by_id(state=replay_data.states)
+        actor_loss = 0.  # th.tensor(0, device=self.device), th.tensor(0, device=self.device)
+        ent_coef_loss = None
 
-        else:
-            assert self.H >= 1, "horizon must be greater than 1"
+        discount_factor = th.ones((self.num_envs,), dtype=th.bool, device=self.device)
+        pre_start = th.ones((self.num_envs,), dtype=th.bool, device=self.device)
+        pre_active = th.ones((self.num_envs,), dtype=th.bool, device=self.device)
 
-            actor_loss = 0.   # th.tensor(0, device=self.device), th.tensor(0, device=self.device)
+        for inner_step in range(self.H):
+            # dream a horizon of experience
+            # iteration
             obs = self.dream_env.get_observation()
-
-            active_steps = th.zeros((self.num_envs,), device=self.device)
-            pre_active = th.ones((self.num_envs,), device=self.device, dtype=th.bool)  # is this step effective or not
-
-            for inner_step in range(self.H):
-                # dream a horizon of experience
-                # iteration
-                # actions = self.policy.actor.get_action(obs, 1) - 0
-                actions, log_prob, _ = self.policy.actor.action_log_prob(obs)
-                clipped_actions = th.clip(
-                    actions, th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
-                )
+            pre_obs = obs.clone()
+            # actions = self.policy.actor.get_action(obs, 1) - 0
+            actions, log_prob, _ = self.policy.actor.action_log_prob(obs)
+            clipped_actions = th.clip(
+                actions, th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
+            )
+            if pre_start.any():
                 values_bp, _ = th.cat(self.policy.critic(obs, actions), dim=1).min(dim=1)  # retain the gradient
 
-                # step
-                obs, reward, done, info = self.dream_env.step(clipped_actions)
-                reward, done = reward.to(self.device), done.to(self.device)
+            if inner_step == 0:
+                if self.ent_coef_optimizer is not None and self.log_ent_coef is not None:
+                    # Important: detach the variable from the graph
+                    # so we don't change it with other losses
+                    # see https://github.com/rail-berkeley/softlearning/issues/60
+                    ent_coef = th.exp(self.log_ent_coef.detach())
+                    ent_coef_loss = -(self.log_ent_coef * (log_prob + self.target_entropy).detach()).mean()
+                    # ent_coef_losses.append(ent_coef_loss.item())
 
-                # compute the temporal difference
-                # with th.no_grad():
-                #     next_actions = self.policy.actor_target(obs).clip(
-                #         th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
-                #     )
-                #     next_values, _ = th.cat(self.policy.critic_target(obs.detach(), next_actions.detach()), dim=1).min(dim=1)
+                else:
+                    ent_coef = self.ent_coef_tensor
 
-                # compute the loss
-                discount_factor = self.lamda ** inner_step
-                if is_r_value:
-                    actor_loss += -1 * reward * discount_factor * pre_active
-                if inner_step >= 1 and is_BP_value:
-                    # the next value of previous step thus divide lambda
-                    actor_loss += -1 * (values_bp - ent_coef*log_prob) * discount_factor / self.lamda * pre_active * self.gamma
-                active_steps += pre_active
+                if ent_coef_loss is not None and self.ent_coef_optimizer is not None:
+                    self.ent_coef_optimizer.zero_grad()
+                    ent_coef_loss.backward()
+                    self.ent_coef_optimizer.step()
 
-                pre_active = (~done.to(self.device))
+            # step
+            obs, reward, done, info = self.dream_env.step(clipped_actions)
+            episode_done = self.dream_env.episode_done.to(self.device)
 
-                if inner_step == 0:
-                    self.dream_env.stack()
-
-                if (not pre_active.any()) or (pre_active.sum() <= self.dream_env.num_envs * self.pre_stop):
-                    break
-
-            # the last next_value of the last step
-            if is_BP_value:
-                actions, log_prob, _ = self.policy.actor.action_log_prob(obs)
-                clipped_actions = th.clip(
-                    actions, th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
+            reward, done = reward.to(self.device), done.to(self.device)
+            # compute the temporal difference
+            with th.no_grad():
+                next_actions,next_log_prob, _ = self.policy.actor.action_log_prob(obs)
+                next_actions = next_actions.clip(
+                    th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
                 )
-                values_bp, _ = th.cat(self.policy.critic(obs, clipped_actions), dim=1).min(dim=1)
-                actor_loss += -1 * (values_bp - ent_coef*log_prob) * discount_factor / self.lamda * pre_active * self.gamma
+                next_values, _ = th.cat(self.policy.critic_target(obs.detach(), next_actions.detach()), dim=1).min(dim=1)
+                next_values = next_values - ent_coef * next_log_prob
 
-            fail_in_dream = th.where(done)[0].cpu()
-            # update
-            actor_loss = (actor_loss / active_steps).mean()
-            self.policy.actor.optimizer.zero_grad()
-            actor_loss.backward()
-            th.nn.utils.clip_grad_value_(self.policy.actor.parameters(), clip_value=0.5)
-            self.policy.actor.optimizer.step()
+            # compute the loss
+            actor_loss += -1 * reward * discount_factor * pre_active
+            if is_BP_value or pre_start.any() or inner_step == 0:
+                actor_loss += -1 * values_bp * pre_start
+            discount_factor = discount_factor * self.gamma * ~done + done
+            pre_start = done
+            pre_active = pre_active & ~done
 
-            # self.replay_buffer.release()
-            # reset terminated agents
-            self.dream_env.recover()
-            self.dream_env.examine()
-            # reset the negative agents that fail in dream
-            if len(fail_in_dream):
-                self.dream_env.reset_by_id(fail_in_dream)
-            self.dream_env.detach()
-            #
-            # polyak_update(params=self.policy.actor.parameters(), target_params=self.actor_copy.parameters(), tau=1)
+            self.rollout_buffer.add(obs=pre_obs.clone().detach(),
+                                    reward=reward.clone().detach(),
+                                    action=clipped_actions.clone().detach(),
+                                    next_obs=obs.clone().detach(),
+                                    done=done.clone().detach(),
+                                    episode_done=episode_done.clone().detach(),
+                                    value=next_values.clone().detach()
+                                    )
+
+            if pre_active.sum() <= self.actor_batch_size * self.pre_stop:
+                break
+
+        # update
+        actor_loss = (actor_loss).mean()
+        self.policy.actor.optimizer.zero_grad()
+        actor_loss.backward()
+        th.nn.utils.clip_grad_norm_(self.policy.actor.parameters(), 0.5)
+        self.policy.actor.optimizer.step()
+        self.rollout_buffer.compute_returns()
+        self.dream_env.detach()
+
+        # update critic
+        for i in range(self.gradient_steps):
+            values, _ = th.cat(self.policy.critic(self.rollout_buffer.obs, self.rollout_buffer.action), dim=1).min(dim=1)
+            target = self.rollout_buffer.returns.to(self.policy.device)
+            critic_loss = th.nn.functional.mse_loss(target, values)
+            self.policy.critic.optimizer.zero_grad()
+            critic_loss.backward()
+            th.nn.utils.clip_grad_norm_(self.policy.critic.parameters(), 0.5)
+            self.policy.critic.optimizer.step()
+
+            polyak_update(params=self.policy.critic.parameters(), target_params=self.policy.critic_target.parameters(), tau=self.tau)
+            polyak_update(params=self.critic_batch_norm_stats, target_params=self.critic_batch_norm_stats_target, tau=1.)
+        self.rollout_buffer.clear()
+
+        #
+        # polyak_update(params=self.policy.actor.parameters(), target_params=self.actor_copy.parameters(), tau=1)
         # evaluate
         # self._dump_step = 5e4
         # with th.no_grad():
@@ -257,11 +300,13 @@ class TemporalDiffer(SAC):
         # self._logger.record("rollout/apg_ep_rew_mean", sum(eq_rewards_buffer) / len(eq_rewards_buffer))
         # self._logger.record("rollout/apg_ep_len_mean", sum(eq_len_buffer) / len(eq_len_buffer))
         # self._logger.record("rollout/aog_success_rate", sum(eq_success_buffer) / len(eq_success_buffer))
-        # self._logger.record("train/apg_actor_loss", actor_loss.item())
-        # self._logger.record("train/apg_critic_loss", critic_loss.item() if isinstance(critic_loss, th.Tensor) else critic_loss)
+        self._logger.record("train/actor_loss", actor_loss.item())
+        self._logger.record("train/apg_critic_loss", critic_loss.item() if isinstance(critic_loss, th.Tensor) else critic_loss)
         # self._logger.record("train/apg_horizon_mean", active_steps.mean().item())
         # self._logger.dump(current_step)
         # previous_time, previous_step = time.time(), current_step
+        self.logger.record("train/ent_coef", (ent_coef.item()))
+        self.logger.record("train/ent_coef_loss", (ent_coef_loss.item() if isinstance(ent_coef_loss, th.Tensor) else ent_coef_loss))
 
         # return self.policy
 
@@ -279,7 +324,7 @@ class TemporalDiffer(SAC):
             total_timesteps,
             callback,
             reset_num_timesteps,
-            tb_log_name if self.commit is None else f"{tb_log_name}_{self.commit}",
+            tb_log_name if self.comment is None else f"{tb_log_name}_{self.comment}",
             progress_bar,
         )
 
@@ -336,7 +381,8 @@ class TemporalDiffer(SAC):
 
         critic_losses, actor_losses, ent_coef_losses, ent_coefs = [], [], [], []
         for i in range(gradient_steps):
-            replay_data = self.replay_buffer.sample(batch_size=batch_size)  # debug
+            break  # debug
+            replay_data = self.rollout_buffer.sample(batch_size=batch_size)
 
             if self.use_sde:
                 self.actor.reset_noise()
@@ -387,189 +433,189 @@ class TemporalDiffer(SAC):
             # Optimize the critic
             self.critic.optimizer.zero_grad()
             critic_loss.backward()
-            # th.nn.utils.clip_grad_value_(self.policy.critic.parameters(), clip_value=10)
+            th.nn.utils.clip_grad_norm_(self.policy.critic.parameters(), 0.5)
             self.critic.optimizer.step()
 
+        for j in range(actor_gradient_steps):
+            replay_data = self.replay_buffer.sample(batch_size=self.actor_batch_size)
+            self.train_actor(replay_data=replay_data)
             polyak_update(params=self.policy.critic.parameters(), target_params=self.policy.critic_target.parameters(), tau=self.tau)
             polyak_update(params=self.batch_norm_stats, target_params=self.batch_norm_stats_target, tau=1.)
-
-        for j in range(actor_gradient_steps):
-            replay_data = self.replay_buffer.sample(batch_size=self.num_envs)
-            self.train_actor(replay_data=replay_data, ent_coef=ent_coef)
 
         self._actor_n_updates += actor_gradient_steps
         self._n_updates += gradient_steps
 
         self.logger.record("train/actor_n_updates", self._actor_n_updates)
         self.logger.record("train/n_updates", self._n_updates)
-        self.logger.record("train/ent_coef", safe_mean(ent_coefs))
+        # self.logger.record("train/ent_coef", safe_mean(ent_coefs))
         self.logger.record("train/critic_loss", safe_mean(critic_losses))
-        if len(ent_coef_losses) > 0:
-            self.logger.record("train/ent_coef_loss", safe_mean(ent_coef_losses))
+        # if len(ent_coef_losses) > 0:
+        #     self.logger.record("train/ent_coef_loss", safe_mean(ent_coef_losses))
 
-    # def _store_transition(
-    #         self,
-    #         replay_buffer: FullDictReplayBuffer,
-    #         buffer_action: np.ndarray,
-    #         new_obs: Union[np.ndarray, Dict[str, np.ndarray]],
-    #         reward: np.ndarray,
-    #         dones: np.ndarray,
-    #         infos: List[Dict[str, Any]],
-    #         states: np.ndarray,
-    # ) -> None:
-    #     """
-    #     Store transition in the replay buffer.
-    #     We store the normalized action and the unnormalized observation.
-    #     It also handles terminal observations (because VecEnv resets automatically).
-    # 
-    #     :param replay_buffer: Replay buffer object where to store the transition.
-    #     :param buffer_action: normalized action
-    #     :param new_obs: next observation in the current episode
-    #         or first observation of the episode (when dones is True)
-    #     :param reward: reward for the current transition
-    #     :param dones: Termination signal
-    #     :param infos: List of additional information about the transition.
-    #         It may contain the terminal observations and information about timeout.
-    #     """
-    #     # Store only the unnormalized version
-    #     if self._vec_normalize_env is not None:
-    #         new_obs_ = self._vec_normalize_env.get_original_obs()
-    #         reward_ = self._vec_normalize_env.get_original_reward()
-    #     else:
-    #         # Avoid changing the original ones
-    #         self._last_original_obs, new_obs_, reward_ = self._last_obs, new_obs, reward
-    # 
-    #     # Avoid modification by reference
-    #     next_obs = deepcopy(new_obs_)
-    #     # As the VecEnv resets automatically, new_obs is already the
-    #     # first observation of the next episode
-    #     for i, done in enumerate(dones):
-    #         if done and infos[i].get("terminal_observation") is not None:
-    #             if isinstance(next_obs, dict):
-    #                 next_obs_ = infos[i]["terminal_observation"]
-    #                 # VecNormalize normalizes the terminal observation
-    #                 if self._vec_normalize_env is not None:
-    #                     next_obs_ = self._vec_normalize_env.unnormalize_obs(next_obs_)
-    #                 # Replace next obs for the correct envs
-    #                 for key in next_obs.keys():
-    #                     next_obs[key][i] = next_obs_[key]
-    #             else:
-    #                 next_obs[i] = infos[i]["terminal_observation"]
-    #                 # VecNormalize normalizes the terminal observation
-    #                 if self._vec_normalize_env is not None:
-    #                     next_obs[i] = self._vec_normalize_env.unnormalize_obs(next_obs[i, :])
-    # 
-    #     replay_buffer.add(
-    #         self._last_original_obs,  # type: ignore[arg-type]
-    #         next_obs,  # type: ignore[arg-type]
-    #         buffer_action,
-    #         reward_,
-    #         dones,
-    #         infos,
-    #         states
-    #     )
-    # 
-    #     self._last_obs = new_obs
-    #     # Save the unnormalized observation
-    #     if self._vec_normalize_env is not None:
-    #         self._last_original_obs = new_obs_
+    def _store_transition(
+            self,
+            replay_buffer: FullDictReplayBuffer,
+            buffer_action: np.ndarray,
+            new_obs: Union[np.ndarray, Dict[str, np.ndarray]],
+            reward: np.ndarray,
+            dones: np.ndarray,
+            infos: List[Dict[str, Any]],
+            states: np.ndarray,
+    ) -> None:
+        """
+        Store transition in the replay buffer.
+        We store the normalized action and the unnormalized observation.
+        It also handles terminal observations (because VecEnv resets automatically).
 
-    # def collect_rollouts(
-    #         self,
-    #         env: VecEnv,
-    #         callback: BaseCallback,
-    #         train_freq: TrainFreq,
-    #         replay_buffer: FullDictReplayBuffer,
-    #         action_noise: Optional[ActionNoise] = None,
-    #         learning_starts: int = 0,
-    #         log_interval: Optional[int] = None,
-    # ) -> RolloutReturn:
-    #     """
-    #     Collect experiences and store them into a ``ReplayBuffer``.
-    #
-    #     :param env: The training environment
-    #     :param callback: Callback that will be called at each step
-    #         (and at the beginning and end of the rollout)
-    #     :param train_freq: How much experience to collect
-    #         by doing rollouts of current policy.
-    #         Either ``TrainFreq(<n>, TrainFrequencyUnit.STEP)``
-    #         or ``TrainFreq(<n>, TrainFrequencyUnit.EPISODE)``
-    #         with ``<n>`` being an integer greater than 0.
-    #     :param action_noise: Action noise that will be used for exploration
-    #         Required for deterministic policy (e.g. TD3). This can also be used
-    #         in addition to the stochastic policy for SAC.
-    #     :param learning_starts: Number of steps before learning for the warm-up phase.
-    #     :param replay_buffer:
-    #     :param log_interval: Log data every ``log_interval`` episodes
-    #     :return:
-    #     """
-    #     # Switch to eval mode (this affects batch norm / dropout)
-    #     self.policy.set_training_mode(False)
-    #
-    #     num_collected_steps, num_collected_episodes = 0, 0
-    #
-    #     assert isinstance(env, VecEnv), "You must pass a VecEnv"
-    #     assert train_freq.frequency > 0, "Should at least collect one step or episode."
-    #
-    #     if env.num_envs > 1:
-    #         assert train_freq.unit == TrainFrequencyUnit.STEP, "You must use only one env when doing episodic training."
-    #
-    #     if self.use_sde:
-    #         self.actor.reset_noise(env.num_envs)
-    #
-    #     callback.on_rollout_start()
-    #     continue_training = True
-    #     while should_collect_more_steps(train_freq, num_collected_steps, num_collected_episodes):
-    #         if self.use_sde and self.sde_sample_freq > 0 and num_collected_steps % self.sde_sample_freq == 0:
-    #             # Sample a new noise matrix
-    #             self.actor.reset_noise(env.num_envs)
-    #
-    #         # Select action randomly or according to policy
-    #         actions, buffer_actions = self._sample_action(learning_starts, action_noise, env.num_envs)
-    #
-    #         # Rescale and perform action
-    #         states = env.full_state.clone().detach()
-    #         new_obs, rewards, dones, infos = env.step(actions)
-    #
-    #         self.num_timesteps += env.num_envs
-    #         num_collected_steps += 1
-    #
-    #         # Give access to local variables
-    #         callback.update_locals(locals())
-    #         # Only stop training if return value is False, not when it is None.
-    #         if not callback.on_step():
-    #             return RolloutReturn(num_collected_steps * env.num_envs, num_collected_episodes, continue_training=False)
-    #
-    #         # Retrieve reward and episode length if using Monitor wrapper
-    #         self._update_info_buffer(infos, dones)
-    #
-    #         # Store data in replay buffer (normalized action and unnormalized observation)
-    #         self._store_transition(replay_buffer, buffer_actions, new_obs, rewards, dones, infos, states)  # type: ignore[arg-type]
-    #
-    #         self._update_current_progress_remaining(self.num_timesteps, self._total_timesteps)
-    #
-    #         # For DQN, check if the target network should be updated
-    #         # and update the exploration schedule
-    #         # For SAC/TD3, the update is dones as the same time as the gradient update
-    #         # see https://github.com/hill-a/stable-baselines/issues/900
-    #         self._on_step()
-    #
-    #         for idx, done in enumerate(dones):
-    #             if done:
-    #                 # Update stats
-    #                 num_collected_episodes += 1
-    #                 self._episode_num += 1
-    #
-    #                 if action_noise is not None:
-    #                     kwargs = dict(indices=[idx]) if env.num_envs > 1 else {}
-    #                     action_noise.reset(**kwargs)
-    #
-    #                 # Log training infos
-    #                 if log_interval is not None and self._episode_num % log_interval == 0:
-    #                     self._dump_logs()
-    #     callback.on_rollout_end()
-    #
-    #     return RolloutReturn(num_collected_steps * env.num_envs, num_collected_episodes, continue_training)
+        :param replay_buffer: Replay buffer object where to store the transition.
+        :param buffer_action: normalized action
+        :param new_obs: next observation in the current episode
+            or first observation of the episode (when dones is True)
+        :param reward: reward for the current transition
+        :param dones: Termination signal
+        :param infos: List of additional information about the transition.
+            It may contain the terminal observations and information about timeout.
+        """
+        # Store only the unnormalized version
+        if self._vec_normalize_env is not None:
+            new_obs_ = self._vec_normalize_env.get_original_obs()
+            reward_ = self._vec_normalize_env.get_original_reward()
+        else:
+            # Avoid changing the original ones
+            self._last_original_obs, new_obs_, reward_ = self._last_obs, new_obs, reward
+
+        # Avoid modification by reference
+        next_obs = deepcopy(new_obs_)
+        # As the VecEnv resets automatically, new_obs is already the
+        # first observation of the next episode
+        for i, done in enumerate(dones):
+            if done and infos[i].get("terminal_observation") is not None:
+                if isinstance(next_obs, dict):
+                    next_obs_ = infos[i]["terminal_observation"]
+                    # VecNormalize normalizes the terminal observation
+                    if self._vec_normalize_env is not None:
+                        next_obs_ = self._vec_normalize_env.unnormalize_obs(next_obs_)
+                    # Replace next obs for the correct envs
+                    for key in next_obs.keys():
+                        next_obs[key][i] = next_obs_[key]
+                else:
+                    next_obs[i] = infos[i]["terminal_observation"]
+                    # VecNormalize normalizes the terminal observation
+                    if self._vec_normalize_env is not None:
+                        next_obs[i] = self._vec_normalize_env.unnormalize_obs(next_obs[i, :])
+
+        replay_buffer.add(
+            self._last_original_obs,  # type: ignore[arg-type]
+            next_obs,  # type: ignore[arg-type]
+            buffer_action,
+            reward_,
+            dones,
+            infos,
+            states
+        )
+
+        self._last_obs = new_obs
+        # Save the unnormalized observation
+        if self._vec_normalize_env is not None:
+            self._last_original_obs = new_obs_
+
+    def collect_rollouts(
+            self,
+            env: VecEnv,
+            callback: BaseCallback,
+            train_freq: TrainFreq,
+            replay_buffer: FullDictReplayBuffer,
+            action_noise: Optional[ActionNoise] = None,
+            learning_starts: int = 0,
+            log_interval: Optional[int] = None,
+    ) -> RolloutReturn:
+        """
+        Collect experiences and store them into a ``ReplayBuffer``.
+
+        :param env: The training environment
+        :param callback: Callback that will be called at each step
+            (and at the beginning and end of the rollout)
+        :param train_freq: How much experience to collect
+            by doing rollouts of current policy.
+            Either ``TrainFreq(<n>, TrainFrequencyUnit.STEP)``
+            or ``TrainFreq(<n>, TrainFrequencyUnit.EPISODE)``
+            with ``<n>`` being an integer greater than 0.
+        :param action_noise: Action noise that will be used for exploration
+            Required for deterministic policy (e.g. TD3). This can also be used
+            in addition to the stochastic policy for SAC.
+        :param learning_starts: Number of steps before learning for the warm-up phase.
+        :param replay_buffer:
+        :param log_interval: Log data every ``log_interval`` episodes
+        :return:
+        """
+        # Switch to eval mode (this affects batch norm / dropout)
+        self.policy.set_training_mode(False)
+
+        num_collected_steps, num_collected_episodes = 0, 0
+
+        assert isinstance(env, VecEnv), "You must pass a VecEnv"
+        assert train_freq.frequency > 0, "Should at least collect one step or episode."
+
+        if env.num_envs > 1:
+            assert train_freq.unit == TrainFrequencyUnit.STEP, "You must use only one env when doing episodic training."
+
+        if self.use_sde:
+            self.actor.reset_noise(env.num_envs)
+
+        callback.on_rollout_start()
+        continue_training = True
+        while should_collect_more_steps(train_freq, num_collected_steps, num_collected_episodes):
+            if self.use_sde and self.sde_sample_freq > 0 and num_collected_steps % self.sde_sample_freq == 0:
+                # Sample a new noise matrix
+                self.actor.reset_noise(env.num_envs)
+
+            # Select action randomly or according to policy
+            actions, buffer_actions = self._sample_action(learning_starts, action_noise, env.num_envs)
+
+            # Rescale and perform action
+            states = env.full_state.clone().detach()
+            new_obs, rewards, dones, infos = env.step(actions)
+
+            self.num_timesteps += env.num_envs
+            num_collected_steps += 1
+
+            # Give access to local variables
+            callback.update_locals(locals())
+            # Only stop training if return value is False, not when it is None.
+            if not callback.on_step():
+                return RolloutReturn(num_collected_steps * env.num_envs, num_collected_episodes, continue_training=False)
+
+            # Retrieve reward and episode length if using Monitor wrapper
+            self._update_info_buffer(infos, dones)
+
+            # Store data in replay buffer (normalized action and unnormalized observation)
+            self._store_transition(replay_buffer, buffer_actions, new_obs, rewards, dones, infos, states)  # type: ignore[arg-type]
+
+            self._update_current_progress_remaining(self.num_timesteps, self._total_timesteps)
+
+            # For DQN, check if the target network should be updated
+            # and update the exploration schedule
+            # For SAC/TD3, the update is dones as the same time as the gradient update
+            # see https://github.com/hill-a/stable-baselines/issues/900
+            self._on_step()
+
+            for idx, done in enumerate(dones):
+                if done:
+                    # Update stats
+                    num_collected_episodes += 1
+                    self._episode_num += 1
+
+                    if action_noise is not None:
+                        kwargs = dict(indices=[idx]) if env.num_envs > 1 else {}
+                        action_noise.reset(**kwargs)
+
+                    # Log training infos
+                    if log_interval is not None and self._episode_num % log_interval == 0:
+                        self._dump_logs()
+        callback.on_rollout_end()
+
+        return RolloutReturn(num_collected_steps * env.num_envs, num_collected_episodes, continue_training)
+
     #
     # def save(
     #         self,
@@ -635,27 +681,6 @@ class TemporalDiffer(SAC):
     #         action = buffer_action
     #     return action, buffer_action
     #
-    def predict(
-            self,
-            observation: Union[np.ndarray, Dict[str, np.ndarray]],
-            state: Optional[Tuple[np.ndarray, ...]] = None,
-            episode_start: Optional[np.ndarray] = None,
-            deterministic: bool = True,
-    ) -> Tuple[np.ndarray, Optional[Tuple[np.ndarray, ...]], th.Tensor]:
-        """
-        Get the policy action from an observation (and optional hidden state).
-        Includes sugar-coating to handle different observations (e.g. normalizing images).
-
-        :param observation: the input observation
-        :param state: The last hidden states (can be None, used in recurrent policies)
-        :param episode_start: The last masks (can be None, used in recurrent policies)
-            this correspond to beginning of episodes,
-            where the hidden states of the RNN must be reset.
-        :param deterministic: Whether or not to return deterministic actions.
-        :return: the model's action and the next hidden state
-            (used in recurrent policies)
-        """
-        return self.policy.predict(observation, state, episode_start, deterministic)
 
     def save(
             self,
@@ -663,8 +688,9 @@ class TemporalDiffer(SAC):
             exclude: Optional[Iterable[str]] = None,
             include: Optional[Iterable[str]] = None,
     ) -> None:
+        print(f"Model has been saved as {self.policy_save_path}")
         super().save(
-            path if path is not None else self.save_path,
+            path if path is not None else self.policy_save_path,
             exclude=exclude,
             include=include,
         )

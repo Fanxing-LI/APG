@@ -1,0 +1,1340 @@
+         64781122 function calls (62308612 primitive calls) in 356.885 seconds
+
+   Ordered by: cumulative time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000  356.890  356.890 /home/lfx-desktop/files/APG/examples/tracking/mtd.py:22(main)
+        1    0.004    0.004  356.176  356.176 /home/lfx-desktop/files/APG/algorithm/diff_grad_off_policy_algorithm.py:261(learn)
+       40    0.608    0.015  324.685    8.117 /home/lfx-desktop/files/APG/algorithm/diff_grad_off_policy_algorithm.py:319(train)
+      200    1.529    0.008  297.186    1.486 /home/lfx-desktop/files/APG/algorithm/diff_grad_off_policy_algorithm.py:161(train_actor)
+    20843   15.187    0.001  156.467    0.008 /home/lfx-desktop/files/APG/VisFly/envs/base/droneGymEnv.py:127(step)
+     4200    0.015    0.000  130.138    0.031 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor.py:463(backward)
+     4200    0.024    0.000  130.122    0.031 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/autograd/__init__.py:164(backward)
+     4200  130.037    0.031  130.037    0.031 {method 'run_backward' of 'torch._C._EngineBase' objects}
+    20843    0.129    0.000  125.807    0.006 /home/lfx-desktop/files/APG/VisFly/envs/base/droneEnv.py:324(step)
+    20843    6.479    0.000  115.770    0.006 /home/lfx-desktop/files/APG/VisFly/envs/base/dynamics.py:155(step)
+  1000464   39.746    0.000   46.762    0.000 /home/lfx-desktop/files/APG/VisFly/utils/maths.py:83(__mul__)
+   166744    7.449    0.000   36.653    0.000 /home/lfx-desktop/files/APG/VisFly/utils/maths.py:229(integrate)
+916644/128214    1.241    0.000   33.375    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:1507(_wrapped_call_impl)
+916644/128214    1.252    0.000   33.170    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:1513(_call_impl)
+       40    0.104    0.003   31.462    0.787 /home/lfx-desktop/files/APG/algorithm/diff_grad_off_policy_algorithm.py:469(collect_rollouts)
+    24843    0.095    0.000   30.363    0.001 /home/lfx-desktop/files/APG/VisFly/utils/policies/td_policies.py:178(action_log_prob)
+   161055    0.842    0.000   29.509    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/container.py:215(forward)
+   166744    3.362    0.000   26.542    0.000 /home/lfx-desktop/files/APG/VisFly/utils/maths.py:40(inv_rotate)
+   375795    0.692    0.000   25.221    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/linear.py:115(forward)
+   166744    2.986    0.000   24.931    0.000 /home/lfx-desktop/files/APG/VisFly/utils/maths.py:32(rotate)
+   375795   24.360    0.000   24.360    0.000 {built-in method torch._C._nn.linear}
+   166744    5.016    0.000   22.287    0.000 /home/lfx-desktop/files/APG/VisFly/utils/maths.py:214(_get_derivatives)
+    28842    0.452    0.000   20.790    0.001 /home/lfx-desktop/files/APG/VisFly/utils/policies/td_policies.py:153(get_action_dist_params)
+  2343596   16.219    0.000   16.473    0.000 /home/lfx-desktop/files/APG/VisFly/utils/maths.py:5(__init__)
+    24843    0.539    0.000   15.506    0.001 /home/lfx-desktop/files/APG/VisFly/utils/policies/td_policies.py:60(forward)
+    23948    3.131    0.000   13.017    0.001 /home/lfx-desktop/files/APG/VisFly/envs/base/droneEnv.py:291(update_collision)
+    24843    0.063    0.000   12.208    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/distributions.py:257(log_prob_from_params)
+    74529    0.120    0.000   11.559    0.000 /home/lfx-desktop/files/APG/VisFly/utils/policies/td_policies.py:69(<genexpr>)
+    28842    0.063    0.000    9.574    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/distributions.py:188(actions_from_params)
+   166744    1.340    0.000    9.154    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/dynamics.py:305(_run_motors)
+    61725    8.911    0.000    8.911    0.000 {method 'min' of 'torch._C.TensorBase' objects}
+    53685    0.137    0.000    7.049    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/policies.py:122(extract_features)
+   166744    0.964    0.000    6.622    0.000 /home/lfx-desktop/files/APG/VisFly/utils/maths.py:144(normalize)
+    28842    0.031    0.000    6.421    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/distributions.py:80(get_actions)
+    28842    5.511    0.000    6.391    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/distributions.py:247(sample)
+     4000    0.018    0.000    5.979    0.001 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/off_policy_algorithm.py:360(_sample_action)
+    53685    0.054    0.000    5.975    0.000 /home/lfx-desktop/files/APG/VisFly/utils/policies/extractors.py:55(forward)
+    53685    0.063    0.000    5.921    0.000 /home/lfx-desktop/files/APG/VisFly/utils/policies/extractors.py:47(extract_with_recurrent)
+     3999    0.009    0.000    5.918    0.001 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/base_class.py:533(predict)
+     3999    0.065    0.000    5.909    0.001 /home/lfx-desktop/files/APG/VisFly/utils/policies/td_policies.py:262(predict)
+    53685    0.105    0.000    5.707    0.000 /home/lfx-desktop/files/APG/VisFly/utils/policies/extractors.py:358(extract)
+   333488    2.760    0.000    5.212    0.000 /home/lfx-desktop/files/APG/VisFly/utils/maths.py:147(conjugate)
+   166744    3.623    0.000    5.083    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/dynamics.py:337(_compute_rotor_omega)
+  1637515    0.871    0.000    4.790    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor.py:34(wrapped)
+   134717    0.761    0.000    4.365    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:2171(parameters)
+     3102    0.099    0.000    4.332    0.001 /home/lfx-desktop/files/APG/VisFly/envs/base/droneGymEnv.py:217(reset_by_id)
+     4200    0.011    0.000    4.283    0.001 /home/lfx-desktop/files/APG/algorithm/common.py:832(sample)
+     4200    0.020    0.000    4.272    0.001 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/buffers.py:105(sample)
+     3105    0.023    0.000    4.252    0.001 /home/lfx-desktop/files/APG/VisFly/envs/base/droneEnv.py:232(reset_agents)
+  3810705    4.154    0.000    4.154    0.000 {method 'clone' of 'torch._C.TensorBase' objects}
+     4200    1.570    0.000    3.883    0.001 /home/lfx-desktop/files/APG/algorithm/common.py:847(_get_samples)
+   166744    2.420    0.000    3.551    0.000 /home/lfx-desktop/files/APG/VisFly/utils/maths.py:101(__add__)
+     3999    0.009    0.000    3.328    0.001 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/sac/policies.py:352(_predict)
+     3999    0.015    0.000    3.290    0.001 /home/lfx-desktop/files/APG/VisFly/utils/policies/td_policies.py:146(forward)
+   134717    0.430    0.000    3.146    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:2196(named_parameters)
+    24843    0.394    0.000    3.116    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/distributions.py:227(log_prob)
+    32844    0.209    0.000    3.107    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/policies.py:148(device)
+    28842    0.046    0.000    3.090    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/distributions.py:221(proba_distribution)
+    28842    0.271    0.000    3.044    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/distributions.py:153(proba_distribution)
+    25046    0.848    0.000    3.015    0.000 /home/lfx-desktop/files/APG/VisFly/envs/TrackingEnv.py:155(get_observation)
+   166744    1.476    0.000    3.009    0.000 /home/lfx-desktop/files/APG/VisFly/utils/maths.py:141(norm)
+   134717    1.044    0.000    2.886    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:2157(_named_members)
+   165860    2.782    0.000    2.782    0.000 {method 'to' of 'torch._C.TensorBase' objects}
+   166744    1.508    0.000    2.648    0.000 /home/lfx-desktop/files/APG/VisFly/utils/maths.py:95(__truediv__)
+   823000    1.878    0.000    2.632    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneGymEnv.py:167(<dictcomp>)
+   166944    0.717    0.000    2.618    0.000 /home/lfx-desktop/files/APG/VisFly/utils/maths.py:197(clone)
+    28842    0.133    0.000    2.461    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/distributions/normal.py:50(__init__)
+     4200    0.106    0.000    2.350    0.001 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/utils/clip_grad.py:12(clip_grad_norm_)
+    24843    0.068    0.000    2.226    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/distributions.py:167(log_prob)
+    20843    0.949    0.000    2.140    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/dynamics.py:213(_get_thrust_from_cmd)
+    20843    0.894    0.000    2.108    0.000 /home/lfx-desktop/files/APG/VisFly/envs/TrackingEnv.py:101(get_reward)
+   515001    0.443    0.000    2.104    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor.py:1012(__iter__)
+  1241738    2.030    0.000    2.030    0.000 {method 'pow' of 'torch._C.TensorBase' objects}
+   166744    1.677    0.000    2.022    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/dynamics.py:322(_compute_thrust)
+   604790    1.969    0.000    1.969    0.000 {built-in method torch.stack}
+783543/353785    1.932    0.000    1.959    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:2333(named_modules)
+    24843    0.905    0.000    1.958    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/distributions/normal.py:77(log_prob)
+     4079    0.023    0.000    1.933    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/sac/policies.py:355(set_training_mode)
+     2902    0.009    0.000    1.895    0.001 /home/lfx-desktop/files/APG/VisFly/envs/base/droneGymEnv.py:258(examine)
+     8159    0.009    0.000    1.890    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/policies.py:201(set_training_mode)
+142782/8159    0.640    0.000    1.881    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:2375(train)
+     4200    0.047    0.000    1.749    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/optimizer.py:368(wrapper)
+  3446864    1.707    0.000    1.707    0.000 {method 'detach' of 'torch._C.TensorBase' objects}
+   268425    0.228    0.000    1.622    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/activation.py:100(forward)
+  2505123    1.612    0.000    1.612    0.000 {method 'numpy' of 'torch._C.TensorBase' objects}
+     4200    0.032    0.000    1.611    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/optimizer.py:58(_use_grad)
+   333488    0.582    0.000    1.597    0.000 /home/lfx-desktop/files/APG/VisFly/utils/maths.py:79(imag)
+     4200    0.031    0.000    1.569    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/adam.py:133(step)
+   124533    1.545    0.000    1.545    0.000 {built-in method torch.as_tensor}
+    28842    0.842    0.000    1.520    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/distributions/distribution.py:38(__init__)
+     4200    0.116    0.000    1.451    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/utils/clip_grad.py:39(<listcomp>)
+   268425    0.134    0.000    1.394    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/functional.py:1462(relu)
+   515001    1.394    0.000    1.394    0.000 {method 'unbind' of 'torch._C.TensorBase' objects}
+     4200    0.057    0.000    1.304    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/adam.py:258(adam)
+   246258    0.466    0.000    1.250    0.000 /home/lfx-desktop/files/APG/VisFly/utils/maths.py:150(toTensor)
+   268425    1.227    0.000    1.227    0.000 {built-in method torch.relu}
+   525331    1.148    0.000    1.148    0.000 {built-in method torch.tensor}
+   107320    0.174    0.000    1.084    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor.py:728(norm)
+    74540    0.579    0.000    1.051    0.000 {built-in method builtins.all}
+9492442/9237954    0.765    0.000    1.016    0.000 {built-in method builtins.isinstance}
+   224833    0.111    0.000    1.007    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor.py:939(__rsub__)
+    25200    0.012    0.000    0.981    0.000 /home/lfx-desktop/files/APG/algorithm/common.py:880(to_torch)
+    20843    0.869    0.000    0.978    0.000 /home/lfx-desktop/files/APG/VisFly/utils/maths.py:302(cross)
+     4200    0.084    0.000    0.946    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/adam.py:448(_multi_tensor_adam)
+   224833    0.896    0.000    0.896    0.000 {built-in method torch.rsub}
+   107320    0.344    0.000    0.896    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/functional.py:1495(norm)
+   277648    0.581    0.000    0.886    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:2277(children)
+     4204    0.021    0.000    0.834    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_compile.py:20(inner)
+   529326    0.610    0.000    0.815    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor.py:996(__len__)
+     2905    0.072    0.000    0.809    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneEnv.py:213(_generate_state)
+    73840    0.350    0.000    0.794    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/dynamics.py:529(orientation)
+    28842    0.054    0.000    0.741    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/distributions/utils.py:22(broadcast_all)
+    28842    0.038    0.000    0.735    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/distributions.py:181(sample)
+    28842    0.334    0.000    0.697    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/distributions/normal.py:72(rsample)
+    20843    0.581    0.000    0.692    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/dynamics.py:482(_de_normalize)
+     5674    0.083    0.000    0.689    0.000 /home/lfx-desktop/files/APG/VisFly/utils/randomization.py:33(safe_generate)
+107370/53685    0.280    0.000    0.686    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/preprocessing.py:92(preprocess_obs)
+     4200    0.675    0.000    0.675    0.000 /home/lfx-desktop/files/APG/algorithm/common.py:856(<dictcomp>)
+   170944    0.453    0.000    0.669    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor.py:943(__rdiv__)
+   333488    0.662    0.000    0.662    0.000 {built-in method torch.sqrt}
+    97788    0.635    0.000    0.635    0.000 {built-in method torch.hstack}
+    23951    0.107    0.000    0.617    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/dynamics.py:560(state)
+  2505123    0.600    0.000    0.600    0.000 {method 'cpu' of 'torch._C.TensorBase' objects}
+    45889    0.034    0.000    0.577    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneGymEnv.py:340(orientation)
+    24843    0.377    0.000    0.575    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/distributions/distribution.py:270(_validate_sample)
+   111520    0.561    0.000    0.561    0.000 {built-in method torch._C._linalg.linalg_vector_norm}
+    45889    0.032    0.000    0.543    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneEnv.py:388(orientation)
+      400    0.018    0.000    0.535    0.001 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/utils.py:447(polyak_update)
+   166744    0.526    0.000    0.526    0.000 {built-in method torch._C._linalg.linalg_cross}
+        1    0.000    0.000    0.517    0.517 /home/lfx-desktop/files/APG/algorithm/diff_grad_off_policy_algorithm.py:46(__init__)
+        1    0.000    0.000    0.517    0.517 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/sac/sac.py:90(__init__)
+        1    0.000    0.000    0.516    0.516 /home/lfx-desktop/files/APG/algorithm/diff_grad_off_policy_algorithm.py:136(_setup_model)
+     4204    0.019    0.000    0.494    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_dynamo/decorators.py:32(disable)
+     3200    0.360    0.000    0.491    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/utils.py:429(zip_strict)
+  1103904    0.472    0.000    0.472    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:1675(__getattr__)
+  1989813    0.469    0.000    0.469    0.000 {built-in method torch._C._get_tracing_state}
+    66529    0.469    0.000    0.469    0.000 {built-in method torch.cat}
+   103370    0.457    0.000    0.457    0.000 {method 'all' of 'torch._C.TensorBase' objects}
+     4204    0.039    0.000    0.446    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_dynamo/eval_frame.py:406(__call__)
+        1    0.000    0.000    0.443    0.443 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/sac/sac.py:159(_setup_model)
+        1    0.000    0.000    0.442    0.442 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/off_policy_algorithm.py:172(_setup_model)
+     3938    0.439    0.000    0.439    0.000 {built-in method torch.zeros}
+     4000    0.060    0.000    0.433    0.000 /home/lfx-desktop/files/APG/algorithm/diff_grad_off_policy_algorithm.py:402(_store_transition)
+        1    0.000    0.000    0.432    0.432 /home/lfx-desktop/files/APG/algorithm/common.py:747(__init__)
+     4200    0.399    0.000    0.399    0.000 /home/lfx-desktop/files/APG/algorithm/common.py:858(<dictcomp>)
+     4200    0.309    0.000    0.368    0.000 {method 'randint' of 'numpy.random.mtrand.RandomState' objects}
+   147071    0.166    0.000    0.362    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:1690(__setattr__)
+   841748    0.281    0.000    0.357    0.000 /home/lfx-desktop/files/APG/VisFly/utils/type.py:115(__getitem__)
+     5674    0.276    0.000    0.356    0.000 /home/lfx-desktop/files/APG/VisFly/utils/maths.py:171(from_euler)
+   217528    0.332    0.000    0.332    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/dynamics.py:525(position)
+    41686    0.330    0.000    0.330    0.000 {method 'sum' of 'torch._C.TensorBase' objects}
+     4208    0.045    0.000    0.320    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_dynamo/eval_frame.py:454(_fn)
+    28842    0.035    0.000    0.308    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/distributions/utils.py:56(_standard_normal)
+   277648    0.287    0.000    0.305    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:2286(named_children)
+     3105    0.113    0.000    0.303    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/dynamics.py:120(reset)
+     8400    0.037    0.000    0.288    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/utils/_foreach_utils.py:42(_has_foreach_support)
+    53885    0.285    0.000    0.285    0.000 {built-in method torch.clamp}
+    20843    0.051    0.000    0.283    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/dynamics.py:196(ugly_fix)
+    71641    0.266    0.000    0.266    0.000 {method 'any' of 'torch._C.TensorBase' objects}
+     4200    0.005    0.000    0.255    0.000 /home/lfx-desktop/files/APG/algorithm/common.py:864(<dictcomp>)
+     4148    0.075    0.000    0.252    0.000 {built-in method builtins.sum}
+    53685    0.233    0.000    0.233    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/distributions/constraints.py:331(check)
+     4000    0.027    0.000    0.225    0.000 /home/lfx-desktop/files/APG/algorithm/common.py:812(add)
+     4204    0.005    0.000    0.223    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_dynamo/skipfiles.py:404(check)
+    32841    0.068    0.000    0.222    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/utils.py:474(obs_as_tensor)
+  1674357    0.219    0.000    0.219    0.000 {built-in method torch._C._has_torch_function}
+     4204    0.024    0.000    0.218    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_dynamo/skipfiles.py:371(check_verbose)
+   170944    0.216    0.000    0.216    0.000 {method 'reciprocal' of 'torch._C.TensorBase' objects}
+    28842    0.211    0.000    0.211    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/distributions/constraints.py:344(check)
+    33043    0.209    0.000    0.209    0.000 {built-in method torch.ones_like}
+     4200    0.003    0.000    0.205    0.000 /home/lfx-desktop/files/APG/algorithm/common.py:865(<dictcomp>)
+    24843    0.029    0.000    0.200    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/distributions.py:110(sum_independent_dims)
+     5674    0.163    0.000    0.194    0.000 /home/lfx-desktop/files/APG/VisFly/utils/randomization.py:98(generate)
+     4000    0.074    0.000    0.193    0.000 /home/lfx-desktop/files/APG/algorithm/common.py:630(add)
+    36842    0.088    0.000    0.193    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/functional.py:47(broadcast_tensors)
+     8400    0.030    0.000    0.193    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/utils/_contextlib.py:112(decorate_context)
+22667/4001    0.054    0.000    0.192    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/copy.py:128(deepcopy)
+     4200    0.082    0.000    0.184    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/optimizer.py:788(zero_grad)
+        1    0.000    0.000    0.180    0.180 /home/lfx-desktop/files/APG/algorithm/diff_grad_off_policy_algorithm.py:631(save)
+        1    0.000    0.000    0.180    0.180 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/base_class.py:793(save)
+    12640    0.101    0.000    0.180    0.000 {built-in method builtins.any}
+        1    0.000    0.000    0.180    0.180 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/save_util.py:293(save_to_zip_file)
+     4200    0.012    0.000    0.174    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/optimizer.py:109(_default_to_fused_or_foreach)
+     4000    0.004    0.000    0.173    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneGymEnv.py:372(full_state)
+   117600    0.126    0.000    0.171    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/optimizer.py:84(_get_value)
+    12000    0.022    0.000    0.171    0.000 /home/lfx-desktop/files/APG/algorithm/diff_grad_off_policy_algorithm.py:376(<genexpr>)
+     4000    0.004    0.000    0.169    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneEnv.py:408(full_state)
+     4000    0.028    0.000    0.164    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/dynamics.py:574(full_state)
+     4200    0.163    0.000    0.163    0.000 {built-in method torch.randint}
+        1    0.001    0.001    0.163    0.163 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/save_util.py:75(data_to_json)
+     4200    0.128    0.000    0.163    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/adam.py:80(_init_group)
+     4204    0.020    0.000    0.163    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/inspect.py:693(getsourcefile)
+    99649    0.081    0.000    0.159    0.000 {built-in method builtins.hasattr}
+4525/4001    0.044    0.000    0.157    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/copy.py:258(_reconstruct)
+    28842    0.152    0.000    0.152    0.000 {method 'normal_' of 'torch._C.TensorBase' objects}
+     8000    0.026    0.000    0.150    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/functional.py:3312(mse_loss)
+    86526    0.132    0.000    0.145    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/distributions/utils.py:38(<genexpr>)
+    28842    0.145    0.000    0.145    0.000 {built-in method torch.tanh}
+    32841    0.025    0.000    0.144    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/utils.py:485(<dictcomp>)
+    28842    0.141    0.000    0.141    0.000 {method 'exp' of 'torch._C.TensorBase' objects}
+     4204    0.015    0.000    0.139    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_dynamo/skipfiles.py:304(check_file)
+    20934    0.137    0.000    0.137    0.000 {method 'max' of 'torch._C.TensorBase' objects}
+    62529    0.137    0.000    0.137    0.000 {method 'clamp' of 'torch._C.TensorBase' objects}
+     4200    0.038    0.000    0.131    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/adam.py:565(<listcomp>)
+   128230    0.130    0.000    0.130    0.000 {method 'item' of 'torch._C.TensorBase' objects}
+    69837    0.047    0.000    0.127    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneEnv.py:384(position)
+    24843    0.124    0.000    0.124    0.000 {built-in method torch.sum}
+    24843    0.123    0.000    0.123    0.000 {method 'log' of 'torch._C.TensorBase' objects}
+  1047152    0.122    0.000    0.122    0.000 {method 'dim' of 'torch._C.TensorBase' objects}
+    45889    0.034    0.000    0.122    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneGymEnv.py:336(position)
+    40512    0.122    0.000    0.122    0.000 {built-in method torch.empty}
+     4200    0.121    0.000    0.121    0.000 {built-in method torch._foreach_norm}
+     4000    0.081    0.000    0.116    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/base_class.py:438(_update_info_buffer)
+    21046    0.115    0.000    0.115    0.000 {built-in method torch.arange}
+    45889    0.030    0.000    0.114    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneGymEnv.py:344(velocity)
+  1019969    0.113    0.000    0.113    0.000 {built-in method torch._C._has_torch_function_unary}
+    16843    0.113    0.000    0.113    0.000 {built-in method torch.clip}
+     4200    0.032    0.000    0.111    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/adam.py:566(<listcomp>)
+    53686    0.062    0.000    0.108    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/typing.py:719(__instancecheck__)
+    45889    0.030    0.000    0.107    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneGymEnv.py:348(angular_velocity)
+     4200    0.107    0.000    0.107    0.000 {built-in method torch._foreach_add}
+    53685    0.107    0.000    0.107    0.000 /home/lfx-desktop/files/APG/VisFly/utils/policies/extractors.py:58(is_recurrent)
+    41686    0.106    0.000    0.106    0.000 {built-in method torch.full}
+   161055    0.070    0.000    0.105    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/container.py:207(__iter__)
+     4200    0.006    0.000    0.104    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/optimizer.py:396(_group_tensors_by_device_and_dtype)
+    86526    0.093    0.000    0.101    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/distributions/utils.py:43(<genexpr>)
+   126000    0.097    0.000    0.097    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/utils/_foreach_utils.py:45(<genexpr>)
+   446148    0.081    0.000    0.097    0.000 {method 'add' of 'set' objects}
+    69259    0.059    0.000    0.097    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/autograd/grad_mode.py:183(__init__)
+     8400    0.018    0.000    0.096    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/autograd/profiler.py:604(__enter__)
+    53686    0.075    0.000    0.096    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/preprocessing.py:27(is_image_space)
+   963/16    0.020    0.000    0.089    0.006 {function CloudPickler.dump at 0x7fa7c102eb80}
+     8400    0.016    0.000    0.087    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/utils/_foreach_utils.py:30(_group_tensors_by_device_and_dtype)
+     4200    0.030    0.000    0.085    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/adam.py:570(<listcomp>)
+     8000    0.085    0.000    0.085    0.000 {built-in method torch._C._nn.mse_loss}
+    45889    0.029    0.000    0.084    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneEnv.py:392(velocity)
+    73840    0.084    0.000    0.084    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/dynamics.py:540(velocity)
+    20843    0.013    0.000    0.084    0.000 /home/lfx-desktop/files/APG/VisFly/envs/TrackingEnv.py:97(get_success)
+    24843    0.083    0.000    0.083    0.000 {built-in method torch.log}
+     7999    0.083    0.000    0.083    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/policies.py:400(unscale_action)
+       12    0.000    0.000    0.080    0.007 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/cloudpickle/cloudpickle_fast.py:59(dumps)
+       12    0.000    0.000    0.080    0.007 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/cloudpickle/cloudpickle_fast.py:630(dump)
+    36842    0.078    0.000    0.078    0.000 {built-in method torch.broadcast_tensors}
+     8400    0.005    0.000    0.078    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_ops.py:750(__call__)
+   147116    0.058    0.000    0.078    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/parameter.py:8(__instancecheck__)
+    45889    0.029    0.000    0.077    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneEnv.py:396(angular_velocity)
+    63000    0.076    0.000    0.076    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/optimizer.py:122(<genexpr>)
+   108424    0.029    0.000    0.076    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/abc.py:117(__instancecheck__)
+    73840    0.075    0.000    0.075    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/dynamics.py:544(angular_velocity)
+     8736    0.020    0.000    0.075    0.000 {built-in method builtins.next}
+   213809    0.060    0.000    0.074    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:2224(<lambda>)
+     8400    0.073    0.000    0.073    0.000 {built-in method torch._ops.profiler._record_function_enter_new}
+     4200    0.018    0.000    0.071    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/optimizer.py:321(_cuda_graph_capture_health_check)
+     4200    0.070    0.000    0.070    0.000 {built-in method torch._foreach_sqrt}
+     8408    0.013    0.000    0.068    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/package/package_importer.py:695(_patched_getfile)
+   676056    0.068    0.000    0.068    0.000 {built-in method builtins.iter}
+       53    0.001    0.000    0.067    0.001 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/off_policy_algorithm.py:409(_dump_logs)
+    50448    0.061    0.000    0.065    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_dynamo/skipfiles.py:308(<genexpr>)
+  1704984    0.065    0.000    0.065    0.000 {method 'get' of 'dict' objects}
+     8400    0.064    0.000    0.064    0.000 {built-in method torch._foreach_add_}
+     8400    0.030    0.000    0.063    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/autograd/profiler.py:610(__exit__)
+   842768    0.063    0.000    0.063    0.000 {method 'keys' of 'dict' objects}
+     8400    0.062    0.000    0.062    0.000 {built-in method torch._C._group_tensors_by_device_and_dtype}
+       53    0.000    0.000    0.059    0.001 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/logger.py:530(dump)
+     4206    0.009    0.000    0.059    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/fromnumeric.py:2979(prod)
+      951    0.005    0.000    0.057    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/serialization.py:575(save)
+243512/243506    0.031    0.000    0.056    0.000 {built-in method builtins.len}
+     4200    0.016    0.000    0.056    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/autograd/__init__.py:59(_make_grads)
+    18008    0.027    0.000    0.056    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/autograd/grad_mode.py:79(__enter__)
+    58800    0.043    0.000    0.056    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/optimizer.py:97(_dispatch_sqrt)
+     4200    0.010    0.000    0.055    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/utils/clip_grad.py:46(<listcomp>)
+    28842    0.053    0.000    0.055    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/distributions/distribution.py:256(_extended_shape)
+      200    0.007    0.000    0.055    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneGymEnv.py:190(detach)
+    28842    0.018    0.000    0.055    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/flatten.py:48(forward)
+   253426    0.038    0.000    0.054    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor.py:1034(__hash__)
+     8408    0.038    0.000    0.053    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/inspect.py:655(getfile)
+     4955    0.013    0.000    0.052    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/fromnumeric.py:71(_wrapreduction)
+     8400    0.052    0.000    0.052    0.000 {built-in method torch._foreach_mul_}
+    63000    0.049    0.000    0.052    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/adam.py:301(<genexpr>)
+   1477/1    0.003    0.000    0.049    0.049 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/copy.py:226(_deepcopy_dict)
+     4000    0.035    0.000    0.048    0.000 /home/lfx-desktop/files/APG/algorithm/common.py:661(<listcomp>)
+   108424    0.047    0.000    0.047    0.000 {built-in method _abc._abc_instancecheck}
+    16495    0.047    0.000    0.047    0.000 {method 'reshape' of 'torch._C.TensorBase' objects}
+       95    0.000    0.000    0.046    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor.py:455(__repr__)
+       95    0.001    0.000    0.046    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor_str.py:674(_str)
+    20843    0.011    0.000    0.046    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneGymEnv.py:274(get_failure)
+    53686    0.032    0.000    0.046    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/typing.py:848(__subclasscheck__)
+        8    0.000    0.000    0.046    0.006 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/copy.py:200(_deepcopy_list)
+     4204    0.008    0.000    0.045    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/cuda/__init__.py:128(is_available)
+     4356    0.003    0.000    0.045    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/contextlib.py:114(__enter__)
+      947    0.001    0.000    0.043    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/storage.py:935(__reduce__)
+      200    0.001    0.000    0.043    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneEnv.py:348(detach)
+       95    0.002    0.000    0.043    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor_str.py:390(_str_intern)
+      200    0.005    0.000    0.043    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/dynamics.py:99(detach)
+   841748    0.042    0.000    0.042    0.000 {function TensorDict.__getitem__ at 0x7fa7b6e35dc0}
+       95    0.001    0.000    0.040    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor_str.py:302(_tensor_str)
+   121414    0.039    0.000    0.039    0.000 {method 'size' of 'torch._C.TensorBase' objects}
+   118945    0.039    0.000    0.039    0.000 {built-in method torch._C._set_grad_enabled}
+     4356    0.005    0.000    0.038    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/contextlib.py:123(__exit__)
+    18008    0.018    0.000    0.038    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/autograd/grad_mode.py:83(__exit__)
+     8400    0.016    0.000    0.038    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/utils/_contextlib.py:141(clone)
+     8416    0.024    0.000    0.037    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_dynamo/eval_frame.py:120(backend_cache_wrapper)
+    28843    0.037    0.000    0.037    0.000 {method 'flatten' of 'torch._C.TensorBase' objects}
+        3    0.000    0.000    0.036    0.012 /home/lfx-desktop/files/APG/VisFly/envs/base/droneGymEnv.py:205(reset)
+    53685    0.036    0.000    0.036    0.000 {method 'float' of 'torch._C.TensorBase' objects}
+        3    0.000    0.000    0.036    0.012 /home/lfx-desktop/files/APG/VisFly/envs/base/droneEnv.py:225(reset)
+     4200    0.036    0.000    0.036    0.000 {built-in method torch._foreach_addcdiv_}
+       53    0.001    0.000    0.035    0.001 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/logger.py:402(write)
+     4000    0.035    0.000    0.035    0.000 {built-in method torch.min}
+     5194    0.035    0.000    0.035    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+     4204    0.006    0.000    0.034    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/cuda/__init__.py:124(_nvml_based_avail)
+      947    0.005    0.000    0.034    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/serialization.py:636(_legacy_save)
+     2902    0.033    0.000    0.033    0.000 /home/lfx-desktop/files/APG/VisFly/utils/maths.py:121(__setitem__)
+     4200    0.033    0.000    0.033    0.000 {built-in method torch._foreach_addcmul_}
+     4204    0.004    0.000    0.033    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_dynamo/utils.py:741(getfile)
+   538357    0.032    0.000    0.032    0.000 {method 'items' of 'collections.OrderedDict' objects}
+    22696    0.031    0.000    0.031    0.000 {built-in method torch.rand}
+     8400    0.005    0.000    0.031    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_ops.py:512(__call__)
+       95    0.008    0.000    0.031    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor_str.py:122(__init__)
+      853    0.008    0.000    0.030    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor.py:82(__deepcopy__)
+    18008    0.028    0.000    0.030    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/autograd/grad_mode.py:74(__init__)
+     4200    0.029    0.000    0.029    0.000 {built-in method torch._foreach_div_}
+     8400    0.023    0.000    0.029    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/autograd/profiler.py:593(__init__)
+    25046    0.029    0.000    0.029    0.000 /home/lfx-desktop/files/APG/VisFly/utils/type.py:102(__init__)
+     4204    0.006    0.000    0.028    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/os.py:771(getenv)
+     4200    0.027    0.000    0.027    0.000 {built-in method torch._foreach_lerp_}
+     4200    0.008    0.000    0.026    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/utils/clip_grad.py:61(<listcomp>)
+     4211    0.003    0.000    0.026    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/genericpath.py:16(exists)
+     8400    0.026    0.000    0.026    0.000 {built-in method torch._ops.profiler.}
+     4204    0.012    0.000    0.025    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_dynamo/eval_frame.py:592(__init__)
+     9051    0.016    0.000    0.025    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/copy.py:263(<genexpr>)
+     4000    0.024    0.000    0.024    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/policies.py:386(scale_action)
+      261    0.001    0.000    0.024    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:1487(_array_repr_implementation)
+       94    0.000    0.000    0.023    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:1325(refresh)
+    57684    0.011    0.000    0.023    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/distributions/constraints.py:147(is_dependent)
+       53    0.004    0.000    0.023    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/logger.py:175(write)
+     4215    0.023    0.000    0.023    0.000 {built-in method posix.stat}
+     1088    0.002    0.000    0.023    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor.py:212(__reduce_ex__)
+       95    0.000    0.000    0.023    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:1464(display)
+     4204    0.007    0.000    0.022    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/_collections_abc.py:760(get)
+   171186    0.022    0.000    0.022    0.000 {built-in method builtins.getattr}
+      267    0.001    0.000    0.021    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:561(array2string)
+     2902    0.021    0.000    0.021    0.000 {built-in method torch.where}
+       53    0.000    0.000    0.021    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/utils/tensorboard/writer.py:1247(flush)
+       54    0.000    0.000    0.021    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tensorboard/summary/writer/event_file_writer.py:119(flush)
+       54    0.000    0.000    0.021    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tensorboard/summary/writer/event_file_writer.py:180(flush)
+    17023    0.021    0.000    0.021    0.000 {built-in method torch.cos}
+       53    0.000    0.000    0.021    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/utils/tensorboard/writer.py:146(flush)
+   115382    0.021    0.000    0.021    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/overrides.py:1823(is_tensor_like)
+    36842    0.014    0.000    0.021    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_VF.py:26(__getattr__)
+       54    0.000    0.000    0.020    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/queue.py:79(join)
+       55    0.000    0.000    0.020    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/threading.py:280(wait)
+    24843    0.012    0.000    0.020    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/autograd/grad_mode.py:195(__exit__)
+      667    0.020    0.000    0.020    0.000 {method 'acquire' of '_thread.lock' objects}
+   308358    0.020    0.000    0.020    0.000 {built-in method builtins.id}
+      267    0.001    0.000    0.019    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:506(wrapper)
+     1088    0.011    0.000    0.019    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor.py:247(_reduce_ex_internal)
+      267    0.001    0.000    0.019    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:523(_array2string)
+    20843    0.016    0.000    0.018    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneGymEnv.py:316(is_collision)
+       53    0.000    0.000    0.018    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:716(write)
+    53691    0.018    0.000    0.018    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/gymnasium/spaces/dict.py:179(__getitem__)
+     4000    0.006    0.000    0.017    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/callbacks.py:128(update_locals)
+    17023    0.017    0.000    0.017    0.000 {built-in method torch.sin}
+    18008    0.014    0.000    0.017    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/utils/_contextlib.py:149(__new__)
+    12612    0.014    0.000    0.017    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/inspect.py:700(<genexpr>)
+      106    0.001    0.000    0.017    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:725(external_write_mode)
+      148    0.000    0.000    0.016    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:457(print_status)
+     6012    0.016    0.000    0.016    0.000 {built-in method torch.ones}
+   178247    0.016    0.000    0.016    0.000 {method 'values' of 'collections.OrderedDict' objects}
+    16816    0.014    0.000    0.016    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/inspect.py:703(<genexpr>)
+     4204    0.010    0.000    0.015    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/functools.py:35(update_wrapper)
+     4205    0.011    0.000    0.015    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/os.py:674(__getitem__)
+     4008    0.015    0.000    0.015    0.000 {method '__deepcopy__' of 'numpy.ndarray' objects}
+      267    0.001    0.000    0.015    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:452(_get_format_function)
+   232216    0.015    0.000    0.015    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_jit_internal.py:1120(is_scripting)
+    91467    0.015    0.000    0.015    0.000 {built-in method torch.is_grad_enabled}
+        4    0.002    0.000    0.015    0.004 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/serialization.py:780(_save)
+    57807    0.015    0.000    0.015    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/gymnasium/spaces/box.py:139(shape)
+     6629    0.009    0.000    0.014    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/serialization.py:647(persistent_id)
+      148    0.000    0.000    0.014    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/utils.py:378(disp_len)
+      148    0.000    0.000    0.014    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/utils.py:374(_text_width)
+     4356    0.006    0.000    0.014    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/contextlib.py:261(helper)
+     5374    0.010    0.000    0.014    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneGymEnv.py:171(<dictcomp>)
+     2800    0.013    0.000    0.013    0.000 {method 'mul_' of 'torch._C.TensorBase' objects}
+      446    0.002    0.000    0.013    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/utils/tensorboard/writer.py:353(add_scalar)
+     4204    0.012    0.000    0.013    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_dynamo/eval_frame.py:341(__init__)
+   156017    0.013    0.000    0.013    0.000 {method 'items' of 'dict' objects}
+   317741    0.013    0.000    0.013    0.000 {method 'append' of 'list' objects}
+        1    0.000    0.000    0.013    0.013 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/off_policy_algorithm.py:252(_setup_learn)
+        1    0.000    0.000    0.013    0.013 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/base_class.py:383(_setup_learn)
+        1    0.000    0.000    0.013    0.013 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/__init__.py:117(safe_load)
+        1    0.000    0.000    0.013    0.013 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/__init__.py:74(load)
+        1    0.000    0.000    0.013    0.013 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/constructor.py:47(get_single_data)
+      178    0.000    0.000    0.013    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:411(<lambda>)
+     4865    0.002    0.000    0.013    0.000 {method 'format' of 'str' objects}
+    24843    0.008    0.000    0.012    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/autograd/grad_mode.py:192(__enter__)
+      178    0.001    0.000    0.012    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:907(__init__)
+    83768    0.012    0.000    0.012    0.000 {built-in method math.sqrt}
+     9109    0.012    0.000    0.012    0.000 {method 'update' of 'dict' objects}
+        1    0.000    0.000    0.012    0.012 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/composer.py:29(get_single_node)
+       40    0.000    0.000    0.012    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:1198(update)
+        1    0.000    0.000    0.012    0.012 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/composer.py:50(compose_document)
+    120/1    0.001    0.000    0.012    0.012 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/composer.py:63(compose_node)
+     16/1    0.000    0.000    0.012    0.012 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/composer.py:117(compose_mapping_node)
+      178    0.004    0.000    0.012    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:934(fillFormat)
+    24843    0.012    0.000    0.012    0.000 {built-in method math.log}
+      853    0.001    0.000    0.011    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/storage.py:838(_deepcopy)
+    58800    0.011    0.000    0.011    0.000 {built-in method torch.is_complex}
+      373    0.000    0.000    0.011    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/parser.py:94(check_event)
+   172340    0.010    0.000    0.010    0.000 {function _ParameterMeta.__instancecheck__ at 0x7fa88030f430}
+     2430    0.002    0.000    0.010    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor.py:961(__format__)
+     5374    0.010    0.000    0.010    0.000 {method 'extend' of 'collections.deque' objects}
+    11722    0.008    0.000    0.010    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/copy.py:242(_keep_alive)
+     2800    0.009    0.000    0.009    0.000 {built-in method torch.add}
+        1    0.000    0.000    0.009    0.009 /home/lfx-desktop/files/APG/algorithm/common.py:771(<dictcomp>)
+     4208    0.005    0.000    0.009    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/jit/_trace.py:1119(is_tracing)
+        1    0.000    0.000    0.009    0.009 /home/lfx-desktop/files/APG/VisFly/utils/policies/td_policies.py:392(__init__)
+        1    0.000    0.000    0.009    0.009 /home/lfx-desktop/files/APG/VisFly/utils/policies/td_policies.py:200(__init__)
+      119    0.000    0.000    0.009    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/json/__init__.py:183(dumps)
+        1    0.000    0.000    0.009    0.009 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/sac/policies.py:214(__init__)
+        1    0.000    0.000    0.009    0.009 /home/lfx-desktop/files/APG/VisFly/utils/policies/td_policies.py:248(_build)
+        1    0.000    0.000    0.009    0.009 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/sac/policies.py:280(_build)
+      119    0.001    0.000    0.009    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/json/encoder.py:182(encode)
+   295/95    0.000    0.000    0.009    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor_str.py:265(_tensor_str_with_formatter)
+     8400    0.006    0.000    0.009    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/utils/_foreach_utils.py:35(<dictcomp>)
+    12612    0.007    0.000    0.008    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_dynamo/variables/base.py:125(__instancecheck__)
+     7999    0.008    0.000    0.008    0.000 {method 'reshape' of 'numpy.ndarray' objects}
+      958    0.001    0.000    0.008    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:113(check_token)
+    12600    0.005    0.000    0.008    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/utils/_foreach_utils.py:8(_get_foreach_kernels_supported_devices)
+      293    0.001    0.000    0.008    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor_str.py:220(_vector_str)
+      239    0.001    0.000    0.007    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/utils.py:405(safe_mean)
+      446    0.001    0.000    0.007    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/utils/tensorboard/writer.py:100(add_summary)
+   138600    0.007    0.000    0.007    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_utils.py:869(is_compiling)
+     1941    0.004    0.000    0.007    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor.py:241(_typed_storage)
+     4356    0.007    0.000    0.007    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/contextlib.py:86(__init__)
+       95    0.001    0.000    0.007    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:1150(__str__)
+      872    0.002    0.000    0.007    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/json/encoder.py:413(_iterencode)
+     8416    0.006    0.000    0.007    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_dynamo/eval_frame.py:138(_set_current_backend)
+      446    0.001    0.000    0.007    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/utils/tensorboard/writer.py:83(add_event)
+      239    0.001    0.000    0.006    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/fromnumeric.py:3385(mean)
+    30766    0.006    0.000    0.006    0.000 {built-in method __new__ of type object at 0x7382a0}
+    71699    0.006    0.000    0.006    0.000 {built-in method builtins.issubclass}
+     4524    0.006    0.000    0.006    0.000 {method '__reduce_ex__' of 'object' objects}
+     7330    0.005    0.000    0.006    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/utils.py:375(<genexpr>)
+      447    0.001    0.000    0.006    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tensorboard/summary/writer/event_file_writer.py:106(add_event)
+       95    0.003    0.000    0.006    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:464(format_meter)
+    12616    0.004    0.000    0.006    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_dynamo/eval_frame.py:261(innermost_fn)
+      239    0.002    0.000    0.006    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/_methods.py:101(_mean)
+      175    0.001    0.000    0.005    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:156(fetch_more_tokens)
+     4000    0.005    0.000    0.005    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/callbacks.py:102(on_step)
+     4200    0.001    0.000    0.005    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/cuda/graphs.py:22(is_current_stream_capturing)
+     4200    0.005    0.000    0.005    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/optimizer.py:91(_stack_if_compiling)
+     4208    0.002    0.000    0.005    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_dynamo/eval_frame.py:99(_maybe_init_guarded_backend_cache)
+ 1614/872    0.003    0.000    0.005    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/json/encoder.py:333(_iterencode_dict)
+     4207    0.003    0.000    0.005    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/os.py:754(encode)
+     3986    0.004    0.000    0.005    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/collections/__init__.py:935(__getitem__)
+    46442    0.005    0.000    0.005    0.000 {method 'startswith' of 'str' objects}
+     9351    0.005    0.000    0.005    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/typing.py:271(inner)
+     4200    0.005    0.000    0.005    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/adam.py:568(<listcomp>)
+       52    0.000    0.000    0.005    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/parser.py:446(parse_block_mapping_value)
+      447    0.001    0.000    0.004    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tensorboard/summary/writer/event_file_writer.py:165(write)
+      293    0.002    0.000    0.004    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor_str.py:253(<listcomp>)
+    21027    0.004    0.000    0.004    0.000 {method 'endswith' of 'str' objects}
+     4000    0.004    0.000    0.004    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/base_class.py:277(_update_current_progress_remaining)
+       67    0.000    0.000    0.004    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/parser.py:427(parse_block_mapping_key)
+      852    0.001    0.000    0.004    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/storage.py:108(__deepcopy__)
+     4040    0.004    0.000    0.004    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/utils.py:490(should_collect_more_steps)
+     4200    0.004    0.000    0.004    0.000 {built-in method torch._C._cuda_isCurrentStreamCapturing}
+    16804    0.004    0.000    0.004    0.000 {built-in method torch._C._get_privateuse1_backend_name}
+    16816    0.003    0.000    0.004    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/inspect.py:73(isclass)
+     3102    0.003    0.000    0.004    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneGymEnv.py:304(sensor_obs)
+     3882    0.003    0.000    0.004    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/storage.py:570(__init__)
+     4000    0.003    0.000    0.004    0.000 /home/lfx-desktop/files/APG/VisFly/utils/type.py:125(__setitem__)
+        2    0.000    0.000    0.004    0.002 /home/lfx-desktop/files/APG/VisFly/utils/policies/td_policies.py:258(make_critic)
+     3166    0.002    0.000    0.004    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/serialization.py:790(persistent_id)
+        2    0.000    0.000    0.004    0.002 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor_str.py:291(<listcomp>)
+     4519    0.002    0.000    0.003    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/copyreg.py:94(__newobj__)
+      734    0.001    0.000    0.003    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/zipfile.py:1122(write)
+      446    0.002    0.000    0.003    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/utils/tensorboard/summary.py:352(scalar)
+      852    0.002    0.000    0.003    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/storage.py:124(clone)
+     8408    0.003    0.000    0.003    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/inspect.py:64(ismodule)
+     4208    0.003    0.000    0.003    0.000 {built-in method torch._C._is_tracing}
+      447    0.002    0.000    0.003    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/queue.py:122(put)
+        1    0.000    0.000    0.003    0.003 /home/lfx-desktop/files/APG/VisFly/envs/TrackingEnv.py:117(__init__)
+        9    0.000    0.000    0.003    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:1047(to)
+     4268    0.003    0.000    0.003    0.000 {built-in method builtins.locals}
+    126/9    0.001    0.000    0.003    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:799(_apply)
+       96    0.000    0.000    0.003    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:668(fetch_plain)
+      200    0.001    0.000    0.003    0.000 /home/lfx-desktop/files/APG/VisFly/utils/maths.py:200(detach)
+        1    0.000    0.000    0.003    0.003 /home/lfx-desktop/files/APG/VisFly/envs/TrackingEnv.py:15(__init__)
+     2431    0.001    0.000    0.003    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor_str.py:231(_val_formatter)
+     4204    0.003    0.000    0.003    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/functools.py:65(wraps)
+        1    0.000    0.000    0.003    0.003 /home/lfx-desktop/files/APG/algorithm/common.py:775(<dictcomp>)
+       25    0.000    0.000    0.003    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/linear.py:92(__init__)
+     4955    0.003    0.000    0.003    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/fromnumeric.py:72(<dictcomp>)
+     4024    0.002    0.000    0.003    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/cloudpickle/cloudpickle_fast.py:691(reducer_override)
+        1    0.000    0.000    0.003    0.003 /home/lfx-desktop/files/APG/VisFly/envs/base/droneGymEnv.py:18(__init__)
+      120    0.001    0.000    0.003    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/parser.py:273(parse_node)
+      853    0.002    0.000    0.003    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/storage.py:653(_new_wrapped_storage)
+       91    0.003    0.000    0.003    0.000 {built-in method torch.masked_select}
+     4000    0.003    0.000    0.003    0.000 {method 'copy' of 'list' objects}
+     4000    0.003    0.000    0.003    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/dynamics.py:552(motor_omega)
+      951    0.003    0.000    0.003    0.000 {method 'copy_' of 'torch._C.StorageBase' objects}
+     4000    0.003    0.000    0.003    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/dynamics.py:556(thrusts)
+        1    0.000    0.000    0.003    0.003 /home/lfx-desktop/files/APG/VisFly/utils/policies/td_policies.py:251(make_actor)
+     3532    0.002    0.000    0.003    0.000 {built-in method builtins.max}
+      104    0.000    0.000    0.003    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/parser.py:270(parse_block_node_or_indentless_sequence)
+      261    0.001    0.000    0.003    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:1455(dtype_short_repr)
+     4200    0.002    0.000    0.003    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/utils/_foreach_utils.py:12(_get_fused_kernels_supported_devices)
+       96    0.001    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:1270(scan_plain)
+     8000    0.002    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/_reduction.py:7(get_enum)
+        1    0.000    0.000    0.002    0.002 /home/lfx-desktop/files/APG/VisFly/envs/base/droneEnv.py:19(__init__)
+        1    0.000    0.000    0.002    0.002 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/off_policy_algorithm.py:384(<listcomp>)
+     1088    0.001    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/storage.py:919(_size)
+    20843    0.002    0.000    0.002    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneEnv.py:372(is_collision)
+     1537    0.002    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:145(need_more_tokens)
+     8408    0.002    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/inspect.py:81(ismethod)
+      100    0.001    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/gymnasium/spaces/box.py:174(sample)
+     4204    0.001    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/cuda/__init__.py:119(_is_compiled)
+     8408    0.002    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/inspect.py:247(isframe)
+       91    0.002    0.000    0.002    0.000 {built-in method torch.isfinite}
+     8408    0.002    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/inspect.py:159(isfunction)
+        5    0.000    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/torch_layers.py:109(create_mlp)
+       53    0.000    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:1309(clear)
+      432    0.001    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:989(<genexpr>)
+        2    0.000    0.000    0.002    0.001 /home/lfx-desktop/files/APG/VisFly/utils/policies/td_policies.py:35(__init__)
+        2    0.000    0.000    0.002    0.001 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/policies.py:939(__init__)
+     4204    0.002    0.000    0.002    0.000 <string>:2(__init__)
+      267    0.001    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:780(_formatArray)
+     8408    0.002    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/inspect.py:261(iscode)
+     4200    0.002    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/autograd/__init__.py:154(_tensor_or_tensors_to_tuple)
+     8408    0.001    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/inspect.py:237(istraceback)
+       25    0.000    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/linear.py:105(reset_parameters)
+        6    0.000    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:1595(_array_str_implementation)
+     3882    0.001    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/storage.py:498(__new__)
+      265    0.001    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/_dtype.py:346(_name_get)
+     3788    0.002    0.000    0.002    0.000 {built-in method _pickle.dump}
+        5    0.000    0.000    0.002    0.000 /home/lfx-desktop/files/APG/VisFly/utils/policies/extractors.py:121(create_mlp)
+    21023    0.002    0.000    0.002    0.000 {built-in method builtins.setattr}
+     1088    0.001    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_utils.py:439(_get_obj_state)
+     1088    0.001    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/serialization.py:380(location_tag)
+        1    0.000    0.000    0.002    0.002 /home/lfx-desktop/files/APG/VisFly/utils/policies/td_policies.py:97(__init__)
+      947    0.001    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/serialization.py:513(_should_read_directly)
+        1    0.000    0.000    0.002    0.002 /home/lfx-desktop/files/APG/VisFly/envs/base/droneEnv.py:137(_create_randomizer)
+      200    0.002    0.000    0.002    0.000 {method 'mean' of 'torch._C.TensorBase' objects}
+      239    0.002    0.000    0.002    0.000 {built-in method numpy.asanyarray}
+     8416    0.002    0.000    0.002    0.000 {built-in method torch._C._dynamo.eval_frame.set_eval_frame}
+      8/6    0.000    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/composer.py:99(compose_sequence_node)
+     8050    0.002    0.000    0.002    0.000 {built-in method torch._C._has_torch_function_variadic}
+      947    0.001    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/serialization.py:443(_open_file_like)
+     2431    0.001    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor_str.py:192(format)
+     4200    0.002    0.000    0.002    0.000 {built-in method torch._C._are_functorch_transforms_active}
+      947    0.002    0.000    0.002    0.000 {method '_write_file' of 'torch._C.StorageBase' objects}
+      771    0.001    0.000    0.002    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/logger.py:502(record)
+     4576    0.001    0.000    0.001    0.000 {method 'numel' of 'torch._C.TensorBase' objects}
+      100    0.000    0.000    0.001    0.000 /home/lfx-desktop/files/APG/VisFly/utils/randomization.py:72(__init__)
+      293    0.001    0.000    0.001    0.000 {method 'tolist' of 'torch._C.TensorBase' objects}
+  367/267    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:789(recurser)
+       25    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/init.py:406(kaiming_uniform_)
+     8400    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/buffers.py:141(_normalize_obs)
+      951    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/serialization.py:568(_check_save_filelike)
+       99    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/storage.py:132(cpu)
+      271    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/fromnumeric.py:2692(max)
+       87    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:410(<lambda>)
+       23    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/parser.py:476(parse_flow_sequence_entry)
+     1088    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/storage.py:803(_element_size)
+      360    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/_ufunc_config.py:33(seterr)
+     8400    0.001    0.000    0.001    0.000 {method '__exit__' of 'torch._C.DisableTorchFunctionSubclass' objects}
+     4233    0.001    0.000    0.001    0.000 {method 'encode' of 'str' objects}
+     4204    0.001    0.000    0.001    0.000 {built-in method torch._C._cuda_getDeviceCount}
+       87    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:1223(__init__)
+      334    0.001    0.000    0.001    0.000 {built-in method _json.encode_basestring_ascii}
+      778    0.001    0.000    0.001    0.000 {method 'write' of '_io.BufferedWriter' objects}
+      563    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/utils.py:194(inner)
+      734    0.001    0.000    0.001    0.000 {built-in method zlib.crc32}
+      100    0.001    0.000    0.001    0.000 {method 'uniform' of 'numpy.random._generator.Generator' objects}
+      403    0.000    0.000    0.001    0.000 /home/lfx-desktop/files/APG/VisFly/utils/type.py:25(__init__)
+      148    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:451(fp_write)
+        1    0.000    0.000    0.001    0.001 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/utils.py:179(configure_logger)
+    12616    0.001    0.000    0.001    0.000 {built-in method builtins.callable}
+     4208    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/contextlib.py:688(__init__)
+     4200    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/backends/cuda/__init__.py:30(is_built)
+      446    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/utils/tensorboard/_convert_np.py:6(make_np)
+        3    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/policies.py:96(_update_features_extractor)
+        3    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/policies.py:118(make_features_extractor)
+        3    0.000    0.000    0.001    0.000 /home/lfx-desktop/files/APG/VisFly/utils/policies/extractors.py:343(__init__)
+     8400    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/jit/__init__.py:126(annotate)
+     2035    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_utils.py:834(_element_size)
+      180    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/_ufunc_config.py:430(__enter__)
+       50    0.001    0.000    0.001    0.000 {method 'uniform_' of 'torch._C.TensorBase' objects}
+      265    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/_dtype.py:330(_name_includes_bit_suffix)
+      417    0.001    0.000    0.001    0.000 {method 'write' of '_io.TextIOWrapper' objects}
+        1    0.000    0.000    0.001    0.001 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:2067(load_state_dict)
+      277    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/fromnumeric.py:2836(min)
+     17/1    0.000    0.000    0.001    0.001 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:2117(load)
+     8400    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_dynamo/decorators.py:140(graph_break)
+        3    0.000    0.000    0.001    0.000 /home/lfx-desktop/files/APG/VisFly/utils/policies/extractors.py:19(__init__)
+    10838    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/copy.py:182(_deepcopy_atomic)
+     4200    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/buffers.py:150(_normalize_reward)
+     8412    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_dynamo/eval_frame.py:257(nothing)
+      239    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/_methods.py:67(_count_reduce_items)
+        1    0.000    0.000    0.001    0.001 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/logger.py:637(configure)
+        2    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/adam.py:15(__init__)
+        2    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/optimizer.py:245(__init__)
+      175    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:752(scan_to_next_token)
+        3    0.000    0.000    0.001    0.000 /home/lfx-desktop/files/APG/VisFly/utils/policies/extractors.py:354(_build)
+      447    0.001    0.000    0.001    0.000 {method 'SerializeToString' of 'google.protobuf.pyext._message.CMessage' objects}
+       17    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:1953(_load_from_state_dict)
+      106    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:1441(moveto)
+        3    0.000    0.000    0.001    0.000 /home/lfx-desktop/files/APG/VisFly/utils/policies/extractors.py:218(set_mlp_feature_extractor)
+       95    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:1446(format_dict)
+      432    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:984(<genexpr>)
+      267    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:64(_make_options_dict)
+        3    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/zipfile.py:1773(writestr)
+        1    0.000    0.000    0.001    0.001 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/logger.py:659(<listcomp>)
+        2    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/logger.py:446(make_output_format)
+        1    0.000    0.000    0.001    0.001 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/base_class.py:778(get_parameters)
+     8707    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/__init__.py:604(is_storage)
+     4000    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/callbacks.py:331(_on_step)
+        1    0.000    0.000    0.001    0.001 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/logger.py:397(__init__)
+        1    0.000    0.000    0.001    0.001 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/utils/tensorboard/writer.py:181(__init__)
+        1    0.000    0.000    0.001    0.001 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/constructor.py:54(construct_document)
+     4335    0.001    0.000    0.001    0.000 {method 'extend' of 'list' objects}
+      180    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/_ufunc_config.py:435(__exit__)
+      297    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/numerictypes.py:357(issubdtype)
+      853    0.001    0.000    0.001    0.000 {method 'set_' of 'torch._C.TensorBase' objects}
+     4000    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/policies.py:301(squash_output)
+      273    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor_str.py:116(tensor_totype)
+      118    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/save_util.py:59(is_json_serializable)
+        8    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/parser.py:471(parse_flow_sequence_first_entry)
+       96    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:1311(scan_plain_spaces)
+        1    0.000    0.000    0.001    0.001 /home/lfx-desktop/files/APG/VisFly/envs/base/dynamics.py:25(__init__)
+      447    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/threading.py:351(notify)
+     1088    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/serialization.py:209(_cpu_tag)
+      447    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/utils/tensorboard/writer.py:278(_get_file_writer)
+       53    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/off_policy_algorithm.py:420(<listcomp>)
+    121/4    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:1824(state_dict)
+     1088    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_utils.py:185(get_tensor_metadata)
+     4206    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/fromnumeric.py:2974(_prod_dispatcher)
+      109    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/_weakrefset.py:63(__iter__)
+      258    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:135(get_token)
+      853    0.001    0.000    0.001    0.000 {method 'new_empty' of 'torch._C.TensorBase' objects}
+    32/17    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/constructor.py:410(construct_yaml_map)
+     4202    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/typing.py:1375(cast)
+      102    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:1146(convert)
+     3976    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/collections/__init__.py:932(__missing__)
+        1    0.000    0.000    0.001    0.001 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/sac/policies.py:50(__init__)
+       14    0.001    0.000    0.001    0.000 {method 'copy_' of 'torch._C.TensorBase' objects}
+     5876    0.001    0.000    0.001    0.000 {method 'append' of 'collections.deque' objects}
+       40    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/base_class.py:286(_update_learning_rate)
+       16    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/constructor.py:215(construct_mapping)
+       15    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/parser.py:422(parse_block_mapping_first_key)
+        1    0.000    0.000    0.001    0.001 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/utils/tensorboard/writer.py:52(__init__)
+     1460    0.001    0.000    0.001    0.000 {built-in method torch._C._log_api_usage_once}
+        1    0.000    0.000    0.001    0.001 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tensorboard/summary/writer/event_file_writer.py:54(__init__)
+      536    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/reader.py:99(forward)
+       60    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:451(__init__)
+       16    0.000    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/constructor.py:132(construct_mapping)
+     7182    0.001    0.000    0.001    0.000 {built-in method unicodedata.east_asian_width}
+     4208    0.001    0.000    0.001    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/contextlib.py:691(__enter__)
+        1    0.000    0.000    0.001    0.001 /home/lfx-desktop/files/APG/VisFly/envs/base/dynamics.py:74(_init)
+     4307    0.001    0.000    0.001    0.000 {method 'values' of 'dict' objects}
+      190    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/utils.py:273(_is_ascii)
+      254    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:1018(__call__)
+     1089    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/copyreg.py:103(_slotnames)
+     1088    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_namedtensor_internals.py:10(check_serializing_named_tensor)
+       12    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/base64.py:51(b64encode)
+     1164    0.000    0.000    0.000    0.000 {built-in method builtins.sorted}
+      102    0.000    0.000    0.000    0.000 {built-in method torch.ceil}
+     4000    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/callbacks.py:137(update_child_locals)
+      190    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/utils/_python_dispatch.py:120(_disable_current_modes)
+      432    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/reader.py:114(get_mark)
+       12    0.000    0.000    0.000    0.000 {built-in method binascii.b2a_base64}
+     4000    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/off_policy_algorithm.py:433(_on_step)
+      947    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/serialization.py:505(_is_compressed_file)
+       98    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:102(acquire)
+     1941    0.000    0.000    0.000    0.000 {method 'untyped_storage' of 'torch._C.TensorBase' objects}
+      120    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/constructor.py:67(construct_object)
+       52    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:545(fetch_value)
+       96    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/composer.py:88(compose_scalar_node)
+     4208    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/contextlib.py:694(__exit__)
+      189    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:400(format_interval)
+     2030    0.000    0.000    0.000    0.000 {method '__format__' of 'float' objects}
+      360    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/_ufunc_config.py:132(geterr)
+       91    0.000    0.000    0.000    0.000 {method 'ne' of 'torch._C.TensorBase' objects}
+       17    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/activation.py:96(__init__)
+        3    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/gymnasium/spaces/box.py:55(__init__)
+     3105    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneEnv.py:368(sensor_obs)
+     4200    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/optimizer.py:352(_optimizer_step_code)
+       51    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/cloudpickle/cloudpickle.py:241(_should_pickle_by_reference)
+     1941    0.000    0.000    0.000    0.000 {built-in method torch._C._has_storage}
+     1815    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/logger.py:242(_truncate)
+      432    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:993(<genexpr>)
+       95    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:186(__format__)
+      228    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/json/encoder.py:277(_iterencode_list)
+      399    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:231(__call__)
+       91    0.000    0.000    0.000    0.000 {method 'abs' of 'torch._C.TensorBase' objects}
+      432    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:994(<genexpr>)
+       15    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/parser.py:267(parse_flow_node)
+      267    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:403(_get_formatdict)
+      234    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:1416(scan_line_break)
+       33    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/cloudpickle/cloudpickle_fast.py:434(_class_reduce)
+      947    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/serialization.py:439(__exit__)
+     1941    0.000    0.000    0.000    0.000 {method 'stride' of 'torch._C.TensorBase' objects}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:952(__init__)
+      146    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:125(peek_token)
+     1599    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:279(stale_possible_simple_keys)
+      101    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/fromnumeric.py:2421(all)
+      951    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/serialization.py:409(_is_path)
+      105    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:295(save_possible_simple_key)
+      159    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:743(<genexpr>)
+     2535    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/reader.py:87(peek)
+       53    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/off_policy_algorithm.py:421(<listcomp>)
+       94    0.000    0.000    0.000    0.000 {built-in method now}
+      100    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/fromnumeric.py:2322(any)
+       10    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/container.py:99(__init__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tensorboard/summary/writer/event_file_writer.py:140(__init__)
+      594    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/numerictypes.py:283(issubclass_)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/dynamics.py:361(load)
+      508    0.000    0.000    0.000    0.000 {built-in method numpy.core._multiarray_umath.dragon4_positional}
+       55    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/_weakrefset.py:27(__exit__)
+       95    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:153(__init__)
+      109    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/json/encoder.py:204(iterencode)
+     1088    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/storage.py:929(_pickle_storage_type)
+     3391    0.000    0.000    0.000    0.000 {method 'data_ptr' of 'torch._C.StorageBase' objects}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:1138(__exit__)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:1265(close)
+     1088    0.000    0.000    0.000    0.000 {built-in method torch._C._get_tensor_metadata}
+     1941    0.000    0.000    0.000    0.000 {method 'storage_offset' of 'torch._C.TensorBase' objects}
+     2166    0.000    0.000    0.000    0.000 {method 'nbytes' of 'torch._C.StorageBase' objects}
+      446    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/numeric.py:1855(isscalar)
+       95    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor_str.py:353(_add_suffixes)
+       25    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/init.py:124(uniform_)
+     1278    0.000    0.000    0.000    0.000 {method 'has_names' of 'torch._C.TensorBase' objects}
+      448    0.000    0.000    0.000    0.000 {built-in method numpy.array}
+     1059    0.000    0.000    0.000    0.000 {method 'join' of 'str' objects}
+       98    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:106(release)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/utils.py:160(get_latest_run_id)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/threading.py:880(start)
+       51    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/cloudpickle/cloudpickle.py:278(_lookup_module_and_qualname)
+     1088    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/utils/hooks.py:82(warn_if_has_hooks)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/utils.py:416(get_parameters_by_name)
+      261    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:1415(dtype_is_implied)
+      502    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/threading.py:271(_is_owned)
+       25    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/init.py:13(_no_grad_uniform_)
+     1002    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tensorboard/summary/writer/event_file_writer.py:206(_check_worker_status)
+      121    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:1785(_save_to_state_dict)
+      771    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/logger.py:491(to_tuple)
+      502    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/threading.py:256(__enter__)
+       56    0.000    0.000    0.000    0.000 {built-in method torch.zeros_like}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/glob.py:11(glob)
+       19    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/cloudpickle/cloudpickle_fast.py:580(_function_reduce)
+      2/1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/functools.py:883(wrapper)
+      150    0.000    0.000    0.000    0.000 {method 'sub' of 're.Pattern' objects}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/algorithm/diff_grad_off_policy_algorithm.py:133(_set_seed)
+      951    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/serialization.py:548(_check_dill_version)
+     1424    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:264(next_possible_simple_key)
+      293    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor_str.py:258(<listcomp>)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/VisFly/utils/common.py:136(set_seed)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/threading.py:563(wait)
+      447    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/queue.py:213(_put)
+       50    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:551(register_parameter)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/save_util.py:224(open_path_str)
+        5    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/glob.py:42(_iglob)
+       95    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/autograd/forward_ad.py:139(unpack_dual)
+      502    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/threading.py:259(__exit__)
+      267    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:72(<dictcomp>)
+        4    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/serialization.py:491(__exit__)
+        4    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/policies.py:63(__init__)
+      951    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/serialization.py:414(__init__)
+       21    0.000    0.000    0.000    0.000 {method '__exit__' of '_io._IOBase' objects}
+     1088    0.000    0.000    0.000    0.000 {method 'data_ptr' of 'torch._C.TensorBase' objects}
+       88    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:753(_extendLine_pretty)
+      120    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/resolver.py:143(resolve)
+      201    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/serialization.py:214(_cuda_tag)
+      310    0.000    0.000    0.000    0.000 {method 'flush' of '_io.TextIOWrapper' objects}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/base_class.py:555(set_random_seed)
+        7    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/zipfile.py:1475(open)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/glob.py:82(_glob1)
+      948    0.000    0.000    0.000    0.000 {method 'is_neg' of 'torch._C.TensorBase' objects}
+      447    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/queue.py:209(_qsize)
+        7    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/zipfile.py:1141(close)
+     1219    0.000    0.000    0.000    0.000 {method 'find' of 'str' objects}
+      853    0.000    0.000    0.000    0.000 {method 'is_conj' of 'torch._C.TensorBase' objects}
+      102    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:804(compute_should_use_set_data)
+       44    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:596(add_module)
+       54    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tensorboard/summary/writer/record_writer.py:42(flush)
+        5    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/preprocessing.py:189(get_action_dim)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/save_util.py:242(open_path_pathlib)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/dynamics.py:355(set_seed)
+        6    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/gymnasium/spaces/box.py:13(_short_repr)
+      446    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/utils/tensorboard/writer.py:261(_check_caffe2_blob)
+      293    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor_str.py:255(<listcomp>)
+     1894    0.000    0.000    0.000    0.000 {method 'flush' of '_io.BytesIO' objects}
+      161    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/utils.py:222(__eq__)
+       55    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/_weakrefset.py:53(_commit_removals)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/parser.py:139(parse_implicit_document_start)
+      286    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/reader.py:94(prefix)
+        4    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_dynamo/external_utils.py:15(inner)
+        7    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/zipfile.py:1573(_open_to_write)
+        3    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneEnv.py:364(state)
+      624    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/base_class.py:268(logger)
+        4    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/random.py:26(manual_seed)
+      432    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/error.py:6(__init__)
+     1089    0.000    0.000    0.000    0.000 {method 'get' of 'mappingproxy' objects}
+       50    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/parameter.py:34(__new__)
+    16/14    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/constructor.py:405(construct_yaml_seq)
+       61    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/constructor.py:402(construct_yaml_str)
+      360    0.000    0.000    0.000    0.000 {built-in method numpy.seterrobj}
+     1995    0.000    0.000    0.000    0.000 {built-in method builtins.ord}
+      951    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/serialization.py:417(__enter__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/off_policy_algorithm.py:80(__init__)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/policies.py:291(__init__)
+       96    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/constructor.py:173(construct_scalar)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/base_class.py:105(__init__)
+      947    0.000    0.000    0.000    0.000 {method 'fileno' of '_io._IOBase' objects}
+       98    0.000    0.000    0.000    0.000 {method 'acquire' of '_multiprocessing.SemLock' objects}
+       25    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/init.py:396(_calculate_correct_fan)
+        2    0.000    0.000    0.000    0.000 {built-in method torch.inverse}
+      446    0.000    0.000    0.000    0.000 {method 'squeeze' of 'numpy.ndarray' objects}
+        3    0.000    0.000    0.000    0.000 {built-in method io.open}
+       14    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/zipfile.py:408(FileHeader)
+      626    0.000    0.000    0.000    0.000 {built-in method time.time}
+        8    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/constructor.py:124(construct_sequence)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/loader.py:33(__init__)
+       50    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/init.py:315(_calculate_fan_in_and_fan_out)
+       55    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/_weakrefset.py:21(__enter__)
+      951    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/storage.py:29(__init__)
+       50    0.000    0.000    0.000    0.000 {built-in method _make_subclass}
+       96    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:731(check_plain)
+     1014    0.000    0.000    0.000    0.000 {method 'setdefault' of 'dict' objects}
+       80    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/utils.py:68(update_learning_rate)
+      109    0.000    0.000    0.000    0.000 {method 'release' of '_thread.lock' objects}
+     1004    0.000    0.000    0.000    0.000 {method '__exit__' of '_thread.lock' objects}
+        8    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/constructor.py:129(<listcomp>)
+      239    0.000    0.000    0.000    0.000 {built-in method numpy.core._multiarray_umath.normalize_axis_index}
+        3    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/gymnasium/spaces/box.py:251(__repr__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/glob.py:134(_listdir)
+      176    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:325(unwind_indent)
+        4    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/os.py:200(makedirs)
+      200    0.000    0.000    0.000    0.000 {method 'exponential' of 'numpy.random._generator.Generator' objects}
+      963    0.000    0.000    0.000    0.000 {method 'getvalue' of '_io.BytesIO' objects}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/gymnasium/spaces/space.py:105(seed)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/contextlib.py:76(inner)
+        8    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:424(fetch_flow_sequence_start)
+        9    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:430(fetch_flow_collection_start)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/gymnasium/utils/seeding.py:9(np_random)
+        4    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/_dtype.py:34(__str__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/random/_pickle.py:40(__generator_ctor)
+       13    0.000    0.000    0.000    0.000 {method 'decode' of 'bytes' objects}
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/optimizer.py:858(add_param_group)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/utils.py:518(get_system_info)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/random/_pickle.py:17(__bit_generator_ctor)
+      762    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/zipfile.py:1115(_fileobj)
+      265    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/_dtype.py:24(_kind_name)
+      373    0.000    0.000    0.000    0.000 {method 'split' of 'str' objects}
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/optimizer.py:529(state_dict)
+       50    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/cloudpickle/cloudpickle.py:181(_is_registered_pickle_by_value)
+        9    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:453(fetch_flow_collection_end)
+      100    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:739(_extendLine)
+        8    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:447(fetch_flow_sequence_end)
+      365    0.000    0.000    0.000    0.000 {method 'rfind' of 'str' objects}
+      106    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/utils.py:370(_term_move_up)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/pathlib.py:1079(__new__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/utils.py:28(set_random_seed)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/reader.py:59(__init__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/fnmatch.py:54(filter)
+      720    0.000    0.000    0.000    0.000 {built-in method numpy.geterrobj}
+       40    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/callbacks.py:89(on_rollout_start)
+       95    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/utils.py:108(__init__)
+        8    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:470(fetch_flow_entry)
+       87    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:1231(__call__)
+      100    0.000    0.000    0.000    0.000 {method 'normal' of 'numpy.random._generator.Generator' objects}
+        6    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/gymnasium/spaces/box.py:324(_broadcast)
+       95    0.000    0.000    0.000    0.000 {built-in method torch._C._functorch.is_functorch_wrapped_tensor}
+       51    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/pickle.py:322(_getattribute)
+       40    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/callbacks.py:122(on_rollout_end)
+     14/2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:369(_leading_trailing)
+        6    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/cuda/__init__.py:230(_lazy_call)
+      400    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/gymnasium/spaces/space.py:66(np_random)
+      750    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/logger.py:220(<lambda>)
+      473    0.000    0.000    0.000    0.000 {built-in method builtins.divmod}
+      472    0.000    0.000    0.000    0.000 {method 'pop' of 'list' objects}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/zipfile.py:1308(__exit__)
+       54    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:760(get_lock)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/zipfile.py:1818(close)
+        5    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/cuda/random.py:110(manual_seed_all)
+      239    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/fromnumeric.py:3380(_mean_dispatcher)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/reader.py:122(determine_encoding)
+      502    0.000    0.000    0.000    0.000 {method '__enter__' of '_thread.lock' objects}
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/pathlib.py:702(_from_parts)
+        3    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/torch_layers.py:21(__init__)
+       12    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/numeric.py:274(full)
+      148    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/parser.py:114(get_event)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/pathlib.py:1246(open)
+       12    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/gymnasium/spaces/box.py:30(is_float_integer)
+       16    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/constructor.py:237(construct_yaml_int)
+       55    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/threading.py:268(_acquire_restore)
+       95    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:167(colour)
+      274    0.000    0.000    0.000    0.000 {method 'copy' of 'dict' objects}
+      159    0.000    0.000    0.000    0.000 {method 'clear' of 'dict' objects}
+       19    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/glob.py:117(_iterdir)
+      178    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/_ufunc_config.py:426(__init__)
+        1    0.000    0.000    0.000    0.000 {built-in method torch.linspace}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/dynamics.py:401(_get_scale_factor)
+       25    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/init.py:68(calculate_gain)
+       95    0.000    0.000    0.000    0.000 {built-in method torch._C._get_default_device}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/zipfile.py:1840(_write_end_record)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/pathlib.py:682(_parse_args)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/parser.py:264(parse_block_node)
+       55    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/_weakrefset.py:17(__init__)
+        9    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/gymnasium/spaces/box.py:316(get_precision)
+        6    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/_collections_abc.py:825(__iter__)
+        4    0.000    0.000    0.000    0.000 {built-in method posix.mkdir}
+       52    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:721(check_value)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/json/__init__.py:274(load)
+       98    0.000    0.000    0.000    0.000 {method 'acquire' of '_thread.RLock' objects}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:686(_decr_instances)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/base_class.py:202(_wrap_env)
+      271    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/fromnumeric.py:2687(_max_dispatcher)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/optimizer.py:595(<listcomp>)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/cloudpickle/cloudpickle_fast.py:573(_dynamic_function_reduce)
+      178    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:898(_none_or_positive_arg)
+      267    0.000    0.000    0.000    0.000 {method 'discard' of 'set' objects}
+        3    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/utils.py:137(get_device)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:663(__new__)
+        3    0.000    0.000    0.000    0.000 {method 'read' of '_io.TextIOWrapper' objects}
+       95    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/utils.py:112(__format__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/.local/share/JetBrains/Toolbox/apps/PyCharm-P/ch-0/241.15989.155/plugins/python/helpers/pydev/_pydev_bundle/pydev_monkey.py:867(pydev_start_new_thread)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/buffers.py:41(__init__)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/posixpath.py:373(abspath)
+       96    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/events.py:65(__init__)
+       12    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/cloudpickle/cloudpickle_fast.py:644(__init__)
+       95    0.000    0.000    0.000    0.000 {built-in method torch._is_functional_tensor}
+       95    0.000    0.000    0.000    0.000 {method '_is_zerotensor' of 'torch._C.TensorBase' objects}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneEnv.py:92(_create_noise_model)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/pathlib.py:1118(_opener)
+        4    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/serialization.py:496(_open_zipfile_writer)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/optimizer.py:587(pack_group)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/pathlib.py:64(parse_parts)
+       45    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/json/encoder.py:160(default)
+      161    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/tokens.py:3(__init__)
+        1    0.000    0.000    0.000    0.000 {built-in method _thread.start_new_thread}
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/utils.py:426(<listcomp>)
+       51    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/cloudpickle/cloudpickle.py:195(_whichmodule)
+       99    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/storage.py:37(size)
+      267    0.000    0.000    0.000    0.000 {built-in method numpy.asarray}
+        1    0.000    0.000    0.000    0.000 {built-in method posix.open}
+      261    0.000    0.000    0.000    0.000 {method 'isalnum' of 'str' objects}
+        5    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/cuda/random.py:121(cb)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tensorboard/summary/writer/event_file_writer.py:218(__init__)
+       10    0.000    0.000    0.000    0.000 {method 'manual_seed' of 'torch._C.Generator' objects}
+       96    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/nodes.py:27(__init__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/parser.py:537(parse_flow_mapping_first_key)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/gymnasium/spaces/dict.py:198(__repr__)
+       98    0.000    0.000    0.000    0.000 {method 'release' of '_multiprocessing.SemLock' objects}
+      293    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/_tensor_str.py:189(width)
+       23    0.000    0.000    0.000    0.000 {method 'seek' of '_io.BufferedWriter' objects}
+       87    0.000    0.000    0.000    0.000 {method 'match' of 're.Pattern' objects}
+        3    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/copy.py:209(_deepcopy_tuple)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/reader.py:177(update_raw)
+      400    0.000    0.000    0.000    0.000 {method '__format__' of 'int' objects}
+       10    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/constructor.py:270(construct_yaml_float)
+      268    0.000    0.000    0.000    0.000 {built-in method _thread.get_ident}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/algorithm/diff_grad_off_policy_algorithm.py:151(_create_save_path)
+      106    0.000    0.000    0.000    0.000 {method 'astype' of 'numpy.ndarray' objects}
+      102    0.000    0.000    0.000    0.000 {built-in method torch._has_compatible_shallow_copy_type}
+      277    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/fromnumeric.py:2831(_min_dispatcher)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/zipfile.py:1215(__init__)
+      293    0.000    0.000    0.000    0.000 {built-in method math.floor}
+      4/3    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/typing.py:786(__repr__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/gymnasium/spaces/dict.py:201(<listcomp>)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/pathlib.py:1419(exists)
+       56    0.000    0.000    0.000    0.000 {method 'remove' of 'set' objects}
+       96    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/tokens.py:98(__init__)
+      100    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/VisFly/utils/randomization.py:9(__init__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/parser.py:542(parse_flow_mapping_key)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/algorithm/common.py:527(_maybe_cast_dtype)
+        2    0.000    0.000    0.000    0.000 {function SeedSequence.generate_state at 0x7fa887cba5e0}
+       54    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tensorboard/compat/tensorflow_stub/io/gfile.py:812(flush)
+      261    0.000    0.000    0.000    0.000 {method 'isalpha' of 'str' objects}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/utils.py:333(_screen_shape_linux)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/json/__init__.py:299(loads)
+        6    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/gymnasium/spaces/box.py:90(<genexpr>)
+      190    0.000    0.000    0.000    0.000 {built-in method torch.get_default_dtype}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/threading.py:802(__init__)
+       16    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/constructor.py:180(flatten_mapping)
+       95    0.000    0.000    0.000    0.000 {built-in method torch._C._len_torch_dispatch_stack}
+       19    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/glob.py:85(<genexpr>)
+       66    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:1691(remove_from)
+      113    0.000    0.000    0.000    0.000 {built-in method numpy.empty}
+        4    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/serialization.py:482(__init__)
+      150    0.000    0.000    0.000    0.000 {built-in method builtins.abs}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/re.py:203(sub)
+       96    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/constructor.py:117(construct_scalar)
+       54    0.000    0.000    0.000    0.000 {built-in method time.time_ns}
+       55    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/threading.py:265(_release_save)
+        7    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/zipfile.py:343(__init__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/pathlib.py:1227(stat)
+       16    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:2126(<dictcomp>)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/json/decoder.py:332(decode)
+        3    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/copy.py:210(<listcomp>)
+       98    0.000    0.000    0.000    0.000 {method 'release' of '_thread.RLock' objects}
+      4/3    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/typing.py:791(<listcomp>)
+       67    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:38(__init__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tensorboard/compat/tensorflow_stub/io/gfile.py:899(makedirs)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:679(_get_free_pos)
+        9    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/constructor.py:233(construct_yaml_bool)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/random.py:126(seed)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/posixpath.py:334(normpath)
+      102    0.000    0.000    0.000    0.000 {method 'is_floating_point' of 'torch._C.TensorBase' objects}
+      120    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/parser.py:107(peek_event)
+       95    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/utils/_python_dispatch.py:123(<listcomp>)
+     12/5    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/abc.py:121(__subclasscheck__)
+        7    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/posixpath.py:71(join)
+      120    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/resolver.py:91(descend_resolver)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/cloudpickle/cloudpickle_fast.py:597(_function_getnewargs)
+        4    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/save_util.py:24(recursive_getattr)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/flatten.py:43(__init__)
+       85    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:312(remove_possible_simple_key)
+        3    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneGymEnv.py:210(<listcomp>)
+        3    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/reader.py:146(update)
+       95    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:163(colour)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/vec_env/__init__.py:45(is_vecenv_wrapped)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/cloudpickle/cloudpickle_fast.py:139(_function_getstate)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/vec_env/__init__.py:19(unwrap_vec_wrapper)
+      8/6    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/typing.py:170(_type_repr)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/queue.py:34(__init__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:48(__init__)
+     12/5    0.000    0.000    0.000    0.000 {built-in method _abc._abc_subclasscheck}
+      120    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/resolver.py:114(ascend_resolver)
+      122    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/utils.py:131(func)
+        1    0.000    0.000    0.000    0.000 {built-in method torch.vstack}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneEnv.py:119(_create_bbox)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/sac/sac.py:319(_get_torch_save_params)
+        3    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/posixpath.py:150(dirname)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/glob.py:168(escape)
+      121    0.000    0.000    0.000    0.000 {method 'rsplit' of 'str' objects}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/logger.py:544(log)
+       58    0.000    0.000    0.000    0.000 {built-in method _thread.allocate_lock}
+        1    0.000    0.000    0.000    0.000 {built-in method torch.diag}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/utils.py:213(__init__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:682(<setcomp>)
+        7    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/zipfile.py:1105(__init__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/json/decoder.py:343(raw_decode)
+        4    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/random.py:76(_seed_custom_device)
+        5    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/posixpath.py:100(split)
+       52    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:349(add_indent)
+        4    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:110(__enter__)
+        3    0.000    0.000    0.000    0.000 {built-in method numpy.arange}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/gymnasium/spaces/dict.py:52(__init__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/logger.py:626(_do_log)
+        6    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/_collections_abc.py:805(__len__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/base_class.py:358(_init_callback)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tensorboard/compat/tensorflow_stub/io/gfile.py:665(__init__)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/optimizer.py:597(<dictcomp>)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/off_policy_algorithm.py:148(_convert_train_freq)
+        1    0.000    0.000    0.000    0.000 {built-in method torch.exp}
+        2    0.000    0.000    0.000    0.000 {numpy.random.mtrand.seed}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/cuda/random.py:87(manual_seed)
+       21    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/zipfile.py:454(_encodeFilenameFlags)
+        7    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/zipfile.py:1701(_writecheck)
+       30    0.000    0.000    0.000    0.000 {built-in method _struct.pack}
+        6    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/gymnasium/spaces/dict.py:190(__iter__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/parser.py:127(parse_stream_start)
+       14    0.000    0.000    0.000    0.000 {built-in method sys.intern}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/numeric.py:136(ones)
+      102    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/__future__.py:20(get_overwrite_module_params_on_conversion)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tensorboard/compat/tensorflow_stub/io/gfile.py:72(get_filesystem)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tensorboard/compat/tensorflow_stub/io/gfile.py:206(makedirs)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/optimizer.py:590(<dictcomp>)
+        1    0.000    0.000    0.000    0.000 {method 'sqrt' of 'torch._C.TensorBase' objects}
+        4    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:113(__exit__)
+      101    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/fromnumeric.py:2416(_all_dispatcher)
+        4    0.000    0.000    0.000    0.000 {built-in method _functools.reduce}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/_weakrefset.py:111(remove)
+        2    0.000    0.000    0.000    0.000 {function Random.seed at 0x7fa8962c4af0}
+       24    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/events.py:22(__init__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/os.py:682(__setitem__)
+        2    0.000    0.000    0.000    0.000 {built-in method builtins.print}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:359(fetch_stream_start)
+      100    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/fromnumeric.py:2317(_any_dispatcher)
+       24    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/nodes.py:36(__init__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:371(fetch_stream_end)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/distributions.py:215(__init__)
+        8    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/__init__.py:1925(__getattr__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:450(fetch_flow_mapping_end)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/vec_env/base_vec_env.py:276(seed)
+        9    0.000    0.000    0.000    0.000 {built-in method torch._C._nn._parse_to}
+       16    0.000    0.000    0.000    0.000 {method 'tell' of '_io.BufferedWriter' objects}
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/posixpath.py:60(isabs)
+        4    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/pathlib.py:742(__str__)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/functools.py:817(dispatch)
+        1    0.000    0.000    0.000    0.000 {built-in method fcntl.ioctl}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/scanner.py:427(fetch_flow_mapping_start)
+        3    0.000    0.000    0.000    0.000 {built-in method time.localtime}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/logger.py:247(write_sequence)
+       11    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/json/encoder.py:223(floatstr)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneGymEnv.py:119(<listcomp>)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/gymnasium/spaces/box.py:272(__setstate__)
+        4    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/backends/__init__.py:39(__set__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/utils.py:347(<listcomp>)
+        4    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/threading.py:228(__init__)
+        6    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:398(parent)
+       54    0.000    0.000    0.000    0.000 {method 'remove' of 'collections.deque' objects}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneEnv.py:135(<listcomp>)
+        3    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/_collections_abc.py:775(keys)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/logger.py:162(__init__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/cuda/random.py:102(cb)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/sac/sac.py:194(_create_aliases)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/reader.py:138(check_printable)
+       18    0.000    0.000    0.000    0.000 <string>:1(<lambda>)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/re.py:331(filter)
+       17    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/posixpath.py:41(_get_sep)
+       88    0.000    0.000    0.000    0.000 {method 'splitlines' of 'str' objects}
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/enum.py:358(__call__)
+        4    0.000    0.000    0.000    0.000 {method 'search' of 're.Pattern' objects}
+        4    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/codecs.py:319(decode)
+        1    0.000    0.000    0.000    0.000 {built-in method builtins.repr}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/parser.py:159(parse_document_start)
+        3    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/algorithm/common.py:25(numpy_to_torch_dtype)
+      2/1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/preprocessing.py:143(get_obs_shape)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/random.py:791(getrandbits)
+        1    0.000    0.000    0.000    0.000 {built-in method posix.scandir}
+        3    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/genericpath.py:39(isdir)
+       17    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:1995(<dictcomp>)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/_weakrefset.py:86(add)
+       40    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/callbacks.py:92(_on_rollout_start)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/preprocessing.py:214(check_for_nested_spaces)
+       45    0.000    0.000    0.000    0.000 {method 'lower' of 'str' objects}
+       67    0.000    0.000    0.000    0.000 {method 'insert' of 'list' objects}
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/codecs.py:309(__init__)
+        6    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/gymnasium/spaces/box.py:93(<genexpr>)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:409(<lambda>)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/save_util.py:180(open_path)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/parser.py:190(parse_document_end)
+        1    0.000    0.000    0.000    0.000 {method 'astype' of 'numpy.generic' objects}
+       14    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/parameter.py:166(is_lazy)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/cloudpickle/cloudpickle_fast.py:625(<genexpr>)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/distributions.py:132(__init__)
+       25    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/events.py:5(__init__)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/_bootlocale.py:33(getpreferredencoding)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/cuda/__init__.py:785(current_device)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/optimizer.py:592(<listcomp>)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/VisFly/utils/type.py:32(to)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/cloudpickle/cloudpickle.py:318(_extract_code_globals)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/dynamics.py:107(_set_device)
+        3    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/pathlib.py:752(__fspath__)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:1286(fp_write)
+       38    0.000    0.000    0.000    0.000 {method 'rstrip' of 'str' objects}
+       40    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/callbacks.py:125(_on_rollout_end)
+        3    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/gymnasium/spaces/space.py:118(__setstate__)
+        9    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/getlimits.py:484(__new__)
+       12    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/lib/index_tricks.py:764(__getitem__)
+        1    0.000    0.000    0.000    0.000 {method 'close' of '_io.BufferedWriter' objects}
+        6    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/save_util.py:37(_getattr)
+        3    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/glob.py:152(has_magic)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tensorboard/compat/tensorflow_stub/compat/__init__.py:89(as_str_any)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/vec_env/base_vec_env.py:292(<listcomp>)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/callbacks.py:327(__init__)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/pathlib.py:303(splitroot)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/sre_parse.py:1066(expand_template)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/pathlib.py:839(suffix)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/optimizer.py:411(_patch_step_function)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/platform.py:1125(python_version)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/_internal.py:920(npy_ctypes_check)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/optim/optimizer.py:589(<dictcomp>)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/threading.py:528(__init__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:438(status_printer)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/cloudpickle/cloudpickle_fast.py:245(_code_reduce)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/utils.py:125(__eq__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/platform.py:947(version)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/re.py:325(_subx)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/base_class.py:273(_setup_lr_schedule)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/utils.py:266(_supports_unicode)
+        6    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/gymnasium/spaces/dict.py:194(__len__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/functools.py:392(__get__)
+        1    0.000    0.000    0.000    0.000 {method '__setstate__' of 'numpy.random._generator.Generator' objects}
+        4    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/gymnasium/spaces/space.py:44(__init__)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/utils.py:187(disable_on_exception)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tensorboard/summary/writer/event_file_writer.py:34(get)
+        1    0.000    0.000    0.000    0.000 {built-in method fromtimestamp}
+        7    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/__init__.py:145(_DType_reduce)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/pathlib.py:725(_format_parsed_parts)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/sac/sac.py:316(_excluded_save_params)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/threading.py:82(RLock)
+        7    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/cuda/__init__.py:225(is_initialized)
+       26    0.000    0.000    0.000    0.000 {method 'replace' of 'str' objects}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneGymEnv.py:125(<listcomp>)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:1236(__init__)
+       25    0.000    0.000    0.000    0.000 {built-in method posix.fspath}
+        4    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/mps/__init__.py:42(manual_seed)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/callbacks.py:116(on_training_end)
+        1    0.000    0.000    0.000    0.000 {built-in method posix.putenv}
+        2    0.000    0.000    0.000    0.000 {built-in method _locale.nl_langinfo}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/glob.py:24(iglob)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/weakref.py:452(get)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/vec_env/__init__.py:35(unwrap_vec_normalize)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/preprocessing.py:164(<dictcomp>)
+        4    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/gymnasium/spaces/box.py:284(get_inf)
+        7    0.000    0.000    0.000    0.000 {function _ZipWriteFile.close at 0x7fa885fbdd30}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/utils.py:156(__init__)
+       19    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/glob.py:159(_ishidden)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/utils.py:80(get_schedule_fn)
+        8    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/zipfile.py:662(_check_compression)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tensorboard/compat/tensorflow_stub/compat/__init__.py:61(as_text)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/weakref.py:415(__getitem__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/parser.py:81(__init__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/torch_layers.py:281(get_actor_critic_arch)
+        1    0.000    0.000    0.000    0.000 {built-in method posix.urandom}
+       13    0.000    0.000    0.000    0.000 {method 'pop' of 'dict' objects}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/threading.py:1162(daemon)
+        8    0.000    0.000    0.000    0.000 {built-in method _struct.calcsize}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/logger.py:483(__init__)
+        6    0.000    0.000    0.000    0.000 {method 'rpartition' of 'str' objects}
+        7    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/zipfile.py:681(_get_compressor)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/re.py:289(_compile)
+        4    0.000    0.000    0.000    0.000 {built-in method _codecs.utf_8_decode}
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/enum.py:670(__new__)
+       13    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/multiarray.py:1080(copyto)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/threading.py:1358(current_thread)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/callbacks.py:78(on_training_start)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/callbacks.py:41(__init__)
+       17    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/nn/modules/module.py:1993(<dictcomp>)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/_monitor.py:94(report)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneEnv.py:146(<listcomp>)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/posixpath.py:131(splitdrive)
+        3    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/VisFly/utils/policies/extractors.py:37(_build_recurrent)
+        3    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/utils.py:152(wrapper_setattr)
+       11    0.000    0.000    0.000    0.000 {built-in method torch._C._cuda_isInBadFork}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/callbacks.py:67(init_callback)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/utils/tensorboard/writer.py:79(get_logdir)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:1147(__del__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/json/encoder.py:259(_make_iterencode)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/contextlib.py:321(__exit__)
+        2    0.000    0.000    0.000    0.000 {built-in method torch._C._set_cudnn_deterministic}
+        8    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/multiarray.py:153(concatenate)
+        3    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/enum.py:777(__reduce_ex__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/pathlib.py:831(name)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/cloudpickle/cloudpickle.py:345(_find_imported_submodules)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/platform.py:1008(_sys_version)
+        3    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/_collections_abc.py:802(__init__)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/cloudpickle/cloudpickle_fast.py:307(_cell_reduce)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/cuda/__init__.py:272(_lazy_init)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/threading.py:1229(_make_invoke_excepthook)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/distributions.py:28(__init__)
+        1    0.000    0.000    0.000    0.000 {method 'flush' of '_io.BufferedWriter' objects}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/platform.py:1193(platform)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:1157(__hash__)
+        8    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/numpy/core/arrayprint.py:1241(__call__)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/pathlib.py:1089(_init)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:1153(_comparable)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tensorboard/summary/writer/record_writer.py:23(__init__)
+        1    0.000    0.000    0.000    0.000 {method '__setstate__' of 'numpy.dtype' objects}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/pathlib.py:46(_ignore_error)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/gymnasium/spaces/dict.py:183(__setitem__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/resolver.py:21(__init__)
+        1    0.000    0.000    0.000    0.000 {built-in method _socket.gethostname}
+        1    0.000    0.000    0.000    0.000 {built-in method posix.getpid}
+        3    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:226(__init__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/constructor.py:24(__init__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/threading.py:757(_newname)
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/utils.py:139(__getattr__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tensorboard/compat/tensorflow_stub/compat/__init__.py:37(as_bytes)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/base_class.py:323(_get_policy_from_name)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/tokens.py:33(__init__)
+        4    0.000    0.000    0.000    0.000 {built-in method builtins.min}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/events.py:46(__init__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/zipfile.py:1814(__del__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/cloudpickle/cloudpickle.py:772(_make_empty_cell)
+        7    0.000    0.000    0.000    0.000 {built-in method builtins.chr}
+        4    0.000    0.000    0.000    0.000 {method 'isdigit' of 'str' objects}
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/codecs.py:260(__init__)
+        4    0.000    0.000    0.000    0.000 {method 'flush' of '_io._IOBase' objects}
+        4    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/torch/backends/__init__.py:16(flags_frozen)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/json/encoder.py:104(__init__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/queue.py:206(_init)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneGymEnv.py:416(to)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/utils.py:252(_is_utf)
+        1    0.000    0.000    0.000    0.000 {built-in method torch._C._cuda_getDevice}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/base_class.py:47(maybe_make_env)
+        5    0.000    0.000    0.000    0.000 {method '__exit__' of '_thread.RLock' objects}
+        4    0.000    0.000    0.000    0.000 {built-in method torch._C._mps_is_in_bad_fork}
+        3    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/torch_layers.py:27(features_dim)
+        1    0.000    0.000    0.000    0.000 {method 'union' of 'set' objects}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/utils.py:282(_screen_shape_wrapper)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/events.py:37(__init__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/zipfile.py:1934(_fpclose)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/base_class.py:302(_excluded_save_params)
+        2    0.000    0.000    0.000    0.000 {built-in method _weakref.proxy}
+        2    0.000    0.000    0.000    0.000 {method 'lstrip' of 'str' objects}
+        3    0.000    0.000    0.000    0.000 {built-in method _stat.S_ISDIR}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/.local/share/JetBrains/Toolbox/apps/PyCharm-P/ch-0/241.15989.155/plugins/python/helpers/pydev/_pydev_bundle/pydev_monkey.py:783(__init__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/collections/__init__.py:464(__getnewargs__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/contextlib.py:317(__init__)
+        3    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/codecs.py:331(getstate)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/posixpath.py:52(normcase)
+        2    0.000    0.000    0.000    0.000 {method 'isdisjoint' of 'set' objects}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/events.py:55(__init__)
+        1    0.000    0.000    0.000    0.000 {built-in method from_bytes}
+        1    0.000    0.000    0.000    0.000 {method 'group' of 're.Match' objects}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/threading.py:1147(daemon)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/platform.py:830(uname)
+        3    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/threading.py:536(is_set)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tensorboard/summary/writer/event_file_writer.py:102(get_logdir)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/parser.py:89(dispose)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/cloudpickle/cloudpickle.py:668(_get_cell_contents)
+        1    0.000    0.000    0.000    0.000 {built-in method sys.audit}
+        1    0.000    0.000    0.000    0.000 {method 'difference' of 'set' objects}
+        2    0.000    0.000    0.000    0.000 {method 'items' of 'mappingproxy' objects}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/utils.py:122(constant_fn)
+        2    0.000    0.000    0.000    0.000 {method 'reverse' of 'list' objects}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+        2    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/contextlib.py:63(_recreate_cm)
+        2    0.000    0.000    0.000    0.000 {method 'end' of 're.Match' objects}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/cloudpickle/cloudpickle_fast.py:158(<dictcomp>)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/yaml/composer.py:13(__init__)
+        2    0.000    0.000    0.000    0.000 {built-in method torch._C._set_cudnn_benchmark}
+        1    0.000    0.000    0.000    0.000 {method 'close' of 'generator' objects}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/zipfile.py:1305(__enter__)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:1135(__enter__)
+        1    0.000    0.000    0.000    0.000 {built-in method builtins.globals}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/dynamics.py:570(is_quat_output)
+        1    0.000    0.000    0.000    0.000 {method '__exit__' of 'posix.ScandirIterator' objects}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneEnv.py:88(<listcomp>)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/callbacks.py:75(_init_callback)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/callbacks.py:119(_on_training_end)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/files/APG/VisFly/envs/base/droneEnv.py:89(<listcomp>)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/tqdm/std.py:1301(<lambda>)
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/site-packages/stable_baselines3/common/callbacks.py:86(_on_training_start)
+        1    0.000    0.000    0.000    0.000 {method 'writable' of '_io.BufferedWriter' objects}
+        1    0.000    0.000    0.000    0.000 /home/lfx-desktop/anaconda3/envs/spysim39_edit_habitatsim/lib/python3.9/contextlib.py:319(__enter__)
+        1    0.000    0.000    0.000    0.000 {method 'keys' of 'collections.OrderedDict' objects}
+
+

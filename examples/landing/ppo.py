@@ -2,146 +2,59 @@
 
 import sys
 import os
+sys.path.append(os.getcwd())
 import numpy as np
 import torch
 import time
-
-sys.path.append(os.getcwd())
+import yaml
 from VisFly.utils.policies import extractors
 from VisFly.utils.algorithms.ppo import ppo
 from VisFly.utils import savers
 import torch as th
 from VisFly.utils.launcher import rl_parser, training_params
 from VisFly.utils.type import Uniform
-from VisFly.envs.HoverEnv import HoverEnv2
+from VisFly.envs.LandingEnv import LandingEnv2
 
 args = rl_parser().parse_args()
 save_folder = os.path.dirname(os.path.abspath(sys.argv[0])) + "/saved/"
-scene_path = "datasets/spy_datasets/configs/garage_empty"
-if "medium" in scene_path:
-    target = th.as_tensor([13, 0, 1.])
-elif "long" in scene_path:
-    target = th.as_tensor([18, 0, 1.])
-else:
-    target = th.as_tensor([9, 0, 1.])
-random_kwargs = {
-    "state_generator":
-        {
-            "class": "Uniform",
-            "kwargs": [
-                {"position": {"mean": [1., 0., 1.5], "half": [0.0, 2.0, 1.0]}},
-            ]
-        }
-}
-dynamics_kwargs = {
-    "dt": 0.02,
-    "ctrl_dt": 0.02,
-    "action_type": "thrust",
-}
-
-latent_dim = None
 
 
 def main():
+    with open(os.path.dirname(os.path.abspath(__file__))+'/cfg/ppo.yaml', 'r') as file:
+        config = yaml.safe_load(file)
+
     # if train mode, train the model
     if args.train:
-        env = HoverEnv2(num_agent_per_scene=training_params["num_envs"],
-                        random_kwargs=random_kwargs,
-                        visual=False,
-                        max_episode_steps=training_params["max_episode_steps"],
-                        scene_kwargs={
-                            "path": scene_path,
-                        },
-                        dynamics_kwargs=dynamics_kwargs,
-                        requires_grad=False,
-                        target=target
-                        )
+        env = LandingEnv2(
+            **config["env"]
+        )
+
         if args.weight is not None:
             model = ppo.load(save_folder + args.weight, env=env)
         else:
             model = ppo(
-                policy="CustomMultiInputPolicy",
-                policy_kwargs=dict(
-                    features_extractor_class=extractors.StateExtractor,
-                    features_extractor_kwargs={
-                        "net_arch": {
-                            "depth": {
-                                "mlp_layer": [32],
-                                "channels": [],
-                                # "channels": [3, 6],
-                                # "kernel_size":[3,3],
-                            },
-                            "state": {
-                                # "mlp_layer": [128, 64],
-                                "mlp_layer": [192],
-                            },
-                            # "target": {
-                            #     "mlp_layer": [128, 64],
-                            # }
-                        },
-                    },
-                    net_arch=dict(
-                        pi=[192, 96],
-                        vf=[192, 96]),
-                    activation_fn=torch.nn.ReLU,
-                    optimizer_kwargs=dict(weight_decay=1e-5),
-                    share_features_extractor=False,
-
-                ),
                 env=env,
-                verbose=training_params["verbose"],
-                tensorboard_log=save_folder,
-                gamma=training_params["gamma"],  # lower 0.9 ~ 0.99
-                n_steps=training_params["n_steps"],
-                ent_coef=training_params["ent_coef"],
-                learning_rate=training_params["learning_rate"],
-                vf_coef=training_params["vf_coef"],
-                max_grad_norm=training_params["max_grad_norm"],
-                batch_size=training_params["batch_size"],
-                gae_lambda=training_params["gae_lambda"],
-                n_epochs=training_params["n_epochs"],
-                clip_range=training_params["clip_range"],
-                device="cuda",
-                seed=training_params["seed"],
+                seed=args.seed,
                 comment=args.comment,
-
+                tensorboard_log=save_folder,
+                **config["algorithm"]
             )
 
-        start_time = time.time()
-        model.learn(training_params["learning_step"])
+        model.learn(**config["learn"])
         model.save()
-        training_params["time"] = time.time() - start_time
 
     # Testing mode with a trained weight
     else:
         test_model_path = save_folder + args.weight
         from test import Test
-        env = HoverEnv2(num_agent_per_scene=1, visual=True,
-                        random_kwargs=random_kwargs,
-                        scene_kwargs={
-                            "path": scene_path,
-                            "render_settings": {
-                                "mode": "fix",
-                                "view": "custom",
-                                "resolution": [1080, 1920],
-                                # "position": th.tensor([[6., 6.8, 5.5], [6,4.8,4.5]]),
-                                "position": th.tensor([[7., 6.8, 5.5], [7, 4.8, 4.5]]),
-
-                                # "point": th.tensor([[9., 0, 1], [1, 0, 1]]),
-                                "trajectory": True,
-                            }
-                        },
-                        latent_dim=latent_dim)
+        env = LandingEnv2(**config["eval_env"])
         model = ppo.load(test_model_path, env=env)
 
         test_handle = Test(
             model=model,
             save_path=os.path.dirname(os.path.realpath(__file__)) + "/saved/test",
             name=args.weight)
-        test_handle.test(is_fig=True, is_fig_save=True, is_render=True, is_video=True, is_video_save=True,
-                         render_kwargs={
-                             "points": th.tensor([[13., 0, 1], [1, 0, 1]])
-                         })
+        test_handle.test(**config["test"])
 
 
 if __name__ == "__main__":

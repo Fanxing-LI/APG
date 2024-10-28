@@ -2,7 +2,8 @@ import cProfile
 import pstats
 import io
 import time
-from examples.Hover.mtd import main as mtd_main
+from examples.hover.mtd import main as hover_main
+from examples.tracking.mtd import main as tracking_main
 
 
 # 定义一些示例函数
@@ -29,13 +30,13 @@ def main_function():
 
 
 # 使用 cProfile 运行主函数并获取性能分析数据
-def profile_main_function():
+def profile_main_function(main, name):
     pr = cProfile.Profile()
     pr.enable()
 
     # 执行主函数
     # main_function()
-    mtd_main()
+    main()
     pr.disable()
 
     # 将性能分析结果输出到字符串
@@ -45,10 +46,11 @@ def profile_main_function():
     ps.print_stats()
 
     # 将结果保存到文本文件
-    name = "mtd"
     with open(name + '_performance_analysis.txt', 'w') as f:
         f.write(s.getvalue())
 
 
 if __name__ == "__main__":
-    profile_main_function()
+
+    profile_main_function(main=hover_main, name="hover")
+    profile_main_function(main=tracking_main, name="tracking")

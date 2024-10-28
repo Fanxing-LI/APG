@@ -1,10 +1,10 @@
 import numpy as np
 
-from utils.evaluate import TestBase
+from VisFly.utils.evaluate import TestBase
 import os, sys
 from typing import Optional
 from matplotlib import pyplot as plt
-from utils.FigFashion.FigFashion import FigFon
+from VisFly.utils.FigFashion.FigFashion import FigFon
 
 
 class Test(TestBase):
@@ -16,8 +16,7 @@ class Test(TestBase):
         super(Test, self).__init__(model, name, save_path, )
 
     def draw(self, names=None):
-        state_data = [obs["state"] for obs in self.obs_all]
-        state_data = np.array(state_data)
+        state_data = np.array(self.state_all)
         t = np.array(self.t)[:, 0]
         for i in range(self.model.env.num_envs):
             fig = plt.figure(figsize=(5, 4))
