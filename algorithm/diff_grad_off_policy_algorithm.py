@@ -31,6 +31,7 @@ from algorithm.common import FullDictReplayBuffer, DictReplayBuffer, compute_td_
 
 is_BP_value = True
 is_r_value = True
+is_SAC_train_actor = False
 
 
 class MTD(SAC):
@@ -178,17 +179,16 @@ class MTD(SAC):
         assert self.H >= 1, "horizon must be greater than 1"
         self.dream_env.reset_by_id(state=replay_data.states)
         actor_loss = 0.  # th.tensor(0, device=self.device), th.tensor(0, device=self.device)
+
+        pre_active = th.ones((self.actor_batch_size,), device=self.device, dtype=th.bool)  # is this step effective or not
+        pre_start = th.ones((self.actor_batch_size,), device=self.device, dtype=th.bool)  # is this step the first step
         ent_coef_loss = None
-
-        discount_factor = th.ones((self.num_envs,), dtype=th.bool, device=self.device)
-        pre_start = th.ones((self.num_envs,), dtype=th.bool, device=self.device)
-        pre_active = th.ones((self.num_envs,), dtype=th.bool, device=self.device)
-
+        discount_factor = th.ones((self.actor_batch_size,), device=self.device, dtype=th.bool)
         for inner_step in range(self.H):
             # dream a horizon of experience
             # iteration
             obs = self.dream_env.get_observation()
-            pre_obs = obs.clone()
+            pre_obs = obs
             # actions = self.policy.actor.get_action(obs, 1) - 0
             actions, log_prob, _ = self.policy.actor.action_log_prob(obs)
             clipped_actions = th.clip(
@@ -199,9 +199,6 @@ class MTD(SAC):
 
             if inner_step == 0:
                 if self.ent_coef_optimizer is not None and self.log_ent_coef is not None:
-                    # Important: detach the variable from the graph
-                    # so we don't change it with other losses
-                    # see https://github.com/rail-berkeley/softlearning/issues/60
                     ent_coef = th.exp(self.log_ent_coef.detach())
                     ent_coef_loss = -(self.log_ent_coef * (log_prob + self.target_entropy).detach()).mean()
                     # ent_coef_losses.append(ent_coef_loss.item())
@@ -216,26 +213,27 @@ class MTD(SAC):
 
             # step
             obs, reward, done, info = self.dream_env.step(clipped_actions)
-            episode_done = self.dream_env.episode_done.to(self.device)
+            episode_done = self.dream_env.episode_done.clone().detach().to(self.device)
 
-            reward, done = reward.to(self.device), done.to(self.device)
+            reward, done = reward.to(self.device), episode_done.to(self.device)
             # compute the temporal difference
-            with th.no_grad():
-                next_actions,next_log_prob, _ = self.policy.actor.action_log_prob(obs)
-                next_actions = next_actions.clip(
-                    th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
-                )
-                next_values, _ = th.cat(self.policy.critic_target(obs.detach(), next_actions.detach()), dim=1).min(dim=1)
-                next_values = next_values - ent_coef * next_log_prob
+            # with th.no_grad():
+            next_actions, next_log_prob, _ = self.policy.actor.action_log_prob(obs)
+            next_actions = next_actions.clip(
+                th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
+            )
+            next_values, _ = th.cat(self.policy.critic_target(obs.detach(), next_actions.detach()), dim=1).min(dim=1)
+            next_values = next_values - ent_coef * next_log_prob
 
             # compute the loss
-            actor_loss += -1 * reward * discount_factor * pre_active
-            if is_BP_value or pre_start.any() or inner_step == 0:
-                actor_loss += -1 * values_bp * pre_start
+            actor_loss += -1 * reward * discount_factor
+            done_but_not_episode_end = (done & ~episode_done) | (inner_step == self.H - 1)
+            if done_but_not_episode_end.any():
+                actor_loss += -1 * next_values * discount_factor * self.gamma * done_but_not_episode_end
+            if is_BP_value and pre_start.any():
+                # the next value of previous step thus divide lambda
+                actor_loss += -1 * (values_bp - ent_coef * log_prob)  # * pre_active
             discount_factor = discount_factor * self.gamma * ~done + done
-            pre_start = done
-            pre_active = pre_active & ~done
-
             self.rollout_buffer.add(obs=pre_obs.clone().detach(),
                                     reward=reward.clone().detach(),
                                     action=clipped_actions.clone().detach(),
@@ -244,8 +242,10 @@ class MTD(SAC):
                                     episode_done=episode_done.clone().detach(),
                                     value=next_values.clone().detach()
                                     )
+            pre_active = ~done
+            pre_start = done
 
-            if pre_active.sum() <= self.actor_batch_size * self.pre_stop:
+            if (not pre_active.any()) or (pre_active.sum() <= self.actor_batch_size * self.pre_stop):
                 break
 
         # update

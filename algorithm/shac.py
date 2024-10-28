@@ -274,8 +274,6 @@ class TemporalDifferBase:
                                                 episode_done=episode_done.clone().detach(),
                                                 value=next_values.clone().detach()
                                                 )
-                        fail_cache = done
-
                     # update
                     actor_loss = (actor_loss).mean()
                     self.policy.actor.optimizer.zero_grad()
