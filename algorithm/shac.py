@@ -22,7 +22,7 @@ from algorithm.common import compute_td_returns, DataBuffer3, SimpleRolloutBuffe
 from VisFly.utils.common import set_seed
 
 is_BP_value = True
-
+import torchviz
 
 def soft_update(target, source, tau):
     for target_param, param in zip(target.parameters(), source.parameters()):
@@ -41,33 +41,6 @@ def check(returns, r, done, dim=0):
     plt.show()
 
 
-def compute_monte_carlo_returns(r, done, next_value, gamma):
-    re = next_value[-1]
-    returns = []
-    for i in reversed(range(len(r))):
-        re = r[i] + gamma * re * (~done[i])
-        returns.insert(0, re)
-
-    return th.stack(returns)
-
-
-def compute_monte_carlo_returns_2(r, done, next_value, gamma, h=36):
-    length = len(r)
-    returns = 0
-    next_value = th.stack(next_value)
-    r = th.stack(r + [th.zeros_like(r[0]) for i in range(h)])
-    done = th.stack(done + [th.ones_like(r[0]) for i in range(h)]).to(th.bool)
-    active = ~done
-    accumulative_r = r[h:]
-    for i in reversed(range(h)):
-        accumulative_r = r[i:(i + length)] + accumulative_r * gamma * active[i:(i + length)]
-
-    next_value_index = (th.arange(length, dtype=th.int32) + h).clamp_max(length - 1)
-    next_value_power = 1 + next_value_index - th.arange(length, dtype=th.int32)
-    returns = accumulative_r + \
-              next_value[next_value_index] * gamma ** (next_value_power.unsqueeze(1) @ th.ones((1, len(r[0])), dtype=th.int32)).to(next_value.device) \
-              * done[next_value_index]
-    return returns
 
 
 class TemporalDifferBase:
@@ -93,7 +66,7 @@ class TemporalDifferBase:
             horizon: float = 32,
             tau: float = 0.005,
             gamma: float = 0.99,
-            n_steps: int = 5,
+            gradient_steps: int = 5,
             buffer_size: int = int(1e6),
             batch_size: int = int(2e5),
             clip_range_vf: float = 0.1,
@@ -128,7 +101,7 @@ class TemporalDifferBase:
 
         self.clip_range_vf = clip_range_vf
         self.pre_stop = pre_stop
-        self.n_steps = n_steps
+        self.gradient_steps = gradient_steps
         self.init_policy_noise = policy_noise
         self.policy_noise = policy_noise
 
@@ -215,7 +188,7 @@ class TemporalDifferBase:
             self,
             total_timesteps: int,
     ):
-        assert self.H >= 1, "horizon must be greater than 1"
+        # assert self.H >= 1, "horizon must be greater than 1"
         self.policy.train()
         self._logger = self._create_logger(**self.logger_kwargs)
 
@@ -235,7 +208,8 @@ class TemporalDifferBase:
 
                     fail_cache = th.zeros((self.num_envs,), dtype=th.bool, device=self.device)
                     discount_factor = th.ones((self.num_envs,), dtype=th.bool, device=self.device)
-
+                    episode_done = th.zeros((self.num_envs,), device=self.device, dtype=th.bool)
+                    inner_step = 0
                     for inner_step in range(self.H):
                         # dream a horizon of experience
                         obs = self.env.get_observation()
@@ -248,7 +222,8 @@ class TemporalDifferBase:
 
                         # step
                         obs, reward, done, info = self.env.step(clipped_actions)
-                        episode_done = self.env.episode_done.to(self.device)
+                        for i in range(len(episode_done)):
+                            episode_done[i] = info[i]["episode_done"]
 
                         reward, done = reward.to(self.device), done.to(self.device)
                         current_step += self.num_envs
@@ -261,9 +236,11 @@ class TemporalDifferBase:
                         next_values, _ = th.cat(self.policy.critic_target(obs.detach(), next_actions.detach()), dim=1).min(dim=1)
 
                         # compute the loss
-                        actor_loss += -1 * reward * discount_factor
+                        # actor_loss += -1 * reward * discount_factor
+                        actor_loss = actor_loss - reward * discount_factor
                         done_but_not_episode_end = (done & ~episode_done) | (inner_step == self.H-1)
-                        actor_loss += -1 * next_values * discount_factor * self.gamma * done_but_not_episode_end
+                        if done_but_not_episode_end.any():
+                            actor_loss = actor_loss - next_values * discount_factor * self.gamma * done_but_not_episode_end
                         discount_factor = discount_factor * self.gamma * ~done + done
 
                         self.rollout_buffer.add(obs=pre_obs.clone().detach(),
@@ -286,7 +263,7 @@ class TemporalDifferBase:
                     self.env.detach()
 
                     # update critic
-                    for i in range(self.n_steps):
+                    for i in range(self.gradient_steps):
                         values, _ = th.cat(self.policy.critic(self.rollout_buffer.obs, self.rollout_buffer.action), dim=1).min(dim=1)
                         target = self.rollout_buffer.returns
                         critic_loss = th.nn.functional.mse_loss(target, values)

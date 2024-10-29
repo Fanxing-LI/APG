@@ -14,15 +14,15 @@ algorithm:
     optimizer_kwargs:
       weight_decay: 0.00001
     share_features_extractor: False
-  learning_rate: 0.001
+  learning_rate: 0.01
   horizon: 96
-  tau: 0.01
+  tau: 0.005
   gamma: 0.99
   device: cuda
   gradient_steps: 10
   train_freq: 100
   batch_size: 25600
-  actor_batch_size: 1000
+  actor_batch_size: 100
   actor_gradient_steps: 1
   ent_coef: 0.0
 

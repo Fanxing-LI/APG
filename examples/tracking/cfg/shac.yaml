@@ -14,9 +14,10 @@ algorithm:
     optimizer_kwargs:
       weight_decay: 0.00001
     share_features_extractor: False
-  learning_rate: 0.0003
+  learning_rate: 0.01
+  gradient_steps: 10
   horizon: 96
-  tau: 0.01
+  tau: 0.005
   gamma: 0.99
   device: cuda
   batch_size: 10000
@@ -30,7 +31,7 @@ env:
   device: cpu
 
 learn:
-  total_timesteps: 10000000
+  total_timesteps: 4000000
 
 eval_env:
   num_agent_per_scene: 4

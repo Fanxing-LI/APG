@@ -18,6 +18,7 @@ algorithm:
   horizon: 96
   tau: 0.005
   gamma: 0.99
+  gradient_steps: 10
   device: cuda
   batch_size: 10000
 

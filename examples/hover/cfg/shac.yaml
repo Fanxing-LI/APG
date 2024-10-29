@@ -19,6 +19,7 @@ algorithm:
   tau: 0.005
   gamma: 0.99
   device: cuda
+  gradient_steps: 10
   batch_size: 10000
 
 env:
