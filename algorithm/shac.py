@@ -12,7 +12,7 @@ import torch as th
 from VisFly.utils.policies.td_policies import CnnPolicy, BasePolicy, MultiInputPolicy
 # from torch.distributions import
 from stable_baselines3.common.type_aliases import Schedule
-from stable_baselines3.common.utils import get_schedule_fn
+from stable_baselines3.common.utils import get_schedule_fn, safe_mean
 from tqdm import tqdm
 from stable_baselines3.common.utils import polyak_update, get_parameters_by_name
 
@@ -22,7 +22,7 @@ from algorithm.common import compute_td_returns, DataBuffer3, SimpleRolloutBuffe
 from VisFly.utils.common import set_seed
 
 is_BP_value = True
-import torchviz
+
 
 def soft_update(target, source, tau):
     for target_param, param in zip(target.parameters(), source.parameters()):
@@ -194,8 +194,8 @@ class TemporalDifferBase:
 
         eq_buffer_len = 100
         # initialization
-        eq_rewards_buffer, eq_len_buffer, eq_success_buffer = \
-            deque(maxlen=eq_buffer_len), deque(maxlen=eq_buffer_len), deque(maxlen=eq_buffer_len)
+        eq_rewards_buffer, eq_len_buffer, eq_success_buffer, eq_info_buffer = \
+            deque(maxlen=eq_buffer_len), deque(maxlen=eq_buffer_len), deque(maxlen=eq_buffer_len), deque(maxlen=eq_buffer_len)
 
         for _ in range(eq_buffer_len):
             eq_success_buffer.append(False)
@@ -238,7 +238,7 @@ class TemporalDifferBase:
                         # compute the loss
                         # actor_loss += -1 * reward * discount_factor
                         actor_loss = actor_loss - reward * discount_factor
-                        done_but_not_episode_end = (done & ~episode_done) | (inner_step == self.H-1)
+                        done_but_not_episode_end = ((done) | (inner_step == self.H - 1)) & ~episode_done
                         if done_but_not_episode_end.any():
                             actor_loss = actor_loss - next_values * discount_factor * self.gamma * done_but_not_episode_end
                         discount_factor = discount_factor * self.gamma * ~done + done
@@ -295,6 +295,7 @@ class TemporalDifferBase:
                                         eq_rewards_buffer.append(info[index]["episode"]["r"])
                                         eq_len_buffer.append(info[index]["episode"]["l"])
                                         eq_success_buffer.append(info[index]["is_success"])
+                                        eq_info_buffer.append(info[index]["episode"])
                                 if done.all():
                                     break
 
@@ -305,6 +306,14 @@ class TemporalDifferBase:
                         self._logger.record("rollout/success_rate", sum(eq_success_buffer) / len(eq_success_buffer))
                         self._logger.record("train/actor_loss", actor_loss.item())
                         self._logger.record("train/critic_loss", critic_loss.item() if isinstance(critic_loss, th.Tensor) else critic_loss)
+                        if len(eq_info_buffer[0]["extra"]) >= 0:
+                            for key in eq_info_buffer[0]["extra"].keys():
+                                self.logger.record(
+                                    f"rollout/ep_{key}_mean",
+                                    safe_mean(
+                                        [ep_info["extra"][key] for ep_info in eq_info_buffer]
+                                    ),
+                                )
                         self._logger.dump(current_step)
                         previous_time, previous_step = time.time(), current_step
                     pbar.update((inner_step + 1) * self.num_envs)

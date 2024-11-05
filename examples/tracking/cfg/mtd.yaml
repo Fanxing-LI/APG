@@ -39,6 +39,7 @@ learn:
   total_timesteps: 4000000
 
 eval_env:
+  max_episode_steps: 256
   num_agent_per_scene: 4
   visual: True
   sensor_kwargs: []

@@ -14,7 +14,7 @@ algorithm:
     optimizer_kwargs:
       weight_decay: 0.00001
     share_features_extractor: False
-  learning_rate: 0.001
+  learning_rate: 0.0001
   device: cuda
   gamma: 0.99
   gae_lambda: 0.95
@@ -36,6 +36,7 @@ learn:
   total_timesteps: 10000000
 
 eval_env:
+  max_episode_steps: 256
   num_agent_per_scene: 4
   visual: True
   sensor_kwargs: []

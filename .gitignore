@@ -178,3 +178,8 @@ cython_debug/
 *.pt
 *.ckpt
 
+*.png
+*.jpg
+*.pdf
+
+debug/

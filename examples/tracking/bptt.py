@@ -20,7 +20,7 @@ scene_path = "VisFly/datasets/spy_datasets/configs/garage_empty"
 
 
 def main():
-    with open('cfg/bptt.yaml', 'r') as file:
+    with open(os.path.dirname(os.path.abspath(__file__))+'/cfg/bptt.yaml', 'r') as file:
         config = yaml.safe_load(file)
 
     # if train mode, train the model

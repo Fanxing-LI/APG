@@ -22,27 +22,19 @@ dtype_mapping = {
     np.int32: th.int32,
     np.int64: th.int64,
     np.uint8: th.uint8,
+    np.int8: th.int8,
     np.bool_: th.bool,
     # Add more mappings as needed
 }
 
 
 def numpy_to_torch_dtype(np_dtype):
-    return dtype_mapping.get(np_dtype, None)
+    return dtype_mapping.get(np_dtype.type, None)
 
 
 class RolloutBuffer(BaseBuffer):
     """
-    Rollout buffer used in on-policy algorithms like A2C/PPO.
-    It corresponds to ``buffer_size`` transitions collected
-    using the current policy.
-    This experience will be discarded after the policy update.
-    In order to use PPO objective, we also store the current value of each state
-    and the log probability of each taken action.
-
-    The term rollout here refers to the model-free notion and should not
-    be used with the concept of rollout used in model-based RL or planning.
-    Hence, it is only involved in policy and value function training but not action selection.
+    A Tensor-type saving version from original buffer in stable-baselines3
 
     :param buffer_size: Max number of element in the buffer
     :param observation_space: Observation space
@@ -214,18 +206,7 @@ class RolloutBuffer(BaseBuffer):
 
 class DictRolloutBuffer(RolloutBuffer):
     """
-    Dict Rollout buffer used in on-policy algorithms like A2C/PPO.
-    Extends the RolloutBuffer to use dictionary observations
-
-    It corresponds to ``buffer_size`` transitions collected
-    using the current policy.
-    This experience will be discarded after the policy update.
-    In order to use PPO objective, we also store the current value of each state
-    and the log probability of each taken action.
-
-    The term rollout here refers to the model-free notion and should not
-    be used with the concept of rollout used in model-based RL or planning.
-    Hence, it is only involved in policy and value function training but not action selection.
+    A Tensor-type saving version from original buffer in stable-baselines3
 
     :param buffer_size: Max number of element in the buffer
     :param observation_space: Observation space
@@ -361,7 +342,7 @@ class DictRolloutBuffer(RolloutBuffer):
 
 class ReplayBuffer(BaseBuffer):
     """
-    Replay buffer used in off-policy algorithms like SAC/TD3.
+    A Tensor-type saving version from original buffer in stable-baselines3
 
     :param buffer_size: Max number of element in the buffer
     :param observation_space: Observation space
@@ -729,8 +710,8 @@ class FullDictReplayBufferSamples(NamedTuple):
 
 class FullDictReplayBuffer(DictReplayBuffer):
     """
-    Dict Replay buffer used in off-policy algorithms like SAC/TD3.
-    Extends the ReplayBuffer to use dictionary observations
+    A Tensor-type saving version from original buffer in stable-baselines3
+    Including other informations
 
     :param buffer_size: Max number of element in the buffer
     :param observation_space: Observation space
@@ -760,7 +741,7 @@ class FullDictReplayBuffer(DictReplayBuffer):
             handle_timeout_termination: bool = True,
     ):
         super(ReplayBuffer, self).__init__(buffer_size, observation_space, action_space, device, n_envs=n_envs)
-        self.states = th.zeros((self.buffer_size, n_envs, 21), dtype=th.float32)
+        self.states = th.zeros((self.buffer_size, n_envs, 22), dtype=th.float32)
         assert isinstance(self.obs_shape, dict), "DictReplayBuffer must be used with Dict obs space only"
         self.buffer_size = max(buffer_size // n_envs, 1)
 
@@ -825,6 +806,7 @@ class FullDictReplayBuffer(DictReplayBuffer):
             state: Optional[th.Tensor] = None,
     ) -> None:
         self.states[self.pos] = th.as_tensor(state)
+
         super().add(
             obs=obs,
             next_obs=next_obs,
@@ -879,7 +861,7 @@ class FullDictReplayBuffer(DictReplayBuffer):
                 -1, 1
             ),
             rewards=self.to_torch(self._normalize_reward(self.rewards[batch_inds, env_indices].reshape(-1, 1), env)),
-            states=self.to_torch(self.states[batch_inds, env_indices])
+            states=self.to_torch(self.states[batch_inds, env_indices]),
         )
 
     def to_torch(self, array: np.ndarray, copy: bool = True) -> th.Tensor:
@@ -1200,9 +1182,6 @@ class DataBuffer:
     @property
     def sample_available(self):
         return len(self) >= self.batch_size
-
-
-
 
 
 class SimpleRolloutBuffer:

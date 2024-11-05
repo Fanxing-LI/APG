@@ -1,5 +1,6 @@
 import io
 import pathlib
+import time
 from collections import deque
 from typing import Type, Optional, Dict, ClassVar, Any, Union, List, Iterable, Tuple
 
@@ -29,7 +30,8 @@ from stable_baselines3.common.off_policy_algorithm import OffPolicyAlgorithm
 from stable_baselines3.sac.sac import SAC, SelfSAC
 from algorithm.common import FullDictReplayBuffer, DictReplayBuffer, compute_td_returns, DataBuffer3, SimpleRolloutBuffer
 
-is_BP_value = True
+is_start_value = True
+is_end_value = True
 is_r_value = True
 is_SAC_train_actor = False
 
@@ -172,7 +174,7 @@ class MTD(SAC):
             index += 1
             path = f"{self.save_path}/{self.name}_{self.comment}_{index}" if self.comment is not None \
                 else f"{self.save_path}/{self.name}_{index}"
-        self.policy_save_path = path
+        self.policy_save_path = path+".zip"
 
     def train_actor(
             self,
@@ -180,146 +182,20 @@ class MTD(SAC):
             total_timesteps: int=1e5,
     ):
         # assert self.H >= 1, "horizon must be greater than 1"
-        self.policy.train()
-        # self._logger = self._create_logger(**self.logger_kwargs)
-
-        eq_buffer_len = 100
-        # initialization
-        # eq_rewards_buffer, eq_len_buffer, eq_success_buffer = \
-        #     deque(maxlen=eq_buffer_len), deque(maxlen=eq_buffer_len), deque(maxlen=eq_buffer_len)
-
-        # for _ in range(eq_buffer_len):
-        #     eq_success_buffer.append(False)
-
-        current_step, previous_step, previous_time = 0, 0, 0
-        try:
-            actor_loss, critic_loss = 0., 0.  # th.tensor(0, device=self.device), th.tensor(0, device=self.device)
-            fail_cache = th.zeros((self.num_envs,), dtype=th.bool, device=self.device)
-            discount_factor = th.ones((self.num_envs,), dtype=th.bool, device=self.device)
-            episode_done = th.zeros((self.num_envs,), device=self.device, dtype=th.bool)
-            inner_step = 0
-            for inner_step in range(self.H):
-                # dream a horizon of experience
-                obs = self.dream_env.get_observation()
-                pre_obs = obs
-                # iteration
-                actions, _, h = self.policy.actor.action_log_prob(obs)
-                clipped_actions = th.clip(
-                    actions, th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
-                )
-
-                # step
-                obs, reward, done, info = self.dream_env.step(clipped_actions)
-                for i in range(len(episode_done)):
-                    episode_done[i] = info[i]["episode_done"]
-
-                reward, done = reward.to(self.device), done.to(self.device)
-                current_step += self.num_envs
-
-                # compute the temporal difference
-                next_actions, _ = self.policy.actor(obs)
-                next_actions = next_actions.clip(
-                    th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
-                )
-                next_values, _ = th.cat(self.policy.critic_target(obs.detach(), next_actions.detach()), dim=1).min(dim=1)
-
-                # compute the loss
-                # actor_loss += -1 * reward * discount_factor
-                actor_loss = actor_loss - reward * discount_factor
-                done_but_not_episode_end = (done & ~episode_done) | (inner_step == self.H-1)
-                if done_but_not_episode_end.any():
-                    actor_loss = actor_loss - next_values * discount_factor * self.gamma * done_but_not_episode_end
-                discount_factor = discount_factor * self.gamma * ~done + done
-
-                self.rollout_buffer.add(obs=pre_obs.clone().detach(),
-                                        reward=reward.clone().detach(),
-                                        action=clipped_actions.clone().detach(),
-                                        next_obs=obs.clone().detach(),
-                                        done=done.clone().detach(),
-                                        episode_done=episode_done.clone().detach(),
-                                        value=next_values.clone().detach()
-                                        )
-            # update
-            actor_loss = (actor_loss).mean()
-            self.policy.actor.optimizer.zero_grad()
-            actor_loss.backward()
-            th.nn.utils.clip_grad_norm_(self.policy.actor.parameters(), 0.5)
-            # record grad
-            # get_network_statistics(self.actor, self._logger, is_record=pbar.n - previous_step >= self._dump_step)
-            self.policy.actor.optimizer.step()
-            self.rollout_buffer.compute_returns()
-            self.dream_env.detach()
-
-            # update critic
-            for i in range(self.gradient_steps):
-                values, _ = th.cat(self.policy.critic(self.rollout_buffer.obs, self.rollout_buffer.action), dim=1).min(dim=1)
-                target = self.rollout_buffer.returns
-                critic_loss = th.nn.functional.mse_loss(target, values)
-                self.policy.critic.optimizer.zero_grad()
-                critic_loss.backward()
-                th.nn.utils.clip_grad_norm_(self.policy.critic.parameters(), 0.5)
-                self.policy.critic.optimizer.step()
-
-                polyak_update(params=self.policy.critic.parameters(), target_params=self.policy.critic_target.parameters(), tau=self.tau)
-                polyak_update(params=self.critic_batch_norm_stats, target_params=self.critic_batch_norm_stats_target, tau=1.)
-
-            self.rollout_buffer.clear()
-
-            # evaluate
-            # if pbar.n - previous_step >= self._dump_step:
-            #     with th.no_grad():
-            #         eval_info_id_list = [i for i in range(self.num_envs)]
-            #         self.eval_env.reset_by_id()
-            #         obs = self.eval_env.get_observation()
-            #         while True:
-            #             actions, _ = self.policy.actor(obs, deterministic=True)
-            #             clipped_actions = th.clip(
-            #                 actions, th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
-            #             )
-            #             obs, reward, done, info = self.eval_env.step(clipped_actions, is_test=True)
-            #             for index in reversed(eval_info_id_list):
-            #                 if done[index]:
-            #                     eval_info_id_list.remove(index)
-            #                     eq_rewards_buffer.append(info[index]["episode"]["r"])
-            #                     eq_len_buffer.append(info[index]["episode"]["l"])
-            #                     eq_success_buffer.append(info[index]["is_success"])
-            #             if done.all():
-            #                 break
-            #
-            # if pbar.n - previous_step >= self._dump_step and len(eq_rewards_buffer) > 0:
-            #     self._logger.record("time/fps", (current_step - previous_step) / (time.time() - previous_time))
-            #     self._logger.record("rollout/ep_rew_mean", sum(eq_rewards_buffer) / len(eq_rewards_buffer))
-            #     self._logger.record("rollout/ep_len_mean", sum(eq_len_buffer) / len(eq_len_buffer))
-            #     self._logger.record("rollout/success_rate", sum(eq_success_buffer) / len(eq_success_buffer))
-            #     self._logger.record("train/actor_loss", actor_loss.item())
-            #     self._logger.record("train/critic_loss", critic_loss.item() if isinstance(critic_loss, th.Tensor) else critic_loss)
-            #     self._logger.dump(current_step)
-            #     previous_time, previous_step = time.time(), current_step
-            # pbar.update((inner_step + 1) * self.num_envs)
-
-        except KeyboardInterrupt:
-            pass
-
-        return self.policy
-
-    def train_actor2(self, replay_data=None, ent_coef=None):
-
-        assert self.H >= 1, "horizon must be greater than 1"
-        # self.dream_env.reset_by_id(state=replay_data.states)
-        actor_loss = 0.  # th.tensor(0, device=self.device), th.tensor(0, device=self.device)
-
-        pre_active = th.ones((self.actor_batch_size,), device=self.device, dtype=th.bool)  # is this step the first step
-        pre_start = th.ones((self.actor_batch_size,), device=self.device, dtype=th.bool)  # is this step the first step
-        episode_done = th.zeros((self.actor_batch_size,), device=self.device, dtype=th.bool)
         ent_coef_loss = None
-        discount_factor = th.ones((self.actor_batch_size,), device=self.device, dtype=th.bool)
+        self.dream_env.reset_by_id(state=replay_data.states, reset_obs=replay_data.observations)
+        actor_loss = 0.
+        # pre_active = th.ones((self.actor_batch_size,), device=self.device, dtype=th.bool)
+        discount_factor = th.ones((self.num_envs,), dtype=th.bool, device=self.device)
+        episode_done = th.zeros((self.num_envs,), device=self.device, dtype=th.bool)
+        pre_active = th.ones((self.actor_batch_size,), device=self.device, dtype=th.bool)
+        pre_start = th.ones((self.actor_batch_size,), device=self.device, dtype=th.bool)  # is this step the first step
         for inner_step in range(self.H):
             # dream a horizon of experience
-            # iteration
             obs = self.dream_env.get_observation()
             pre_obs = obs
-            # actions = self.policy.actor.get_action(obs, 1) - 0
-            actions, log_prob, _ = self.policy.actor.action_log_prob(obs)
+            # iteration
+            actions, log_prob, h = self.policy.actor.action_log_prob(obs)
             clipped_actions = th.clip(
                 actions, th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
             )
@@ -343,13 +219,12 @@ class MTD(SAC):
                 values_bp = values_bp - ent_coef * log_prob
             # step
             obs, reward, done, info = self.dream_env.step(clipped_actions)
-            # done = th.zeros((self.actor_batch_size,), device=self.device, dtype=th.bool)  # debug
             for i in range(len(episode_done)):
                 episode_done[i] = info[i]["episode_done"]
+
             reward, done = reward.to(self.device), done.to(self.device)
 
             # compute the temporal difference
-            # with th.no_grad():
             next_actions, next_log_prob, _ = self.policy.actor.action_log_prob(obs)
             next_actions = next_actions.clip(
                 th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
@@ -359,13 +234,18 @@ class MTD(SAC):
 
             # compute the loss
             actor_loss = actor_loss - reward * discount_factor * pre_active
-            done_but_not_episode_end = ((done) | (inner_step == self.H - 1)) & ~episode_done
-            if done_but_not_episode_end.any():
-                actor_loss = actor_loss - next_values * discount_factor * self.gamma * done_but_not_episode_end * pre_active
-            if is_BP_value and pre_start.any():
+            done_but_not_episode_end = ((done) | (inner_step == self.H-1))& ~episode_done
+            if done_but_not_episode_end.any() and is_end_value:
+                actor_loss = actor_loss - \
+                             next_values * discount_factor * self.gamma * done_but_not_episode_end * pre_active
+            if is_start_value and pre_start.any():
                 # the next value of previous step thus divide lambda
-                actor_loss = actor_loss - (values_bp - ent_coef * log_prob) * pre_active # * pre_active
+                actor_loss = actor_loss - values_bp * pre_start * pre_active
+
             discount_factor = discount_factor * self.gamma * ~done + done
+            pre_start = done
+            # pre_active = pre_active & ~done
+
             self.rollout_buffer.add(obs=pre_obs.clone().detach(),
                                     reward=reward.clone().detach(),
                                     action=clipped_actions.clone().detach(),
@@ -374,16 +254,14 @@ class MTD(SAC):
                                     episode_done=episode_done.clone().detach(),
                                     value=next_values.clone().detach()
                                     )
-            pre_start = done
-            # pre_active = pre_active & ~done
-            # if not pre_active.any():
-            #     break
 
         # update
         actor_loss = (actor_loss).mean()
         self.policy.actor.optimizer.zero_grad()
         actor_loss.backward()
         th.nn.utils.clip_grad_norm_(self.policy.actor.parameters(), 0.5)
+        # record grad
+        # get_network_statistics(self.actor, self._logger, is_record=pbar.n - previous_step >= self._dump_step)
         self.policy.actor.optimizer.step()
         self.rollout_buffer.compute_returns()
         self.dream_env.detach()
@@ -391,7 +269,7 @@ class MTD(SAC):
         # update critic
         for i in range(self.gradient_steps):
             values, _ = th.cat(self.policy.critic(self.rollout_buffer.obs, self.rollout_buffer.action), dim=1).min(dim=1)
-            target = self.rollout_buffer.returns.to(self.policy.device)
+            target = self.rollout_buffer.returns
             critic_loss = th.nn.functional.mse_loss(target, values)
             self.policy.critic.optimizer.zero_grad()
             critic_loss.backward()
@@ -400,46 +278,14 @@ class MTD(SAC):
 
             polyak_update(params=self.policy.critic.parameters(), target_params=self.policy.critic_target.parameters(), tau=self.tau)
             polyak_update(params=self.critic_batch_norm_stats, target_params=self.critic_batch_norm_stats_target, tau=1.)
+
         self.rollout_buffer.clear()
 
-        #
-        # polyak_update(params=self.policy.actor.parameters(), target_params=self.actor_copy.parameters(), tau=1)
-        # evaluate
-        # self._dump_step = 5e4
-        # with th.no_grad():
-        #     eval_info_id_list = [i for i in range(self.num_envs)]
-        #     self.eval_env.reset_by_id()
-        #     obs = self.eval_env.get_observation()
-        #     while True:
-        #         actions = self.policy.actor.get_action(obs)
-        #         clipped_actions = th.clip(
-        #             actions, th.as_tensor(self.action_space.low, device=self.device), th.as_tensor(self.action_space.high, device=self.device)
-        #         )
-        #         obs, reward, done, info = self.eval_env.step(clipped_actions,is_test=True)
-        #         for index in reversed(eval_info_id_list):
-        #             # remove_list = []
-        #             if done[index]:
-        #                 eval_info_id_list.remove(index)
-        #                 eq_rewards_buffer.append(info[index]["episode"]["r"])
-        #                 eq_len_buffer.append(info[index]["episode"]["l"])
-        #                 eq_success_buffer.append(info[index]["is_success"])
-        #         if done.all():
-        #             break
-        #
-        # # self.policy_noise = (self.init_policy_noise * th.clamp(th.as_tensor(process_factor), 0.2, 1)).to(self.device)
-        # # self._logger.record("time/fps", (current_step - previous_step) / (time.time() - previous_time))
-        # self._logger.record("rollout/apg_ep_rew_mean", sum(eq_rewards_buffer) / len(eq_rewards_buffer))
-        # self._logger.record("rollout/apg_ep_len_mean", sum(eq_len_buffer) / len(eq_len_buffer))
-        # self._logger.record("rollout/aog_success_rate", sum(eq_success_buffer) / len(eq_success_buffer))
         self._logger.record("train/actor_loss", actor_loss.item())
         self._logger.record("train/apg_critic_loss", critic_loss.item() if isinstance(critic_loss, th.Tensor) else critic_loss)
-        # self._logger.record("train/apg_horizon_mean", active_steps.mean().item())
-        # self._logger.dump(current_step)
-        # previous_time, previous_step = time.time(), current_step
-        # self.logger.record("train/ent_coef", (ent_coef.item()))
-        # self.logger.record("train/ent_coef_loss", (ent_coef_loss.item() if isinstance(ent_coef_loss, th.Tensor) else ent_coef_loss))
+        self.logger.record("train/ent_coef", (ent_coef.item()))
+        self.logger.record("train/ent_coef_loss", (ent_coef_loss.item() if isinstance(ent_coef_loss, th.Tensor) else ent_coef_loss))
 
-        # return self.policy
 
     def learn(
             self: SelfSAC,
@@ -592,6 +438,7 @@ class MTD(SAC):
             dones: np.ndarray,
             infos: List[Dict[str, Any]],
             states: np.ndarray,
+            # extra: Dict[str, Any] = None,
     ) -> None:
         """
         Store transition in the replay buffer.
@@ -642,7 +489,8 @@ class MTD(SAC):
             reward_,
             dones,
             infos,
-            states
+            states,
+            # extra
         )
 
         self._last_obs = new_obs
@@ -705,6 +553,7 @@ class MTD(SAC):
 
             # Rescale and perform action
             states = env.full_state.clone().detach()
+            # extra = deepcopy(env.extra)
             new_obs, rewards, dones, infos = env.step(actions)
 
             self.num_timesteps += env.num_envs
@@ -748,19 +597,19 @@ class MTD(SAC):
         return RolloutReturn(num_collected_steps * env.num_envs, num_collected_episodes, continue_training)
 
     #
-    # def save(
-    #         self,
-    #         path: Union[str, pathlib.Path, io.BufferedIOBase] = None,
-    #         exclude: Optional[Iterable[str]] = None,
-    #         include: Optional[Iterable[str]] = None,
-    # ) -> None:
-    #     path = self.save_path if path is None else path
-    #     super().save(
-    #         path,
-    #         exclude=exclude,
-    #         include=include,
-    #     )
-    #
+    def save(
+            self,
+            path: Union[str, pathlib.Path, io.BufferedIOBase] = None,
+            exclude: Optional[Iterable[str]] = None,
+            include: Optional[Iterable[str]] = None,
+    ) -> None:
+        path = self.save_path if path is None else path
+        super().save(
+            path,
+            exclude=exclude,
+            include=include,
+        )
+
     # def _sample_action(
     #         self,
     #         learning_starts: int,
@@ -825,3 +674,35 @@ class MTD(SAC):
             exclude=exclude,
             include=include,
         )
+
+    def _dump_logs(self) -> None:
+        """
+        Write log.
+        """
+        assert self.ep_info_buffer is not None
+        assert self.ep_success_buffer is not None
+
+        time_elapsed = max((time.time_ns() - self.start_time) / 1e9, sys.float_info.epsilon)
+        fps = int((self.num_timesteps - self._num_timesteps_at_start) / time_elapsed)
+        self.logger.record("time/episodes", self._episode_num, exclude="tensorboard")
+        if len(self.ep_info_buffer) > 0 and len(self.ep_info_buffer[0]) > 0:
+            self.logger.record("rollout/ep_rew_mean", safe_mean([ep_info["r"] for ep_info in self.ep_info_buffer]))
+            self.logger.record("rollout/ep_len_mean", safe_mean([ep_info["l"] for ep_info in self.ep_info_buffer]))
+            if len(self.ep_info_buffer[0]["extra"]) >= 0:
+                for key in self.ep_info_buffer[0]["extra"].keys():
+                    self.logger.record(
+                        f"rollout/ep_{key}_mean",
+                        safe_mean(
+                            [ep_info["extra"][key] for ep_info in self.ep_info_buffer]
+                        ),
+                    )
+        self.logger.record("time/fps", fps)
+        self.logger.record("time/time_elapsed", int(time_elapsed), exclude="tensorboard")
+        self.logger.record("time/total_timesteps", self.num_timesteps, exclude="tensorboard")
+        if self.use_sde:
+            self.logger.record("train/std", (self.actor.get_std()).mean().item())
+
+        if len(self.ep_success_buffer) > 0:
+            self.logger.record("rollout/success_rate", safe_mean(self.ep_success_buffer))
+        # Pass the number of timesteps for tensorboard
+        self.logger.dump(step=self.num_timesteps)
