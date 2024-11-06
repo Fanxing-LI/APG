@@ -21,7 +21,7 @@ from stable_baselines3.common.utils import get_schedule_fn, should_collect_more_
 from tqdm import tqdm
 from stable_baselines3.common.utils import polyak_update, get_parameters_by_name, safe_mean
 from torch.nn import functional as F
-
+from VisFly.utils.algorithms.lr_scheduler import transfer_schedule
 from VisFly.utils.test.debug import get_network_statistics
 from copy import deepcopy
 from VisFly.utils.common import set_seed
@@ -33,8 +33,7 @@ from algorithm.common import FullDictReplayBuffer, DictReplayBuffer, compute_td_
 is_start_value = True
 is_end_value = True
 is_r_value = True
-is_SAC_train_actor = False
-
+is_reset = True
 
 class MTD(SAC):
     policy_aliases: ClassVar[Dict[str, Type[BasePolicy]]] = {
@@ -88,7 +87,6 @@ class MTD(SAC):
         self.gamma = gamma
         self.name = "MTD"
         self.comment = comment
-
         self.env = env
         self.env_class = env_class
         self.env_kwargs = env_kwargs
@@ -111,7 +109,7 @@ class MTD(SAC):
         super().__init__(
             policy=policy,
             env=env,
-            learning_rate=learning_rate,
+            learning_rate=transfer_schedule(learning_rate),
             policy_kwargs=policy_kwargs,
             stats_window_size=stats_window_size,
             tensorboard_log=tensorboard_log if tensorboard_log is not None else self.save_path,
@@ -183,7 +181,8 @@ class MTD(SAC):
     ):
         # assert self.H >= 1, "horizon must be greater than 1"
         ent_coef_loss = None
-        self.dream_env.reset_by_id(state=replay_data.states, reset_obs=replay_data.observations)
+        if is_reset:
+            self.dream_env.reset_by_id(state=replay_data.states, reset_obs=replay_data.observations)
         actor_loss = 0.
         # pre_active = th.ones((self.actor_batch_size,), device=self.device, dtype=th.bool)
         discount_factor = th.ones((self.num_envs,), dtype=th.bool, device=self.device)
@@ -256,7 +255,7 @@ class MTD(SAC):
                                     )
 
         # update
-        actor_loss = (actor_loss).mean()
+        actor_loss = (actor_loss).mean() / 2  # average of value and accumlative rewards
         self.policy.actor.optimizer.zero_grad()
         actor_loss.backward()
         th.nn.utils.clip_grad_norm_(self.policy.actor.parameters(), 0.5)

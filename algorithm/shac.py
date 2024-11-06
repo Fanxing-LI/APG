@@ -1,6 +1,6 @@
 import time
 from collections import deque
-from typing import Type, Optional, Dict, ClassVar, Any, Union
+from typing import Type, Optional, Dict, ClassVar, Any, Union, List
 
 from stable_baselines3.common import logger
 import os, sys
@@ -12,10 +12,10 @@ import torch as th
 from VisFly.utils.policies.td_policies import CnnPolicy, BasePolicy, MultiInputPolicy
 # from torch.distributions import
 from stable_baselines3.common.type_aliases import Schedule
-from stable_baselines3.common.utils import get_schedule_fn, safe_mean
+from stable_baselines3.common.utils import get_schedule_fn, safe_mean, update_learning_rate
 from tqdm import tqdm
 from stable_baselines3.common.utils import polyak_update, get_parameters_by_name
-
+from VisFly.utils.algorithms.lr_scheduler import  transfer_schedule
 from copy import deepcopy
 
 from algorithm.common import compute_td_returns, DataBuffer3, SimpleRolloutBuffer
@@ -204,6 +204,11 @@ class TemporalDifferBase:
         try:
             with (tqdm(total=total_timesteps) as pbar):
                 while current_step < total_timesteps:
+
+                    optimizers = [self.actor.optimizer, self.critic.optimizer]
+                    # Update learning rate according to lr schedule
+                    self._update_learning_rate(optimizers)
+
                     actor_loss, critic_loss = 0., 0.  # th.tensor(0, device=self.device), th.tensor(0, device=self.device)
 
                     fail_cache = th.zeros((self.num_envs,), dtype=th.bool, device=self.device)
@@ -348,6 +353,31 @@ class TemporalDifferBase:
     @property
     def logger(self):
         return self._logger
+
+    def _update_current_progress_remaining(self, num_timesteps: int, total_timesteps: int) -> None:
+        """
+        Compute current progress remaining (starts from 1 and ends to 0)
+
+        :param num_timesteps: current number of timesteps
+        :param total_timesteps:
+        """
+        self._current_progress_remaining = 1.0 - float(num_timesteps) / float(total_timesteps)
+
+    def _update_learning_rate(self, optimizers: Union[List[th.optim.Optimizer], th.optim.Optimizer]) -> None:
+        """
+        Update the optimizers learning rate using the current learning rate schedule
+        and the current progress remaining (from 1 to 0).
+
+        :param optimizers:
+            An optimizer or a list of optimizers.
+        """
+        # Log the current learning rate
+        self.logger.record("train/learning_rate", self.lr_schedule(self._current_progress_remaining))
+
+        if not isinstance(optimizers, list):
+            optimizers = [optimizers]
+        for optimizer in optimizers:
+            update_learning_rate(optimizer, self.lr_schedule(self._current_progress_remaining))
 
 
 shac = TemporalDifferBase
