@@ -35,6 +35,7 @@ is_end_value = True
 is_r_value = True
 is_reset = True
 
+
 class MTD(SAC):
     policy_aliases: ClassVar[Dict[str, Type[BasePolicy]]] = {
         "MultiInputPolicy": MultiInputPolicy,
