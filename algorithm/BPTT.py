@@ -17,7 +17,7 @@ from stable_baselines3.common.type_aliases import Schedule
 from stable_baselines3.common.utils import get_schedule_fn
 from tqdm import tqdm
 from stable_baselines3.common.utils import polyak_update, get_parameters_by_name
-
+from VisFly.utils.algorithms.lr_scheduler import transfer_schedule
 from VisFly.utils.test.debug import get_network_statistics, check_none_parameters
 from copy import deepcopy
 from stable_baselines3.common.utils import safe_mean
@@ -94,6 +94,11 @@ class BPTT(shac):
         try:
             with (tqdm(total=total_timesteps) as pbar):
                 while current_step < total_timesteps:
+                    self._update_current_progress_remaining(num_timesteps=current_step, total_timesteps=total_timesteps)
+                    optimizers = [self.actor.optimizer, self.critic.optimizer]
+                    # Update learning rate according to lr schedule
+                    self._update_learning_rate(optimizers)
+
                     actor_loss, critic_loss = 0., 0.  # th.tensor(0, device=self.device), th.tensor(0, device=self.device)
                     obs = self.env.get_observation()
 

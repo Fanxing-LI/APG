@@ -17,7 +17,6 @@ from tqdm import tqdm
 from stable_baselines3.common.utils import polyak_update, get_parameters_by_name
 from VisFly.utils.algorithms.lr_scheduler import  transfer_schedule
 from copy import deepcopy
-
 from algorithm.common import compute_td_returns, DataBuffer3, SimpleRolloutBuffer
 from VisFly.utils.common import set_seed
 
@@ -87,7 +86,7 @@ class TemporalDifferBase:
         self.action_space: spaces.Box = env.action_space
 
         self._dump_step = dump_step
-        self.learning_rate = learning_rate
+        self.learning_rate = transfer_schedule(learning_rate)
         self.comment = comment
         self.name = "SHAC"
 
@@ -204,7 +203,7 @@ class TemporalDifferBase:
         try:
             with (tqdm(total=total_timesteps) as pbar):
                 while current_step < total_timesteps:
-
+                    self._update_current_progress_remaining(num_timesteps=current_step, total_timesteps=total_timesteps)
                     optimizers = [self.actor.optimizer, self.critic.optimizer]
                     # Update learning rate according to lr schedule
                     self._update_learning_rate(optimizers)
@@ -378,6 +377,16 @@ class TemporalDifferBase:
             optimizers = [optimizers]
         for optimizer in optimizers:
             update_learning_rate(optimizer, self.lr_schedule(self._current_progress_remaining))
+
+
+    def _update_current_progress_remaining(self, num_timesteps: int, total_timesteps: int) -> None:
+        """
+        Compute current progress remaining (starts from 1 and ends to 0)
+
+        :param num_timesteps: current number of timesteps
+        :param total_timesteps:
+        """
+        self._current_progress_remaining = 1.0 - float(num_timesteps) / float(total_timesteps)
 
 
 shac = TemporalDifferBase

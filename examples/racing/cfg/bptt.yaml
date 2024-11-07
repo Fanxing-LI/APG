@@ -16,8 +16,12 @@ algorithm:
     optimizer_kwargs:
       weight_decay: 0.00001
     share_features_extractor: False
-  learning_rate: 0.01
-  horizon: 256
+  learning_rate:
+    class: exponential
+    kwargs:
+      initial: 0.002
+      decay: 0.01
+  horizon: 512
   tau: 0.005
   gamma: 0.99
   device: cuda

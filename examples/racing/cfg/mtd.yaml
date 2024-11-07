@@ -20,9 +20,9 @@ algorithm:
     class: exponential
     kwargs:
       initial: 0.02
-      decay: 0.2
+      decay: 0.02
 
-  horizon: 48
+  horizon: 96
   tau: 0.005
   gamma: 0.99
   device: cuda
@@ -42,7 +42,7 @@ env:
   device: cpu
 
 learn:
-  total_timesteps: 4000000
+  total_timesteps: 8000000
 
 eval_env:
   num_agent_per_scene: 4
