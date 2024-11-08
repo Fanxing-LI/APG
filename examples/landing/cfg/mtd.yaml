@@ -14,7 +14,7 @@ algorithm:
     optimizer_kwargs:
       weight_decay: 0.00001
     share_features_extractor: False
-  learning_rate: 0.01
+  learning_rate: 0.002
   horizon: 96
   tau: 0.005
   gamma: 0.99
@@ -24,7 +24,7 @@ algorithm:
   batch_size: 25600
   actor_batch_size: 100
   actor_gradient_steps: 1
-  ent_coef: auto
+  ent_coef: 0.0
 env:
   num_agent_per_scene: 100
   max_episode_steps: 256

@@ -6,6 +6,7 @@ import os
 def parse_args():
     parser = argparse.ArgumentParser(description='Run experiments',add_help=False)
     parser.add_argument('--seednum', '-n', type=int, default=1)
+    parser.add_argument('--seedindex', type=int, default=None)
     parser.add_argument('--comment', '-c',type=str, default="std")
     parser.add_argument("--hover","-h", type=int, default=1)
     parser.add_argument("--landing", "-l", type=int, default=1)
@@ -26,7 +27,11 @@ def main():
 
     args = parse_args().parse_args()
     all_command = ""
-    seed_list = seed_list[:args.seednum]
+
+    if args.seedindex is not None:
+        seed_list = seed_list[args.seedindex:args.seedindex+1]
+    else:
+        seed_list = seed_list[:args.seednum]
 
     def add_command_for_task(name):
         command = ""

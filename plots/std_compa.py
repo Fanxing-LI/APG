@@ -48,13 +48,13 @@ for i, env in enumerate(envs):
         axeses[1, i].fill_between(r.t, r.min(), r.max(), color=colors[j], alpha=alpha)
         axeses[1, i].set_xlabel("Wall-time (s)")
 
-        axeses[0, i].set_title(env)
+        axeses[0, i].set_title(env.capitalize())
     if i == 0:
         axeses[0, i].set_ylabel("Reward")
         axeses[1, i].set_ylabel("Reward")
         # set legends
         # axeses[0,i].legend()
-        FigFon.set_shared_legend(axeses[0, i].lines, [alg.capitalize() for alg in algs])
+        FigFon.set_shared_legend(axeses[0, i].lines, algs)
 
         test = 1
 
