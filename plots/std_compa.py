@@ -19,7 +19,7 @@ algs = [
     "BPTT"
 ]
 envs = [
-    "hover",
+    "hovering",
     "tracking",
     "landing",
     "racing"

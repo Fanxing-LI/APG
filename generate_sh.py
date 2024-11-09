@@ -8,7 +8,7 @@ def parse_args():
     parser.add_argument('--seednum', '-n', type=int, default=1)
     parser.add_argument('--seedindex', type=int, default=None)
     parser.add_argument('--comment', '-c',type=str, default="std")
-    parser.add_argument("--hover","-h", type=int, default=1)
+    parser.add_argument("--hovering","-h", type=int, default=1)
     parser.add_argument("--landing", "-l", type=int, default=1)
     parser.add_argument("--tracking", "-t", type=int, default=1)
     parser.add_argument("--racing", "-r", type=int, default=1)
@@ -48,8 +48,8 @@ def main():
 
         return command
     for seed in seed_list:
-        if args.hover:
-            all_command += add_command_for_task("hover")
+        if args.hovering:
+            all_command += add_command_for_task("hovering")
         if args.landing:
             all_command += add_command_for_task("landing")
         if args.tracking:

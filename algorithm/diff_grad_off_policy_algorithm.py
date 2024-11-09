@@ -30,7 +30,7 @@ from stable_baselines3.common.off_policy_algorithm import OffPolicyAlgorithm
 from stable_baselines3.sac.sac import SAC, SelfSAC
 from algorithm.common import FullDictReplayBuffer, DictReplayBuffer, compute_td_returns, DataBuffer3, SimpleRolloutBuffer
 
-is_start_value = False
+is_start_value = True
 is_end_value = True
 is_r_value = True
 is_reset = True

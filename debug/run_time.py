@@ -2,7 +2,7 @@ import cProfile
 import pstats
 import io
 import time
-from examples.hover.mtd import main as hover_main
+from examples.hovering.mtd import main as hover_main
 from examples.tracking.mtd import main as tracking_main
 
 
@@ -52,5 +52,5 @@ def profile_main_function(main, name):
 
 if __name__ == "__main__":
 
-    profile_main_function(main=hover_main, name="hover")
+    profile_main_function(main=hover_main, name="hovering")
     profile_main_function(main=tracking_main, name="tracking")
