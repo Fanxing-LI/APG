@@ -18,6 +18,12 @@ algs = [
     "SHAC",
     "BPTT"
 ]
+algs_alias = [
+    "ABPT",
+    "PPO",
+    "SHAC",
+    "BPTT"
+]
 envs = [
     "hovering",
     "tracking",
@@ -54,7 +60,7 @@ for i, env in enumerate(envs):
         axeses[1, i].set_ylabel("Reward")
         # set legends
         # axeses[0,i].legend()
-        FigFon.set_shared_legend(axeses[0, i].lines, algs)
+        FigFon.set_shared_legend(axeses[0, i].lines, algs_alias)
 
         test = 1
 
@@ -62,4 +68,4 @@ plt.show()
 current_file_path = os.path.abspath(__file__)
 # Get the directory name of the current file
 current_file_dir = os.path.dirname(current_file_path)
-fig.savefig(current_file_dir+"/std_compa.pdf")
+fig.savefig(current_file_dir+"/std_compa.png")

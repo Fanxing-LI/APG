@@ -182,4 +182,8 @@ cython_debug/
 *.jpg
 *.pdf
 
+*.mp4
+*.avi
+*.mov
+
 debug/

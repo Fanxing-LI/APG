@@ -102,7 +102,7 @@ class BPTT(shac):
                     actor_loss, critic_loss = 0., 0.  # th.tensor(0, device=self.device), th.tensor(0, device=self.device)
                     obs = self.env.get_observation()
 
-                    discount_factor = th.ones((self.num_envs,), dtype=th.bool, device=self.device)
+                    discount_factor = th.ones((self.num_envs,), dtype=th.float32, device=self.device)
 
                     for inner_step in range(self.H):
                         # dream a horizon of experience

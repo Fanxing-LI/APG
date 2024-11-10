@@ -23,8 +23,9 @@ class log:
     def __truediv__(self, other):
         return log(self.t, self.v / other, self.step)
 
-    def interpolate(self):
-        new_step = np.arange(self.step[0], round(self.step[-1], -5), 10000)
+    def interpolate(self, max_interp_step=None):
+        max_interp_step = round(self.step[-1], -6) if max_interp_step is None else max_interp_step
+        new_step = np.arange(self.step[0], max_interp_step, 10000)
         self.v = np.interp(new_step, self.step, self.v)
         self.t = np.interp(new_step, self.step, self.t)
         self.step = new_step
@@ -51,7 +52,7 @@ class log:
         return np.mean(self.v, 0)
 
 
-def load_tensorboard_log(path):
+def load_tensorboard_log(path, max_interp_step=None):
     # child file in this path folder
     path = os.path.join(path, os.listdir(path)[0])
     ea = event_accumulator.EventAccumulator(path)
@@ -73,17 +74,17 @@ def load_tensorboard_log(path):
             v = np.array([e.value for e in events])
             v = gaussian_filter1d(v, sigma=2)
             step = np.array([e.step for e in events])
-            data[tag] = log(t, v, step).interpolate()
+            data[tag] = log(t, v, step).interpolate(max_interp_step=max_interp_step)
 
     return data
 
 
-def load_average_data(root_path, tag="std"):
+def load_average_data(root_path, tag="std", max_interp_step=None):
     i = 5
     all_data = []
     for i in range(i):
         path = root_path + f"_{tag}_{i + 1}"
-        data = load_tensorboard_log(path)
+        data = load_tensorboard_log(path, max_interp_step=max_interp_step)
         all_data.append(data)
 
     sum_data: Dict = all_data[0]

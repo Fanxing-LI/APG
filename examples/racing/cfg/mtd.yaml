@@ -20,7 +20,7 @@ algorithm:
     class: exponential
     kwargs:
       initial: 0.02
-      decay: 0.01
+      decay: 0.002
 
   horizon: 96
   tau: 0.005
@@ -37,12 +37,12 @@ env:
   num_agent_per_scene: 100
   max_episode_steps: 512
   scene_kwargs:
-    path: VisFly/datasets/spy_datasets/configs/garage_empty
+    path: VisFly/datasets/spy_datasets/configs/garage_racing
   visual: False
   device: cpu
 
 learn:
-  total_timesteps: 6000000
+  total_timesteps: 10000000
 
 eval_env:
   num_agent_per_scene: 4
@@ -50,13 +50,13 @@ eval_env:
   max_episode_steps: 512
   sensor_kwargs: []
   scene_kwargs:
-    path: VisFly/datasets/spy_datasets/configs/garage_empty
+    path: VisFly/datasets/spy_datasets/configs/garage_racing
     render_settings:
       mode: fix
       view: custom
       resolution: [1080,1920]
-      position: [[7., 6.8, 5.5], [7, 4.8, 4.5]]
-      trajectory: True
+      position: [[0.5, 4.8, 4.], [3, 1.8, 1.5]]
+      trajectory: False
 
 test:
   is_fig: True

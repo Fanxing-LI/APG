@@ -14,7 +14,7 @@ algorithm:
     optimizer_kwargs:
       weight_decay: 0.00001
     share_features_extractor: False
-  learning_rate: 0.002
+  learning_rate: 0.001
   horizon: 96
   tau: 0.005
   gamma: 0.99

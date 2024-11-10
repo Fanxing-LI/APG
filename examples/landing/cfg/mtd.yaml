@@ -14,7 +14,7 @@ algorithm:
     optimizer_kwargs:
       weight_decay: 0.00001
     share_features_extractor: False
-  learning_rate: 0.002
+  learning_rate: 0.001
   horizon: 96
   tau: 0.005
   gamma: 0.99
@@ -24,12 +24,12 @@ algorithm:
   batch_size: 25600
   actor_batch_size: 100
   actor_gradient_steps: 1
-  ent_coef: 0.0
+  ent_coef: auto
 env:
   num_agent_per_scene: 100
   max_episode_steps: 256
   scene_kwargs:
-    path: VisFly/datasets/spy_datasets/configs/garage_empty
+    path: VisFly/datasets/spy_datasets/configs/garage_landing
   visual: False
   device: cpu
 
@@ -37,17 +37,19 @@ learn:
   total_timesteps: 4000000
 
 eval_env:
-  num_agent_per_scene: 4
+  num_agent_per_scene: 3
+  max_episode_steps: 512
   visual: True
   sensor_kwargs: []
+  is_eval: True
   scene_kwargs:
-    path: VisFly/datasets/spy_datasets/configs/garage_empty
+    path: VisFly/datasets/spy_datasets/configs/garage_landing
     render_settings:
       mode: fix
       view: custom
       resolution: [1080,1920]
-      position: [[7., 6.8, 5.5], [7, 4.8, 4.5]]
-      trajectory: True
+      position: [[-2,0,2], [2., 0., 1.3]]
+      trajectory: False
 
 test:
   is_fig: True

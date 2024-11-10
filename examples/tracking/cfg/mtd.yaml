@@ -14,11 +14,12 @@ algorithm:
     optimizer_kwargs:
       weight_decay: 0.00001
     share_features_extractor: False
-  learning_rate:
-    class: exponential
-    kwargs:
-      initial: 0.01
-      decay: 0.1
+  learning_rate: 0.001
+#  learning_rate:
+#    class: exponential
+#    kwargs:
+#      initial: 0.01
+#      decay: 0.1
 
   horizon: 96
   tau: 0.005
@@ -44,8 +45,8 @@ learn:
   total_timesteps: 4000000
 
 eval_env:
-  max_episode_steps: 256
-  num_agent_per_scene: 4
+  max_episode_steps: 512
+  num_agent_per_scene: 1
   visual: True
   sensor_kwargs: []
   scene_kwargs:
@@ -54,8 +55,8 @@ eval_env:
       mode: fix
       view: custom
       resolution: [1080,1920]
-      position: [[7., 6.8, 5.5], [7, 4.8, 4.5]]
-      trajectory: True
+      position: [[0., 0, 3], [3, 0, 2.]]
+      trajectory: False
 
 test:
   is_fig: True

@@ -9,8 +9,8 @@ types = ["std", "no_ent", "no_start", "no_start_no_ent", "no_start_no_ent_no_res
 types_alias = {
     "std": "Standard",
     "no_ent": "Without Entropy",
-    "no_start": "Without Value",
-    "no_start_no_ent": "Without Value & Entropy",
+    "no_start": "Without 0-step Return",
+    "no_start_no_ent": "Without 0-step Return & Entropy",
     "no_start_no_ent_no_reset": "Without Samping Initial States"
 }
 types_alias_list = [types_alias[tp] for tp in types]
@@ -62,5 +62,5 @@ plt.show()
 current_file_path = os.path.abspath(__file__)
 # Get the directory name of the current file
 current_file_dir = os.path.dirname(current_file_path)
-fig.savefig(current_file_dir+"/ablation.pdf")
+fig.savefig(current_file_dir+"/ablation.png")
 

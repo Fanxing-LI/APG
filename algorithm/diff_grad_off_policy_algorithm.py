@@ -86,7 +86,6 @@ class MTD(SAC):
         self.H = horizon
         self.tau = tau
         self.gamma = gamma
-        self.name = "MTD"
         self.comment = comment
         self.env = env
         self.env_class = env_class
@@ -146,11 +145,15 @@ class MTD(SAC):
         self.env_kwargs["visual"] = False
         self.dream_env = self.env.__class__(**self.env_kwargs)
 
+    def _set_name(self):
+        self.name = "MTD"
+
     def _setup_model(self):
         super()._setup_model()
         # build a separate evaluation env so that it will not disturb the normal process of training
         self.env.to(self.device)
         self._setup_pred_env()
+        self._set_name()
 
         self.env.reset()
         self.dream_env.reset()
@@ -186,9 +189,8 @@ class MTD(SAC):
             self.dream_env.reset_by_id(state=replay_data.states, reset_obs=replay_data.observations)
         actor_loss = 0.
         # pre_active = th.ones((self.actor_batch_size,), device=self.device, dtype=th.bool)
-        discount_factor = th.ones((self.num_envs,), dtype=th.bool, device=self.device)
+        discount_factor = th.ones((self.num_envs,), dtype=th.float32, device=self.device)
         episode_done = th.zeros((self.num_envs,), device=self.device, dtype=th.bool)
-        pre_active = th.ones((self.actor_batch_size,), device=self.device, dtype=th.bool)
         pre_start = th.ones((self.actor_batch_size,), device=self.device, dtype=th.bool)  # is this step the first step
         for inner_step in range(self.H):
             # dream a horizon of experience
@@ -233,14 +235,14 @@ class MTD(SAC):
             next_values = next_values - ent_coef * next_log_prob
 
             # compute the loss
-            actor_loss = actor_loss - reward * discount_factor * pre_active
+            actor_loss = actor_loss - reward * discount_factor
             done_but_not_episode_end = ((done) | (inner_step == self.H-1))& ~episode_done
             if done_but_not_episode_end.any() and is_end_value:
                 actor_loss = actor_loss - \
-                             next_values * discount_factor * self.gamma * done_but_not_episode_end * pre_active
+                             next_values * discount_factor * self.gamma * done_but_not_episode_end
             if is_start_value and pre_start.any():
                 # the next value of previous step thus divide lambda
-                actor_loss = actor_loss - values_bp * pre_start * pre_active
+                actor_loss = actor_loss - values_bp * pre_start
 
             discount_factor = discount_factor * self.gamma * ~done + done
             pre_start = done
@@ -282,7 +284,7 @@ class MTD(SAC):
         self.rollout_buffer.clear()
 
         self._logger.record("train/actor_loss", actor_loss.item())
-        self._logger.record("train/apg_critic_loss", critic_loss.item() if isinstance(critic_loss, th.Tensor) else critic_loss)
+        self._logger.record("train/critic_loss", critic_loss.item() if isinstance(critic_loss, th.Tensor) else critic_loss)
         self.logger.record("train/ent_coef", (ent_coef.item()))
         self.logger.record("train/ent_coef_loss", (ent_coef_loss.item() if isinstance(ent_coef_loss, th.Tensor) else ent_coef_loss))
 
@@ -301,7 +303,7 @@ class MTD(SAC):
             total_timesteps,
             callback,
             reset_num_timesteps,
-            tb_log_name if self.comment is None else f"{tb_log_name}_{self.comment}",
+            self.name if self.comment is None else f"{self.name}_{self.comment}",
             progress_bar,
         )
 
@@ -345,73 +347,15 @@ class MTD(SAC):
 
         return self
 
-    def train(self, gradient_steps: int, batch_size: int = 64, actor_gradient_steps=None) -> None:
+    def train(self, gradient_steps: int, actor_gradient_steps: int, batch_size: int = 64) -> None:
         actor_gradient_steps = gradient_steps if actor_gradient_steps is None else actor_gradient_steps
         self.policy.set_training_mode(True)
 
         optimizers = [self.actor.optimizer, self.critic.optimizer]
         if self.ent_coef_optimizer is not None:
             optimizers += [self.ent_coef_optimizer]
-
         # Update learning rate according to lr schedule
         self._update_learning_rate(optimizers)
-
-        critic_losses, actor_losses, ent_coef_losses, ent_coefs = [], [], [], []
-        for i in range(gradient_steps):
-            break  # debug
-            replay_data = self.rollout_buffer.sample(batch_size=batch_size)
-
-            if self.use_sde:
-                self.actor.reset_noise()
-
-            actions_pi, log_prob, h = self.actor.action_log_prob(replay_data.observations)
-            log_prob = log_prob.reshape(-1, 1)
-
-            ent_coef_loss = None
-            if self.ent_coef_optimizer is not None and self.log_ent_coef is not None:
-                # Important: detach the variable from the graph
-                # so we don't change it with other losses
-                # see https://github.com/rail-berkeley/softlearning/issues/60
-                ent_coef = th.exp(self.log_ent_coef.detach())
-                ent_coef_loss = -(self.log_ent_coef * (log_prob + self.target_entropy).detach()).mean()
-                ent_coef_losses.append(ent_coef_loss.item())
-            else:
-                ent_coef = self.ent_coef_tensor
-
-            ent_coefs.append(ent_coef.item())
-
-            # Optimize entropy coefficient, also called
-            # entropy temperature or alpha in the paper
-            if ent_coef_loss is not None and self.ent_coef_optimizer is not None:
-                self.ent_coef_optimizer.zero_grad()
-                ent_coef_loss.backward()
-                self.ent_coef_optimizer.step()
-
-            with th.no_grad():
-                # target = returns - self.gamma * (~done) * ent_coef * next_log_prob
-                next_actions, next_log_prob, h = self.actor.action_log_prob(replay_data.next_observations)
-                # Compute the next Q values: min over all critics targets
-                next_q_values = th.cat(self.critic_target(replay_data.next_observations, next_actions), dim=1)
-                next_q_values, _ = th.min(next_q_values, dim=1, keepdim=True)
-                # add entropy term
-                next_q_values = next_q_values - ent_coef * next_log_prob.reshape(-1, 1)
-                # td error + entropy term
-                target_q_values = replay_data.rewards + (1 - replay_data.dones) * self.gamma * next_q_values
-
-            # Get current Q-values estimates for each critic network
-            # using action from the replay buffer
-            current_q_values = self.critic(replay_data.observations, replay_data.actions)
-
-            # Compute critic loss
-            critic_loss = 0.5 * sum(F.mse_loss(current_q, target_q_values) for current_q in current_q_values)
-            assert isinstance(critic_loss, th.Tensor)  # for type checker
-            critic_losses.append(critic_loss.item())  # type: ignore[union-attr]
-
-            # Optimize the critic
-            self.critic.optimizer.zero_grad()
-            critic_loss.backward()
-            th.nn.utils.clip_grad_norm_(self.policy.critic.parameters(), 0.5)
-            self.critic.optimizer.step()
 
         for j in range(actor_gradient_steps):
             replay_data = self.replay_buffer.sample(batch_size=self.actor_batch_size)
@@ -424,10 +368,6 @@ class MTD(SAC):
 
         self.logger.record("train/actor_n_updates", self._actor_n_updates)
         self.logger.record("train/n_updates", self._n_updates)
-        # self.logger.record("train/ent_coef", safe_mean(ent_coefs))
-        self.logger.record("train/critic_loss", safe_mean(critic_losses))
-        # if len(ent_coef_losses) > 0:
-        #     self.logger.record("train/ent_coef_loss", safe_mean(ent_coef_losses))
 
     def _store_transition(
             self,

@@ -47,8 +47,8 @@ eval_env:
       mode: fix
       view: custom
       resolution: [1080,1920]
-      position: [[-1.0, 1, 3.], [1, 0, 2.]]
-      trajectory: True
+      position: [[-0.2, 1.6, 3.], [1, 0, 2.]]
+      trajectory: False
       line_width: 4.
 
 
