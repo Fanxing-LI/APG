@@ -186,4 +186,6 @@ cython_debug/
 *.avi
 *.mov
 
+*.onnx
+
 debug/

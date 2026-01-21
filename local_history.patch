@@ -1,0 +1,306 @@
+Index: VisFly/envs/base/dynamics.py
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/VisFly/envs/base/dynamics.py b/VisFly/envs/base/dynamics.py
+--- a/VisFly/envs/base/dynamics.py	
++++ b/VisFly/envs/base/dynamics.py	(date 1745500358599)
+@@ -31,7 +31,7 @@
+             dt: float = 0.005,
+             ctrl_dt: float = 0.03,
+             ctrl_delay: bool = True,
+-            comm_delay: bool = True,
++            comm_delay: float = 0.00,
+             action_space: Tuple[float, float] = (-1, 1),
+             device: th.device = th.device("cpu"),
+             integrator: str = "euler",
+@@ -57,25 +57,30 @@
+         self.action_type = self.action_type_alias[action_type]
+ 
+         self.angular_output_type = ori_output_type
++        # self.angular_dim = 3 if ori_output_type == "euler" else (4 if ori_output_type == "quaternion" else 6)
+         self._is_quat_output = ori_output_type == "quaternion"
+         self.dt = dt
+         self.ctrl_dt = ctrl_dt
+         if not th.as_tensor(ctrl_dt) % th.as_tensor(dt) == 0:
+             raise ValueError("ctrl_dt should be a multiple of dt")
++
+         self._interval_steps = int(ctrl_dt / dt)
++        self._comm_delay_steps = int(comm_delay / dt)
+         self._integrator = integrator
+         self._ctrl_delay = ctrl_delay
+-        self._comm_delay = comm_delay
+ 
+         # drag coefficients
+         self._drag_coeffs_2 = th.rand(2, device=self.device) * 0.1 + 0.5
+         self._drag_coeffs_2 *= 0.01
+         self.z_drag_coeffs = th.ones(1, device=self.device) * 1.15
++
+         # initialization
+         self.set_seed(seed)
+         self._init()
+         self._get_scale_factor(action_space)
+         self._set_device(device)
++
++        # self._init_thrusts = th.ones((4, self.num), device=self.device) * self.hover_thrust_per_motor()
+         self._init_thrust = -(self.m * g / 4)[-1]
+         self._init_motor_omega = self._compute_rotor_omega(self._init_thrust)
+ 
+@@ -106,7 +111,11 @@
+ 
+         self._angular_acc = th.zeros((3, self.num), device=self.device)
+         self._ctrl_i = th.zeros((3, self.num), device=self.device)
+-        self._pre_action = th.zeros((4, self.num), device=self.device)
++        # self._pre_action = th.zeros((4, self.num), device=self.device)
++        self._pre_action = [
++            th.zeros((4, self.num), device=self.device)
++            for _ in range(self._comm_delay_steps)
++        ]
+ 
+     def detach(self):
+         self._position = self._position.clone().detach()  # 将self._position属性进行clone()操作，然后detach()分离，赋值给self._position
+@@ -155,7 +164,9 @@
+             self._t = th.zeros((self.num,), device=self.device) if t is None else t
+             self._ctrl_i = th.zeros((3, self.num), device=self.device)
+             self._angular_acc = th.zeros((3, self.num), device=self.device)
+-            self._pre_action = th.zeros((4, self.num), device=self.device)
++            # self._pre_action = th.zeros((4, self.num), device=self.device)
++            self._pre_action = [th.zeros(4, self.num) for _ in range(self._comm_delay_steps)]
++
+         else:
+             self._position[:, indices] = th.zeros((3, len(indices)), device=self.device) if pos is None else pos.T
+             self._orientation[indices] = Quaternion(num=len(indices), device=self.device) if ori is None else Quaternion(*ori.T)
+@@ -168,94 +179,56 @@
+             self._t[indices] = th.zeros((len(indices),), device=self.device) if t is None else t
+             self._ctrl_i[:, indices] = th.zeros((3, len(indices)), device=self.device)
+             self._angular_acc[:, indices] = th.zeros((3, len(indices)), device=self.device)
+-            self._pre_action[:, indices] = th.zeros((4, len(indices)), device=self.device)
++            # self._pre_action[:, indices] = th.zeros((4, len(indices)), device=self.device)
++            for i in range(self._comm_delay_steps):
++                self._pre_action[i][:, indices] = self._pre_action[i][:, indices] * 0
++
+         return self.state
+ 
+-    # def step(self, action) -> Tuple[th.Tensor, th.Tensor]:
+-    #     if self._comm_delay:
+-    #         self._pre_action, action = action.T.to(self.device), self._pre_action.T
+-    #     else:
+-    #         action = action.to(self.device)
+-    #
+-    #     command = self._de_normalize(action.to(self.device))
+-    #     thrust_des = self._get_thrust_from_cmd(command)
+-    #     assert (thrust_des <= self._bd_thrust.max).all()  # debug
+-    #
+-    #     for _ in range(self._interval_steps):
+-    #         # thrust_des = self._get_thrust_from_cmd(command)
+-    #         # assert (thrust_des <= self._bd_thrust.max).all()
+-    #         self._run_motors(thrust_des)
+-    #         force_torque = self._B_allocation @ self._thrusts  # 计算力矩
+-    #
+-    #         # compute linear acceleration and body torque
+-    #         velocity_body = self._orientation.inv_rotate(self._velocity+0)  # (3, N)
+-    #         # linear_drag = (
+-    #         #     self._drag_coeffs_2[0] * velocity_body[0, :],  # x
+-    #         #     self._drag_coeffs_2[0] * velocity_body[1, :],  # y
+-    #         #     self._drag_coeffs_2[0] * velocity_body[2, :] * self.z_drag_coeffs  # z
+-    #         # )
+-    #         # linear_drag = th.stack(linear_drag, dim=0)
+-    #         # quadratic_drag = (
+-    #         #     self._drag_coeffs_2[1] * velocity_body[0, :] * velocity_body[0, :].abs(),  # x
+-    #         #     self._drag_coeffs_2[1] * velocity_body[1, :] * velocity_body[1, :].abs(),  # y
+-    #         #     self._drag_coeffs_2[1] * velocity_body[2, :] * velocity_body[2, :].abs() * self.z_drag_coeffs  # z
+-    #         # )
+-    #         # quadratic_drag = th.stack(quadratic_drag, dim=0)
+-    #         # acceleration = self._orientation.rotate(z * force_torque[0] - linear_drag - quadratic_drag) / self.m + g
+-    #
+-    #         linear_drag = self._drag_coeffs_2[0] * velocity_body
+-    #         quadratic_drag = self._drag_coeffs_2[1] * velocity_body * velocity_body.abs()
+-    #         drag = (linear_drag + quadratic_drag) * th.tensor([[1,1,self.z_drag_coeffs]]).T
+-    #         acceleration = self._orientation.rotate(z * force_torque[0] - drag) / self.m + g
+-    #         # acceleration = (z * force_torque[0] - quadratic_drag) / self.m + g
+-    #         # quadratic_drag = self._drag_coeffs * (self._orientation.inv_rotate(self._velocity - 0).pow(2))
+-    #         # acceleration = self._orientation.rotate(
+-    #         #     z * force_torque[0] - quadratic_drag) / self.m + g
+-    #
+-    #         torque = force_torque[1:]
+-    #
+-    #         # integrate the state
+-    #         self._position, self._orientation, self._velocity, self._angular_velocity, self._angular_acc = (
+-    #             Integrator.integrate(
+-    #                 pos=self._position,
+-    #                 ori=self._orientation,
+-    #                 vel=self._velocity,
+-    #                 ori_vel=self._angular_velocity,
+-    #                 acc=acceleration,
+-    #                 tau=torque,
+-    #                 J=self._inertia,
+-    #                 J_inv=self._inertia_inv,
+-    #                 dt=self.dt,
+-    #                 type=self._integrator
+-    #             )
+-    #         )
+-    #         self._orientation = self._orientation.normalize()
+-    #     self._t += self.ctrl_dt
+-    #
+-    #     # self._ugly_fix()  # has problems
+-    #
+-    #     return self.state
+-
+     def step(self, action) -> Tuple[th.Tensor, th.Tensor]:
+-        command = self._de_normalize(action.to(self.device))
+-        thrust_des = self._get_thrust_from_cmd(command)
++        # self._pre_action,action=action.T,self._pre_action.T
++
++        # Add real imu delay
++        self._pre_action.append(action.T.clone())
++        if len(self._pre_action) > 6:
++            self._pre_action.pop(0)
++        actual_action = self._pre_action[0].T
++
++        command = self._de_normalize(actual_action.to(self.device))
++
++        thrust_des = self._get_thrust_from_cmd(command)  #
+         assert (thrust_des <= self._bd_thrust.max).all()  # debug
+ 
+         for _ in range(self._interval_steps):
++            # thrust_des = self._get_thrust_from_cmd(command)
++            # assert (thrust_des <= self._bd_thrust.max).all()
+             self._run_motors(thrust_des)
+             force_torque = self._B_allocation @ self._thrusts  # 计算力矩
+ 
+             # compute linear acceleration and body torque
+-            acceleration = self._orientation.rotate(
+-                z * force_torque[0] -
+-                self._drag_coeffs * (self._orientation.inv_rotate(self._velocity - 0).pow(2))
+-            ) / self.m + g
+-            # acceleration = self._orientation.rotate(z * force_torque[0]) / self.m + g
++            velocity_body = self._orientation.inv_rotate(self._velocity)  # (3, N)
++            linear_drag = (
++                self._drag_coeffs_2[0] * velocity_body[0, :].abs() * velocity_body[0, :].sign(),  # x
++                self._drag_coeffs_2[0] * velocity_body[1, :].abs() * velocity_body[1, :].sign(),  # y
++                self._drag_coeffs_2[0] * velocity_body[2, :].abs() * velocity_body[2, :].sign() * self.z_drag_coeffs  # z
++            )
++            linear_drag = th.stack(linear_drag, dim=0)
++            quadratic_drag = (
++                self._drag_coeffs_2[1] * (velocity_body[0, :].pow(2)) * velocity_body[0, :].sign(),  # x
++                self._drag_coeffs_2[1] * (velocity_body[1, :].pow(2)) * velocity_body[1, :].sign(),  # y
++                self._drag_coeffs_2[1] * (velocity_body[2, :].pow(2) * velocity_body[2, :].sign() * self.z_drag_coeffs)  # z
++            )
++            quadratic_drag = th.stack(quadratic_drag, dim=0)
++            acceleration = self._orientation.rotate(z * force_torque[0] - linear_drag - quadratic_drag) / self.m + g
++            # acceleration = (z * force_torque[0] - quadratic_drag) / self.m + g
++            # quadratic_drag = self._drag_coeffs * (self._orientation.inv_rotate(self._velocity - 0).pow(2))
++            # acceleration = self._orientation.rotate(
++            #     z * force_torque[0] - quadratic_drag) / self.m + g
+ 
+             torque = force_torque[1:]
+ 
+             # integrate the state
+-            self._position, self._orientation, self._velocity, self._angular_velocity, _ = (
++            self._position, self._orientation, self._velocity, self._angular_velocity, self._angular_acc = (
+                 Integrator.integrate(
+                     pos=self._position,
+                     ori=self._orientation,
+@@ -272,10 +245,67 @@
+             self._orientation = self._orientation.normalize()
+         self._t += self.ctrl_dt
+ 
+-        # self._ugly_fix()
++        self._ugly_fix()  # has problems
+ 
+         return self.state
+ 
++    # def step(self, action) -> Tuple[th.Tensor, th.Tensor]:
++    #     command = self._de_normalize(action.to(self.device))
++
++    #     for _ in range(self._interval_steps):
++    #         thrust_des = self._get_thrust_from_cmd(command)
++    #         self._run_motors(thrust_des)
++    #         force_torque = self._B_allocation @ self._thrusts  # (4, N) → (3, N)
++
++    #         # 转换到机体坐标系
++    #         velocity_body = self._orientation.inv_rotate(self._velocity)  # (3, N)
++
++    #         # 一阶阻力（线性项）
++    #         linear_drag = th.stack([
++    #             self._drag_coeffs_2[0] * velocity_body[0,:].abs() * th.sign(velocity_body[0,:]),
++    #             self._drag_coeffs_2[0] * velocity_body[1,:].abs() * th.sign(velocity_body[1,:]),
++    #             self._drag_coeffs_2[0] * velocity_body[2,:].abs() * th.sign(velocity_body[2,:])
++    #         ], dim=0)
++
++    #         # 二阶阻力（平方项）
++    #         quadratic_drag = th.stack([
++    #             self._drag_coeffs_2[1] * velocity_body[0,:] * velocity_body[0,:].abs(),
++    #             self._drag_coeffs_2[1] * velocity_body[1,:] * velocity_body[1,:].abs(),
++    #             self._drag_coeffs_2[1] * velocity_body[2,:] * velocity_body[2,:].abs()
++    #         ], dim=0)
++
++    #         # 推力方向（机体坐标系z轴）
++    #         thrust_body = th.zeros_like(velocity_body)
++    #         thrust_body[2,:] = force_torque[0]  # 假设 force_torque[0] 是z轴推力
++
++    #         # 转换到世界坐标系
++    #         thrust_world = self._orientation.rotate(thrust_body)
++    #         drag_world = self._orientation.rotate(linear_drag + quadratic_drag)
++
++    #         # 计算加速度
++    #         acceleration = (thrust_world - drag_world) / self.m + g.unsqueeze(1)
++    #         torque = force_torque[1:]  # 假设 force_torque[1:] 是力矩
++
++    #         # 积分状态
++    #         self._position, self._orientation, self._velocity, self._angular_velocity, _ = (
++    #             Integrator.integrate(
++    #                 pos=self._position,
++    #                 ori=self._orientation,
++    #                 vel=self._velocity,
++    #                 ori_vel=self._angular_velocity,
++    #                 acc=acceleration,
++    #                 tau=torque,
++    #                 J=self._inertia,
++    #                 J_inv=self._inertia_inv,
++    #                 dt=self.dt,
++    #                 type=self._integrator
++    #             )
++    #         )
++    #         self._orientation = self._orientation.normalize()  # 强制归一化
++
++    #     self._t += self.ctrl_dt
++    #     return self.state
++
+     def _ugly_fix(self):
+         self._position = self._position.clamp(-20, 30)
+         self._velocity = self._velocity.clamp(-10, 10)
+@@ -305,9 +335,9 @@
+             self._ctrl_i = self._ctrl_i.clip(min=-3, max=3)
+             body_torque_des = \
+                 self._inertia @ self._BODYRATE_PID.p @ angular_velocity_error \
+-                + cross(self._angular_velocity + 0, self._inertia @ (self._angular_velocity + 0))# \
+-                # + self._ctrl_i \
+-                # - self._BODYRATE_PID.d @ self._angular_acc
++                + cross(self._angular_velocity + 0, self._inertia @ (self._angular_velocity + 0)) \
++                + self._ctrl_i \
++                - self._BODYRATE_PID.d @ self._angular_acc
+ 
+             # + th.stack([a[1]*b[2]-a[2]*b[1]-0, a[2]*b[0]-a[0]*b[2]-0, a[0]*b[1]-a[1]*b[0]-0])
+             # + cross(self._angular_velocity, self._inertia @ self._angular_velocity) \
+@@ -379,6 +409,11 @@
+ 
+         return clamp_thrusts_des
+ 
++    @property
++    def hover_thrust_per_motor(self):
++        # 总悬停推力 = 质量 * 重力加速度，均分到四个电机
++        return (self.m * 9.81) / 4
++
+     def _run_motors(self, thrusts_des) -> th.Tensor:
+         """_summary_
+         Returns:
+@@ -665,4 +700,5 @@
+             self.thrusts,
+             self.t.unsqueeze(1),
+         ]
+-        )
+\ No newline at end of file
++        )
++
