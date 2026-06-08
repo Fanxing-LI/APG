@@ -17,6 +17,8 @@ class Test(TestBase):
 
     def draw(self, names=None):
         state_data = np.array(self.state_all)
+        print(np.array(self.t).shape)
+        print(self.model.env.num_envs)
         t = np.array(self.t)[:, 0]
         for i in range(self.model.env.num_envs):
             fig = plt.figure(figsize=(5, 4))

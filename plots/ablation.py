@@ -5,13 +5,19 @@ from VisFly.utils.FigFashion.FigFashion import FigFon
 import matplotlib.pyplot as plt
 
 
-types = ["std", "no_ent", "no_start", "no_start_no_ent", "no_start_no_ent_no_reset"]
+types = [
+    "std",
+    # "no_ent",
+    "no_start",
+    # "no_start_no_ent",
+    "no_start_no_ent_no_reset"
+]
 types_alias = {
     "std": "Standard",
-    "no_ent": "Without Entropy",
-    "no_start": "Without 0-step Return",
+    "no_ent": "w/o Entropy",
+    "no_start": "w/o 0-step Return",
     "no_start_no_ent": "Without 0-step Return & Entropy",
-    "no_start_no_ent_no_reset": "Without Samping Initial States"
+    "no_start_no_ent_no_reset": "w/o Sampling Initial States"
 }
 types_alias_list = [types_alias[tp] for tp in types]
 
@@ -21,9 +27,9 @@ alg = "MTD"
 
 
 FigFon.set_fashion("IEEE")
-fig, axeses = FigFon.get_figure_axes(SubFigSize=(1, 4), Column=2, share_legend=True,
+fig, axeses = FigFon.get_figure_axes(SubFigSize=(2, 2), Column=1, share_legend=True,
                                      Border=(0, 0, 1, 1))
-
+axeses=axeses.reshape(-1)
 from VisFly.utils.FigFashion.colors import colorsets
 colors = colorsets["Modern Scientific"]
 
